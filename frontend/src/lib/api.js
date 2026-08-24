@@ -30,10 +30,11 @@ export async function getSentences() {
 // Uploads the recorded audio blob for a given sentence. Returns
 // { ok: true, ... } on success, or throws on failure so the caller can show
 // a retry option.
-export async function uploadRecording({ sentenceId, blob }) {
+export async function uploadRecording({ sentenceId, takeNumber, blob }) {
   const form = new FormData();
   form.append("sentence_id", sentenceId);
-  form.append("audio", blob, `sentence_${sentenceId}.webm`);
+  form.append("take_number", takeNumber);
+  form.append("audio", blob, `sentence_${sentenceId}_take${takeNumber}.webm`);
 
   const res = await fetch(`${API_URL}/api/recordings`, {
     method: "POST",

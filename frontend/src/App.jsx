@@ -27,13 +27,28 @@ export default function App() {
 
   const handleSave = async () => {
     if (!recorder.blobRef.current || !current) return;
+    const nextTake = (current.takeCount || 0) + 1;
     setUploadState("uploading");
     try {
-      await uploadRecording({ sentenceId: current.id, blob: recorder.blobRef.current });
+      await uploadRecording({
+        sentenceId: current.id,
+        takeNumber: nextTake,
+        blob: recorder.blobRef.current,
+      });
+      setSentences((prev) =>
+        prev.map((s) =>
+          s.id === current.id ? { ...s, completed: true, takeCount: nextTake } : s
+        )
+      );
       setUploadState("success");
     } catch (err) {
       setUploadState("error");
     }
+  };
+
+  const handleRetake = () => {
+    recorder.reset();
+    setUploadState("idle");
   };
 
   const handleNext = () => {
@@ -74,7 +89,17 @@ export default function App() {
         </button>
       )}
 
-      {uploadState === "success" && <p className="upload-success">Saved ✓</p>}
+      {uploadState === "success" && (
+        <div className="save-success">
+          <p className="upload-success">
+            Saved ✓ (Take {current.takeCount}
+            {current.takeCount > 1 ? ", previous takes kept" : ""})
+          </p>
+          <button className="retake-btn" onClick={handleRetake}>
+            Record another take
+          </button>
+        </div>
+      )}
       {uploadState === "error" && <p className="upload-error">Couldn't save. Try again.</p>}
 
       <button onClick={handleNext} disabled={currentIndex >= sentences.length - 1}>

@@ -150,3 +150,27 @@ button:disabled {
   font-weight: 600;
   margin: 8px 0;
 }
+
+.completed-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3e6b64;
+  background: rgba(62, 107, 100, 0.1);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.save-success {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.retake-btn {
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+}
