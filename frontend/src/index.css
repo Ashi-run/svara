@@ -84,3 +84,55 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.recorder {
+  margin-bottom: 16px;
+}
+
+.mic-error {
+  background: #fbeeea;
+  border: 1px solid #e9c9bc;
+  color: #8a3e2a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.record-btn {
+  background: #c1604a;
+}
+
+.recording-active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.rec-indicator {
+  color: #c1604a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-btn {
+  background: #262624;
+}
+
+.recorded-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.recorded-preview audio {
+  width: 100%;
+}
+
+.rerecord-btn {
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+}

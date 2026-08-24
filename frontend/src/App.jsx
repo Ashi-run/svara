@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
 import { getSentences } from "./lib/api";
+import { useRecorder } from "./lib/useRecorder";
 import SentenceCard from "./components/SentenceCard";
 import ProgressBar from "./components/ProgressBar";
+import Recorder from "./components/Recorder";
 
 export default function App() {
   const [sentences, setSentences] = useState([]);
   const [source, setSource] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  const recorder = useRecorder();
 
   useEffect(() => {
     getSentences().then(({ data, source }) => {
@@ -21,6 +25,7 @@ export default function App() {
   const completedCount = sentences.filter((s) => s.completed).length;
 
   const handleNext = () => {
+    recorder.reset();
     setCurrentIndex((i) => Math.min(i + 1, sentences.length - 1));
   };
 
@@ -39,6 +44,16 @@ export default function App() {
 
       <ProgressBar completed={completedCount} total={sentences.length} />
       <SentenceCard sentence={current} />
+
+      <Recorder
+        status={recorder.status}
+        elapsed={recorder.elapsed}
+        audioURL={recorder.audioURL}
+        micError={recorder.micError}
+        onStart={recorder.start}
+        onStop={recorder.stop}
+        onReset={recorder.reset}
+      />
 
       <button onClick={handleNext} disabled={currentIndex >= sentences.length - 1}>
         Next
