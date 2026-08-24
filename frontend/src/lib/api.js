@@ -1,69 +1,49 @@
-import { triggerDownload, writeFileInDir, toCSV } from "./files";
-import { mockRecognize } from "./speechMock";
-import { queueForSync, getPendingSync, clearSyncItem } from "./db";
+/* ============================================================================
+   api.js
+   ----------------------------------------------------------------------------
+   All calls to the backend live here. The backend URL is currently hardcoded
+   to localhost for early development — Step 7 moves this into an
+   environment variable (VITE_API_URL) once the backend is deployed
+   somewhere real.
 
-const isOnline = () => (typeof navigator === "undefined" ? true : navigator.onLine);
+   getSentences() tries the real backend first. If it's unreachable (backend
+   teammate hasn't started their server yet, or it's still being built),
+   this falls back to the local mock JSON so frontend work isn't blocked.
+   ============================================================================ */
 
-export const api = {
-  /* --------------------------- data collection --------------------------- */
-  // Real version (later): multipart/form-data POST to /api/recordings
-  async saveRecording({ dirHandle, filename, blob }) {
-    if (dirHandle) {
-      await writeFileInDir(dirHandle, filename, blob);
-    } else {
-      triggerDownload(blob, filename);
-    }
-    return { ok: true, filename };
-  },
+import mockSentences from "../mock/sentences.json";
 
-  // Real version (later): POST rows to the backend, or drop entirely if the
-  // backend derives the log from saved recordings server-side.
-  async writeLog({ dirHandle, rows }) {
-    const csvText = toCSV(rows);
-    if (dirHandle) {
-      await writeFileInDir(dirHandle, "recordings_log.csv", csvText);
-    } else {
-      triggerDownload(new Blob([csvText], { type: "text/csv;charset=utf-8;" }), "recordings_log.csv");
-    }
-  },
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
-  /* ------------------------------ patient app ------------------------------ */
-  // Real version (later): POST audio to /api/transcribe, which runs ASR +
-  // the correction model server-side and returns { recognizedText, chars,
-  // accuracyPct, ... }. If the network is down, this is queued and the UI
-  // shows a locally-generated placeholder so practice isn't blocked.
-  async analyzeRecording({ patientId, promptText, blob }) {
-    if (!isOnline()) {
-      await queueForSync({ type: "analyze", patientId, promptText, blob });
-    }
-    // Simulate network latency for a real ASR call.
-    await new Promise((r) => setTimeout(r, 900));
-    return mockRecognize(promptText, Date.now());
-  },
+export async function getSentences() {
+  try {
+    const res = await fetch(`${API_URL}/api/sentences`);
+    if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+    return { data: await res.json(), source: "backend" };
+  } catch (err) {
+    // Backend not reachable yet — fall back to local mock data so the UI
+    // still works during frontend-only development.
+    return { data: mockSentences, source: "mock" };
+  }
+}
 
-  // Real version (later): GET /api/tts?voice=<patientId> returning cloned
-  // audio of the corrected text. For now, the original recording is reused
-  // as a stand-in so the Playback screen has real audio to A/B against.
-  async synthesizeCorrectedAudio({ originalBlob }) {
-    await new Promise((r) => setTimeout(r, 700));
-    return originalBlob;
-  },
+// Uploads the recorded audio blob for a given sentence. Returns
+// { ok: true, ... } on success, or throws on failure so the caller can show
+// a retry option.
+export async function uploadRecording({ sentenceId, takeNumber, blob }) {
+  const form = new FormData();
+  form.append("sentence_id", sentenceId);
+  form.append("take_number", takeNumber);
+  form.append("audio", blob, `sentence_${sentenceId}_take${takeNumber}.webm`);
 
-  /* ------------------------------ offline sync ------------------------------ */
-  async getPendingCount() {
-    const items = await getPendingSync();
-    return items.length;
-  },
+  const res = await fetch(`${API_URL}/api/recordings`, {
+    method: "POST",
+    body: form,
+  });
 
-  // Flushes anything queued while offline. Real version: actually POST each
-  // item, then clear it on success.
-  async syncPending(onProgress) {
-    const items = await getPendingSync();
-    for (let i = 0; i < items.length; i++) {
-      await new Promise((r) => setTimeout(r, 400));
-      await clearSyncItem(items[i].id);
-      onProgress?.(i + 1, items.length);
-    }
-    return items.length;
-  },
-};
+  if (!res.ok) {
+    throw new Error(`Upload failed: ${res.status}`);
+  }
+
+  return res.json();
+}

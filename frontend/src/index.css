@@ -1,3 +1,241 @@
-@import "tailwindcss";
+* {
+  box-sizing: border-box;
+}
 
-@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #f7f5f1;
+  color: #262624;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+
+.mock-notice {
+  font-size: 13px;
+  color: #8a5a2a;
+  background: #fdf3e7;
+  border: 1px solid #eed8b8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+}
+
+/* progress */
+.progress-wrap {
+  margin: 12px 0 20px;
+}
+
+.progress-label {
+  font-size: 14px;
+  color: #6b6862;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e3dfd6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #3e6b64;
+  transition: width 0.3s ease;
+}
+
+/* sentence card */
+.sentence-card {
+  background: #fff;
+  border: 1px solid #e3dfd6;
+  border-radius: 16px;
+  padding: 36px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sentence-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9a968d;
+}
+
+.sentence-text {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 12px 0 0;
+  word-break: break-word;
+}
+
+.completed-badge {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3e6b64;
+  background: rgba(62, 107, 100, 0.1);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+/* buttons — min 44px tap target everywhere */
+button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: #3e6b64;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 20px;
+  transition: opacity 0.15s ease;
+}
+
+button:active {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* recorder */
+.recorder {
+  margin-bottom: 14px;
+}
+
+.mic-error {
+  background: #fbeeea;
+  border: 1px solid #e9c9bc;
+  color: #8a3e2a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.record-btn {
+  background: #c1604a;
+}
+
+.recording-active {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.rec-indicator {
+  color: #c1604a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-btn {
+  background: #262624;
+}
+
+.recorded-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.recorded-preview audio {
+  width: 100%;
+  height: 44px;
+}
+
+.rerecord-btn,
+.retake-btn,
+.retry-btn {
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+}
+
+/* upload states */
+.save-success {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.upload-success {
+  text-align: center;
+  color: #3e6b64;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.upload-error-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.upload-error {
+  text-align: center;
+  color: #c1604a;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+/* spacing between stacked action buttons */
+.app-shell > button,
+.upload-error-box,
+.save-success {
+  margin-bottom: 12px;
+}
+
+/* tablet and up: a little breathing room, no layout change (mobile-first single column by design) */
+@media (min-width: 768px) {
+  .app-shell {
+    padding-top: 48px;
+  }
+
+  .sentence-text {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-shell {
+    padding-top: 64px;
+  }
+}
