@@ -1,18 +1,40 @@
+* {
+  box-sizing: border-box;
+}
+
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 
-body {
+html, body {
   margin: 0;
+  min-height: 100%;
+}
+
+body {
   background: #f7f5f1;
   color: #262624;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 .app-shell {
+  width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: 20px 16px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header h1 {
+  font-size: 20px;
+  margin: 4px 0 8px;
 }
 
 .mock-notice {
@@ -22,16 +44,19 @@ body {
   border: 1px solid #eed8b8;
   border-radius: 8px;
   padding: 8px 12px;
+  margin: 0 0 12px;
 }
 
+/* progress */
 .progress-wrap {
-  margin: 16px 0 24px;
+  margin: 12px 0 20px;
 }
 
 .progress-label {
   font-size: 14px;
   color: #6b6862;
   margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-track {
@@ -47,13 +72,14 @@ body {
   transition: width 0.3s ease;
 }
 
+/* sentence card */
 .sentence-card {
   background: #fff;
   border: 1px solid #e3dfd6;
   border-radius: 16px;
-  padding: 40px 24px;
+  padding: 36px 20px;
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .sentence-label {
@@ -64,13 +90,27 @@ body {
 }
 
 .sentence-text {
-  font-size: 28px;
+  font-size: 26px;
+  line-height: 1.3;
   margin: 12px 0 0;
+  word-break: break-word;
 }
 
+.completed-badge {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3e6b64;
+  background: rgba(62, 107, 100, 0.1);
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+
+/* buttons — min 44px tap target everywhere */
 button {
   width: 100%;
-  height: 48px;
+  min-height: 48px;
   border-radius: 999px;
   border: none;
   background: #3e6b64;
@@ -78,15 +118,22 @@ button {
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  padding: 0 20px;
+  transition: opacity 0.15s ease;
+}
+
+button:active {
+  opacity: 0.85;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* recorder */
 .recorder {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .mic-error {
@@ -106,7 +153,7 @@ button:disabled {
 .recording-active {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
 }
 
@@ -123,45 +170,24 @@ button:disabled {
 .recorded-preview {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
 }
 
 .recorded-preview audio {
   width: 100%;
+  height: 44px;
 }
 
-.rerecord-btn {
+.rerecord-btn,
+.retake-btn,
+.retry-btn {
   background: white;
   color: #262624;
   border: 1px solid #e3dfd6;
 }
 
-.upload-success {
-  text-align: center;
-  color: #3e6b64;
-  font-weight: 600;
-  margin: 8px 0;
-}
-
-.upload-error {
-  text-align: center;
-  color: #c1604a;
-  font-weight: 600;
-  margin: 8px 0;
-}
-
-.completed-badge {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #3e6b64;
-  background: rgba(62, 107, 100, 0.1);
-  border-radius: 999px;
-  padding: 4px 12px;
-}
-
+/* upload states */
 .save-success {
   display: flex;
   flex-direction: column;
@@ -169,8 +195,47 @@ button:disabled {
   margin-bottom: 12px;
 }
 
-.retake-btn {
-  background: white;
-  color: #262624;
-  border: 1px solid #e3dfd6;
+.upload-success {
+  text-align: center;
+  color: #3e6b64;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.upload-error-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.upload-error {
+  text-align: center;
+  color: #c1604a;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+/* spacing between stacked action buttons */
+.app-shell > button,
+.upload-error-box,
+.save-success {
+  margin-bottom: 12px;
+}
+
+/* tablet and up: a little breathing room, no layout change (mobile-first single column by design) */
+@media (min-width: 768px) {
+  .app-shell {
+    padding-top: 48px;
+  }
+
+  .sentence-text {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-shell {
+    padding-top: 64px;
+  }
 }

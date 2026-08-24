@@ -100,7 +100,14 @@ export default function App() {
           </button>
         </div>
       )}
-      {uploadState === "error" && <p className="upload-error">Couldn't save. Try again.</p>}
+      {uploadState === "error" && (
+        <div className="upload-error-box">
+          <p className="upload-error">Couldn't save your recording. Check your connection.</p>
+          <button className="retry-btn" onClick={handleSave}>
+            Retry
+          </button>
+        </div>
+      )}
 
       <button onClick={handleNext} disabled={currentIndex >= sentences.length - 1}>
         Next
