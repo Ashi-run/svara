@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getSentences } from "./lib/api";
+import { getSentences, uploadRecording } from "./lib/api";
 import { useRecorder } from "./lib/useRecorder";
 import SentenceCard from "./components/SentenceCard";
 import ProgressBar from "./components/ProgressBar";
@@ -10,6 +10,7 @@ export default function App() {
   const [source, setSource] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [uploadState, setUploadState] = useState("idle"); // idle | uploading | success | error
 
   const recorder = useRecorder();
 
@@ -24,8 +25,20 @@ export default function App() {
   const current = sentences[currentIndex];
   const completedCount = sentences.filter((s) => s.completed).length;
 
+  const handleSave = async () => {
+    if (!recorder.blobRef.current || !current) return;
+    setUploadState("uploading");
+    try {
+      await uploadRecording({ sentenceId: current.id, blob: recorder.blobRef.current });
+      setUploadState("success");
+    } catch (err) {
+      setUploadState("error");
+    }
+  };
+
   const handleNext = () => {
     recorder.reset();
+    setUploadState("idle");
     setCurrentIndex((i) => Math.min(i + 1, sentences.length - 1));
   };
 
@@ -54,6 +67,15 @@ export default function App() {
         onStop={recorder.stop}
         onReset={recorder.reset}
       />
+
+      {recorder.status === "recorded" && uploadState !== "success" && (
+        <button onClick={handleSave} disabled={uploadState === "uploading"}>
+          {uploadState === "uploading" ? "Saving…" : "Save recording"}
+        </button>
+      )}
+
+      {uploadState === "success" && <p className="upload-success">Saved ✓</p>}
+      {uploadState === "error" && <p className="upload-error">Couldn't save. Try again.</p>}
 
       <button onClick={handleNext} disabled={currentIndex >= sentences.length - 1}>
         Next

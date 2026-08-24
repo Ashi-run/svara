@@ -136,3 +136,17 @@ button:disabled {
   color: #262624;
   border: 1px solid #e3dfd6;
 }
+
+.upload-success {
+  text-align: center;
+  color: #3e6b64;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.upload-error {
+  text-align: center;
+  color: #c1604a;
+  font-weight: 600;
+  margin: 8px 0;
+}
