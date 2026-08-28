@@ -12,3 +12,4 @@ checkpoint-*/
 __pycache__/
 .DS_Store
 augmented_wav*/
+results/
