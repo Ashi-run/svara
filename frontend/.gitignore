@@ -1,0 +1,64 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local environment overrides — never commit real API URLs/secrets
+.env.local
+
+# Python & Jupyter Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Google Colab / Local Drive Mounts
+/content/
+MyDrive/
+
+# Audio Data & Raw Datasets
+*.wav
+*.mp3
+*.flac
+*.ogg
+raw_ultrasuite_cleft/
+core-cleft/
+dataset.csv
+
+# Model Checkpoints & Large Artifacts
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# OS & IDE metadata
+.DS_Store
+.vscode/
+.idea/

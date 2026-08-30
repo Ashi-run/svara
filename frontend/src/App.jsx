@@ -41,9 +41,28 @@ export default function App() {
     })();
   }, []);
 
-  const handleAccept = async () => {
-    await setSetting("consentAccepted", true);
-    setConsentGiven(true);
+  const current = sentences[currentIndex];
+  const completedCount = sentences.filter((s) => s.completed).length;
+
+  const handleSave = async () => {
+    if (!recorder.blobRef.current || !current) return;
+    const nextTake = (current.takeCount || 0) + 1;
+    setUploadState("uploading");
+    try {
+      await uploadRecording({
+        sentenceId: current.id,
+        takeNumber: nextTake,
+        blob: recorder.blobRef.current,
+      });
+      setSentences((prev) =>
+        prev.map((s) =>
+          s.id === current.id ? { ...s, completed: true, takeCount: nextTake } : s
+        )
+      );
+      setUploadState("success");
+    } catch (err) {
+      setUploadState("error");
+    }
   };
 
   const handleSplashFinish = async () => {

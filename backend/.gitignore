@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env.local
+storage/audio/*.wav
+storage/audio/*.webm
+storage/dataset.csv
+models/

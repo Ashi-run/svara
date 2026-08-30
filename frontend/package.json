@@ -1,5 +1,5 @@
 {
-  "name": "cleft-speech-app",
+  "name": "frontend",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -16,9 +16,7 @@
     "jspdf": "^4.2.1",
     "framer-motion": "^11.11.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "recharts": "^3.10.1",
-    "tailwindcss": "^4.3.3"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
