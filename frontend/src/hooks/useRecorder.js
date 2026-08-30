@@ -111,6 +111,28 @@ export function useRecorder() {
     }
   }, []);
 
+  // Additive: pause/resume, using MediaRecorder's native pause/resume so the
+  // same in-progress recording continues (not a stop+restart, which would
+  // produce two separate clips). Existing consumers that never call these
+  // are unaffected - status simply never becomes "paused" for them.
+  const pause = useCallback(() => {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
+      mediaRecorderRef.current.pause();
+      clearInterval(timerRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      setStatus("paused");
+    }
+  }, []);
+
+  const resume = useCallback(() => {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "paused") {
+      mediaRecorderRef.current.resume();
+      timerRef.current = setInterval(() => setElapsed((e) => e + 1), 1000);
+      rafRef.current = requestAnimationFrame(tickLevels);
+      setStatus("recording");
+    }
+  }, [tickLevels]);
+
   const reset = useCallback(() => {
     if (audioURL) URL.revokeObjectURL(audioURL);
     setAudioURL(null);
@@ -129,6 +151,8 @@ export function useRecorder() {
     blobRef,
     start,
     stop,
+    pause,
+    resume,
     reset,
   };
 }

@@ -1,0 +1,28 @@
+Clinical & Speech Therapy Features 
+Hypernasality & Air-Leak Indicator:A real-time visual meter (e.g., green to red gradient)
+indicating nasal energy or resonance anomalies during plosive sounds ($p, b, t, d$), 
+warning the patient when nasal emission is occurring. 
+Target Phoneme Focus Practice:Interactive sentence filters targeted at specific compensatory articulation errors common in CLP 
+(e.g., glottal stops, pharyngeal fricatives, hypernasal vowels).
+Side-by-Side Audio Waveform Comparison:Overlay the patient's recorded audio waveform directly on top of a native/therapist reference audio waveform to show visual timing and intensity differences.
+Sustained Vowel/Phonation Timer:A dedicated exercise mode measuring maximum phonation time (MPT) for sustained vowels (e.g., "Ahhh"), 
+helping patients practice velopharyngeal closure and breath support.
+Word & Phoneme-Level Error Breakdown:Color-coded transcript displaying precise phoneme-level or word-level accuracy 
+(Green = Clear, Yellow = Moderate Distortions, Red = Compensatory Error/Omission).
+Engagement & Patient SupportGamified Speech Challenges (Kids & Young Patients):
+"Voice-Controlled Avatar": Maintain sustained vowel pitch or volume to move a character across a bridge or inflate a balloon.
+Daily Streak & Reward Badges: Micro-incentives for completing daily 5-minute practice routines.
+Therapist / SLP Data Export (PDF Report Generator):A one-tap button to export a weekly performance summary 
+(WER trends, clarity scores, recorded audio samples) formatted as a PDF report to share with their Speech-Language Pathologist (SLP).
+Custom Practice Deck Builder:Allows patients or their parents to create custom flashcards with everyday words, 
+family names, or specific school vocabulary they struggle to pronounce.
+Accessibility & Mobile UXSelf-Evaluation Scale (Pre & Post Session):A quick 1–5 emoji rating before and after sessions 
+("How tired does your voice feel today?") to track speech fatigue alongside ASR performance metrics.
+Visual Speech Mirror / Front Camera Viewfinder:Optional split-screen camera mode allowing patients to observe their lip, jaw, and mouth movements while recording target phonemes.
+Offline Recording Queue:Local caching for recordings so patients can complete exercises offline; audio automatically syncs to your FastAPI server once reconnected to Wi-Fi.
+Recommended Quick-Win Combination for Demo DayFeaturePrimary Benefit for CLP Patients
+Implementation Effort (Vibecoding)Phoneme-Level Word Highlighting
+Direct feedback on specific substituted/omitted soundsLow
+SLP Progress Report ExportConnects home practice to clinical careMedium
+Visual Mouth Camera / MirrorProvides visual feedback for lip/palate placement
+LowSustained Vowel / MPT TimerEvaluates velopharyngeal insufficiency (VPI) controlLow

@@ -92,3 +92,57 @@ export function mockRecognize(promptText, variabilitySeed = 0) {
     erroredSounds: Array.from(erroredSounds),
   };
 }
+
+// PhonemeReview.jsx calls this under a different name for the same shape -
+// kept as a thin alias rather than duplicating the logic above.
+export function analyzeRecording(promptText, variabilitySeed = 0) {
+  return mockRecognize(promptText, variabilitySeed);
+}
+
+/**
+ * Groups mockRecognize's char-level analysis by word, for the "word-level
+ * breakdown" strip PhonemeReview.jsx renders under the highlighted text.
+ * Deterministic for a given promptText (uses the prompt itself as the seed,
+ * so re-renders don't change which words are flagged mid-session).
+ *
+ * @param {string} promptText
+ * @returns {Array<{ word: string, tier: 'good'|'warn'|'error' }>}
+ */
+export function wordLevelBreakdown(promptText) {
+  const { chars } = mockRecognize(promptText, hashString(promptText));
+
+  const words = [];
+  let current = "";
+  let currentRelevant = 0;
+  let currentErrors = 0;
+
+  const flush = () => {
+    if (!current) return;
+    const tier = currentRelevant === 0 || currentErrors === 0
+      ? "good"
+      : currentErrors === currentRelevant
+      ? "error"
+      : "warn";
+    words.push({ word: current, tier });
+    current = "";
+    currentRelevant = 0;
+    currentErrors = 0;
+  };
+
+  for (let i = 0; i < promptText.length; i++) {
+    const rawChar = promptText[i];
+    const status = chars[i]?.status;
+    if (/\s/.test(rawChar)) {
+      flush();
+      continue;
+    }
+    current += rawChar;
+    if (status === "match" || status === "error") {
+      currentRelevant++;
+      if (status === "error") currentErrors++;
+    }
+  }
+  flush();
+
+  return words;
+}

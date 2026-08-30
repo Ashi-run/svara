@@ -1,0 +1,361 @@
+filename,intended_text,predicted_text,intended_clean,predicted_clean,wer
+paper.mp3,paper, There you go.,paper,there you go,3.0
+paper2.mp3,paper, Favourite.,paper,favourite,1.0
+paper3.mp3,paper, Paper.,paper,paper,0.0
+pencil.mp3,pencil, Ben in.,pencil,ben in,2.0
+pencil2.mp3,pencil, Ben in.,pencil,ben in,2.0
+pencil3.mp3,pencil, Ben in.,pencil,ben in,2.0
+apple.mp3,apple, Happy!,apple,happy,1.0
+apple2.mp3,apple, Thank you.,apple,thank you,2.0
+apple3.mp3,apple, Happy!,apple,happy,1.0
+purple.mp3,purple, Uh-oh.,purple,uhoh,1.0
+purple2.mp3,purple," Oh, oh no.",purple,oh oh no,3.0
+purple3.mp3,purple, bye bye,purple,bye bye,2.0
+table.mp3,table, A.M.W.,table,amw,1.0
+table2.mp3,table, Amen.,table,amen,1.0
+table3.mp3,table, Amen.,table,amen,1.0
+bottle.mp3,bottle, More in.,bottle,more in,2.0
+bottle2.mp3,bottle, More in.,bottle,more in,2.0
+bottle3.mp3,bottle, More it.,bottle,more it,2.0
+ball.mp3,ball, Bye.,ball,bye,1.0
+ball2.mp3,ball, Why?,ball,why,1.0
+ball3.mp3,ball, Moly.,ball,moly,1.0
+banana.mp3,banana, Marano,banana,marano,1.0
+banana2.mp3,banana, Marana,banana,marana,1.0
+banana3.mp3,banana, Manana,banana,manana,1.0
+umbrella.mp3,umbrella, Amrella,umbrella,amrella,1.0
+umbrella2.mp3,umbrella, I'm Rella.,umbrella,im rella,2.0
+umbrella3.mp3,umbrella, Amrela.,umbrella,amrela,1.0
+cabbage.mp3,cabbage," Yeah, me.",cabbage,yeah me,2.0
+cabbage2.mp3,cabbage," Yeah, me.",cabbage,yeah me,2.0
+cabbage3.mp3,cabbage," Yeah, me.",cabbage,yeah me,2.0
+papaya.mp3,papaya, Bye bye.,papaya,bye bye,2.0
+papaya2.mp3,papaya, Bye bye.,papaya,bye bye,2.0
+papaya3.mp3,papaya, Bye bye.,papaya,bye bye,2.0
+tiger.mp3,tiger, I'm good.,tiger,im good,2.0
+tiger2.mp3,tiger, I know,tiger,i know,2.0
+tiger3.mp3,tiger, I know.,tiger,i know,2.0
+potato.mp3,potato, What the hell?,potato,what the hell,3.0
+potato2.mp3,potato, But I don't.,potato,but i dont,3.0
+potato3.mp3,potato," Oh, there you go.",potato,oh there you go,4.0
+ticket.mp3,ticket, Yeah.,ticket,yeah,1.0
+ticket2.mp3,ticket, Yeah,ticket,yeah,1.0
+ticket3.mp3,ticket," Yeah, yeah",ticket,yeah yeah,2.0
+water.mp3,water, Morning.,water,morning,1.0
+water2.mp3,water, What the?,water,what the,2.0
+water3.mp3,water, What?,water,what,1.0
+doctor.mp3,doctor," No, no.",doctor,no no,2.0
+doctor2.mp3,doctor," No, don't.",doctor,no dont,2.0
+doctor3.mp3,doctor," No, no.",doctor,no no,2.0
+ladder.mp3,ladder, Laloo,ladder,laloo,1.0
+ladder2.mp3,ladder, Nanoo.,ladder,nanoo,1.0
+ladder3.mp3,ladder, Nanoo.,ladder,nanoo,1.0
+garden.mp3,garden, Good morning.,garden,good morning,2.0
+garden2.mp3,garden," No, no, no.",garden,no no no,3.0
+garden3.mp3,garden, Morning.,garden,morning,1.0
+candle.mp3,candle, And me.,candle,and me,2.0
+candle2.mp3,candle, And me.,candle,and me,2.0
+candle3.mp3,candle, You're new.,candle,youre new,2.0
+elevator.mp3,elevator," Anyway, oh",elevator,anyway oh,2.0
+elevator2.mp3,elevator," Anyway, yeah.",elevator,anyway yeah,2.0
+elevator3.mp3,elevator, Animate.,elevator,animate,1.0
+kite.mp3,kite, I,kite,i,1.0
+kite2.mp3,kite, Aye.,kite,aye,1.0
+kite3.mp3,kite, I,kite,i,1.0
+cookie.mp3,cookie, E.,cookie,e,1.0
+cookie2.mp3,cookie, I don't eat.,cookie,i dont eat,3.0
+cookie3.mp3,cookie, E.,cookie,e,1.0
+monkey.mp3,monkey, Man yi.,monkey,man yi,2.0
+monkey2.mp3,monkey, on E.,monkey,on e,2.0
+monkey3.mp3,monkey, Monty.,monkey,monty,1.0
+key.mp3,key, E,key,e,1.0
+key2.mp3,key, E,key,e,1.0
+key3.mp3,key, E,key,e,1.0
+cucumber.mp3,cucumber," Um, um, what?",cucumber,um um what,3.0
+cucumber2.mp3,cucumber, I'm younger.,cucumber,im younger,2.0
+cucumber3.mp3,cucumber," Um, what?",cucumber,um what,2.0
+basement.mp3,basement," Wait, wait.",basement,wait wait,2.0
+basement2.mp3,basement," No, no, no.",basement,no no no,3.0
+basement3.mp3,basement," Nint, nint.",basement,nint nint,2.0
+guitar.mp3,guitar, Good night.,guitar,good night,2.0
+guitar2.mp3,guitar, He earned it.,guitar,he earned it,3.0
+guitar3.mp3,guitar, We are.,guitar,we are,2.0
+electricity.mp3,electricity, Let me eat it.,electricity,let me eat it,4.0
+electricity2.mp3,electricity, And that is it.,electricity,and that is it,4.0
+electricity3.mp3,electricity, And let me eat it.,electricity,and let me eat it,5.0
+dragon.mp3,dragon, Dragon!,dragon,dragon,0.0
+dragon2.mp3,dragon, Dragon!,dragon,dragon,0.0
+dragon3.mp3,dragon," Yeah, thanks.",dragon,yeah thanks,2.0
+kangaroo.mp3,kangaroo, I'm not a noob.,kangaroo,im not a noob,4.0
+kangaroo2.mp3,kangaroo," Anya, no.",kangaroo,anya no,2.0
+kangaroo3.mp3,kangaroo, I'm gonna...,kangaroo,im gonna,2.0
+fish.mp3,fish, Fish!,fish,fish,0.0
+fish2.mp3,fish, Whee!,fish,whee,1.0
+fish3.mp3,fish, Hrich!,fish,hrich,1.0
+coffee.mp3,coffee," Oh, me.",coffee,oh me,2.0
+coffee2.mp3,coffee," Oh, wee.",coffee,oh wee,2.0
+coffee3.mp3,coffee," Oh, me.",coffee,oh me,2.0
+elephant.mp3,elephant, And it went.,elephant,and it went,3.0
+elephant2.mp3,elephant, Anything.,elephant,anything,1.0
+elephant3.mp3,elephant, Anyone?,elephant,anyone,1.0
+giraffe.mp3,giraffe, You know,giraffe,you know,2.0
+giraffe2.mp3,giraffe, You know.,giraffe,you know,2.0
+giraffe3.mp3,giraffe, You know,giraffe,you know,2.0
+vase.mp3,vase, Where is it?,vase,where is it,3.0
+vase2.mp3,vase, Who is it?,vase,who is it,3.0
+vase3.mp3,vase, Me.,vase,me,1.0
+television.mp3,television, animation,television,animation,1.0
+television2.mp3,television, Elimination.,television,elimination,1.0
+television3.mp3,television, Elevation,television,elevation,1.0
+seven.mp3,seven, Yes.,seven,yes,1.0
+seven2.mp3,seven, Have a nice day.,seven,have a nice day,4.0
+seven3.mp3,seven, Evan.,seven,evan,1.0
+envelope.mp3,envelope, Envala.,envelope,envala,1.0
+envelope2.mp3,envelope, And voila!,envelope,and voila,2.0
+envelope3.mp3,envelope, And Malah.,envelope,and malah,2.0
+vaccum.mp3,vacuum, Thank you.,vacuum,thank you,2.0
+vaccum2.mp3,vacuum, The Inns.,vacuum,the inns,2.0
+vaccum3.mp3,vacuum, Like y'all.,vacuum,like yall,2.0
+favourite.mp3,favourite, Family.,favourite,family,1.0
+favourite2.mp3,favourite, Favourite.,favourite,favourite,0.0
+favourite3.mp3,favourite, Family.,favourite,family,1.0
+sun.mp3,sun, Done.,sun,done,1.0
+sun2.mp3,sun, Done.,sun,done,1.0
+sun3.mp3,sun, Yay!,sun,yay,1.0
+glasses.mp3,glasses, G'la-eh,glasses,glaeh,1.0
+glasses2.mp3,glasses, Let it.,glasses,let it,2.0
+glasses3.mp3,glasses, Night night.,glasses,night night,2.0
+snake.mp3,snake, Thank you.,snake,thank you,2.0
+snake2.mp3,snake, Nay.,snake,nay,1.0
+snake3.mp3,snake, Me.,snake,me,1.0
+scissors.mp3,scissors, Thank you.,scissors,thank you,2.0
+scissors2.mp3,scissors, Isle,scissors,isle,1.0
+scissors3.mp3,scissors, Thank you.,scissors,thank you,2.0
+zebra.mp3,zebra, Zibra,zebra,zibra,1.0
+zebra2.mp3,zebra, Zimra.,zebra,zimra,1.0
+zebra3.mp3,zebra, Zebra.,zebra,zebra,0.0
+zipper.mp3,zipper, Yippe-bye.,zipper,yippebye,1.0
+zipper2.mp3,zipper, Nipal.,zipper,nipal,1.0
+zipper3.mp3,zipper, Yet more.,zipper,yet more,2.0
+sunglasses.mp3,sunglasses, Don't like it.,sunglasses,dont like it,3.0
+sunglasses2.mp3,sunglasses, Done like that.,sunglasses,done like that,3.0
+sunglasses3.mp3,sunglasses," Um, la, la.",sunglasses,um la la,3.0
+basket.mp3,basket, Not yet.,basket,not yet,2.0
+basket2.mp3,basket, My in it.,basket,my in it,3.0
+basket3.mp3,basket," My, eh.",basket,my eh,2.0
+dessert.mp3,dessert, Let's do it.,dessert,lets do it,3.0
+dessert2.mp3,dessert, Let's do it.,dessert,lets do it,3.0
+dessert3.mp3,dessert, Let's go.,dessert,lets go,2.0
+puzzle.mp3,puzzle, What's this?,puzzle,whats this,2.0
+puzzle2.mp3,puzzle, Puzzles,puzzle,puzzles,1.0
+puzzle3.mp3,puzzle, Puzzle.,puzzle,puzzle,0.0
+shoe.mp3,shoe, Shoo.,shoe,shoo,1.0
+shoe2.mp3,shoe, Shoo!,shoe,shoo,1.0
+shoe3.mp3,shoe, True.,shoe,true,1.0
+accuracy.mp3,accuracy, I can't eat.,accuracy,i cant eat,3.0
+accuracy2.mp3,accuracy, I didn't eat.,accuracy,i didnt eat,3.0
+accuracy3.mp3,accuracy, I unit E.,accuracy,i unit e,3.0
+mushroom.mp3,mushroom, My hero.,mushroom,my hero,2.0
+mushroom2.mp3,mushroom, My hero.,mushroom,my hero,2.0
+mushroom3.mp3,mushroom, My room.,mushroom,my room,2.0
+chair.mp3,chair, In.,chair,in,1.0
+chair2.mp3,chair, in,chair,in,1.0
+chair3.mp3,chair, In.,chair,in,1.0
+kitchen.mp3,kitchen, Ian.,kitchen,ian,1.0
+kitchen2.mp3,kitchen, It ends.,kitchen,it ends,2.0
+kitchen3.mp3,kitchen, Ian.,kitchen,ian,1.0
+cheese.mp3,cheese, Easy.,cheese,easy,1.0
+cheese2.mp3,cheese, is,cheese,is,1.0
+cheese3.mp3,cheese, E,cheese,e,1.0
+jacket.mp3,jacket," Yeah, it",jacket,yeah it,2.0
+jacket2.mp3,jacket," Yeah, yeah.",jacket,yeah yeah,2.0
+jacket3.mp3,jacket," Yeah, it...",jacket,yeah it,2.0
+orange.mp3,orange, Orange.,orange,orange,0.0
+orange2.mp3,orange, Orange!,orange,orange,0.0
+orange3.mp3,orange, Orange.,orange,orange,0.0
+bridge.mp3,bridge, Blitz!,bridge,blitz,1.0
+bridge2.mp3,bridge, Me.,bridge,me,1.0
+bridge3.mp3,bridge, BLEED!,bridge,bleed,1.0
+magic.mp3,magic, Nighty.,magic,nighty,1.0
+magic2.mp3,magic, Nighty.,magic,nighty,1.0
+magic3.mp3,magic, Na-di.,magic,nadi,1.0
+moon.mp3,moon, Moon.,moon,moon,0.0
+moon2.mp3,moon, Moon.,moon,moon,0.0
+moon3.mp3,moon, Moon.,moon,moon,0.0
+hammer.mp3,hammer, I'm late.,hammer,im late,2.0
+hammer2.mp3,hammer, I'm a,hammer,im a,2.0
+hammer3.mp3,hammer, Hanler.,hammer,hanler,1.0
+mountain.mp3,mountain, Mon-Ain.,mountain,monain,1.0
+mountain2.mp3,mountain, Lone Aang.,mountain,lone aang,2.0
+mountain3.mp3,mountain, Mom and Aang.,mountain,mom and aang,3.0
+nose.mp3,nose, No.,nose,no,1.0
+nose2.mp3,nose, No.,nose,no,1.0
+nose3.mp3,nose, noise,nose,noise,1.0
+asynchronously.mp3,asynchronously, I think I'll let you.,asynchronously,i think ill let you,5.0
+asynchronously2.mp3,asynchronously, I think not at me.,asynchronously,i think not at me,5.0
+asynchronously3.mp3,asynchronously," I think you're on it, me.",asynchronously,i think youre on it me,6.0
+sunshine.mp3,sunshine, And shame.,sunshine,and shame,2.0
+sunshine2.mp3,sunshine, Unshame.,sunshine,unshame,1.0
+sunshine3.mp3,sunshine, and chain.,sunshine,and chain,2.0
+morning.mp3,morning, Morning.,morning,morning,0.0
+morning2.mp3,morning, Morning.,morning,morning,0.0
+morning3.mp3,morning, Morning.,morning,morning,0.0
+window.mp3,window, When? No.,window,when no,2.0
+window2.mp3,window, When no,window,when no,2.0
+window3.mp3,window, When? No.,window,when no,2.0
+dinner.mp3,dinner, Nin-Nan.,dinner,ninnan,1.0
+dinner2.mp3,dinner, Ninger.,dinner,ninger,1.0
+dinner3.mp3,dinner, Ninan.,dinner,ninan,1.0
+lemon.mp3,lemon, Lemon.,lemon,lemon,0.0
+lemon2.mp3,lemon, Lemon.,lemon,lemon,0.0
+lemon3.mp3,lemon, Lemon.,lemon,lemon,0.0
+lion.mp3,lion, Lion.,lion,lion,0.0
+lion2.mp3,lion, Nayan,lion,nayan,1.0
+lion3.mp3,lion, Ryan.,lion,ryan,1.0
+yellow.mp3,yellow, Yellow.,yellow,yellow,0.0
+yellow2.mp3,yellow, Yalloo!,yellow,yalloo,1.0
+yellow3.mp3,yellow, Hello.,yellow,hello,1.0
+balloon.mp3,balloon, Melon.,balloon,melon,1.0
+balloon2.mp3,balloon, Venue.,balloon,venue,1.0
+balloon3.mp3,balloon, Melune.,balloon,melune,1.0
+rabbit.mp3,rabbit, Let me.,rabbit,let me,2.0
+rabbit2.mp3,rabbit, Love you.,rabbit,love you,2.0
+rabbit3.mp3,rabbit, Love you.,rabbit,love you,2.0
+achieves.mp3,achieves, I am...,achieves,i am,2.0
+achieves2.mp3,achieves, I mean...,achieves,i mean,2.0
+achieves3.mp3,achieves, I eat.,achieves,i eat,2.0
+carrot.mp3,carrot," Yeah, I know it.",carrot,yeah i know it,4.0
+carrot2.mp3,carrot," Yeah, I know it.",carrot,yeah i know it,4.0
+carrot3.mp3,carrot, End of session.,carrot,end of session,3.0
+analysis.mp3,analysis, And then it...,analysis,and then it,3.0
+analysis2.mp3,analysis, And then...,analysis,and then,2.0
+analysis3.mp3,analysis, I love you.,analysis,i love you,3.0
+roller.mp3,roller, You're all done.,roller,youre all done,3.0
+roller2.mp3,roller, Roll it.,roller,roll it,2.0
+roller3.mp3,roller, Roll it.,roller,roll it,2.0
+library.mp3,library, I'm ready.,library,im ready,2.0
+library2.mp3,library, I'm ready.,library,im ready,2.0
+library3.mp3,library, Live duty.,library,live duty,2.0
+mirror.mp3,mirror, Major.,mirror,major,1.0
+mirror2.mp3,mirror, Me neither.,mirror,me neither,2.0
+mirror3.mp3,mirror, Me neither.,mirror,me neither,2.0
+bottle table.mp3,The bottle is on the table., No more unease on the game.,the bottle is on the table,no more unease on the game,0.6666666666666666
+bottletable.mp3,The bottle is on the table., Number 8 is on the 8th minute.,the bottle is on the table,number 8 is on the 8th minute,0.6666666666666666
+bottle_table.mp3,The bottle is on the table., Number one is on the table.,the bottle is on the table,number one is on the table,0.3333333333333333
+favcolorpurple.mp3,My favorite color is purple., My favorite color is purple.,my favorite color is purple,my favorite color is purple,0.0
+fav color purple.mp3,My favorite color is purple., My favorite color is purple.,my favorite color is purple,my favorite color is purple,0.0
+my fav clr.mp3,My favorite color is purple., My favorite color is purple.,my favorite color is purple,my favorite color is purple,0.0
+the doctor gave me.mp3,The doctor gave me a ticket.," You know, don't give me what you get.",the doctor gave me a ticket,you know dont give me what you get,1.1666666666666667
+doctor gave ticket.mp3,The doctor gave me a ticket.," No, no, don't give me. Uh, yeah.",the doctor gave me a ticket,no no dont give me uh yeah,1.0
+doctor ticket.mp3,The doctor gave me a ticket.," Do you know any of me? Uh, yeah.",the doctor gave me a ticket,do you know any of me uh yeah,1.1666666666666667
+please pass potato.mp3,Please pass the potato and cabbage., Please vote no more at all and make it a win.,please pass the potato and cabbage,please vote no more at all and make it a win,1.5
+pass potato cabbage.mp3,Please pass the potato and cabbage., This is a new model and new image.,please pass the potato and cabbage,this is a new model and new image,1.1666666666666667
+potato cabbage.mp3,Please pass the potato and cabbage., Please follow the tutorial and look forward to it.,please pass the potato and cabbage,please follow the tutorial and look forward to it,1.0
+the tiger garden wall.mp3,The tiger climbed the garden wall., I got a lemon. You got a mole.,the tiger climbed the garden wall,i got a lemon you got a mole,1.3333333333333333
+tiger climbed.mp3,The tiger climbed the garden wall.," You take a lemon, you cut it in one.",the tiger climbed the garden wall,you take a lemon you cut it in one,1.5
+climbed garden wall.mp3,The tiger climbed the garden wall., The Liger Limer. The Garden Wall.,the tiger climbed the garden wall,the liger limer the garden wall,0.3333333333333333
+monkey eating.mp3,I saw a monkey eating a cookie.," I am M-I-E, E-N-O-U-E.",i saw a monkey eating a cookie,i am mie enoue,0.8571428571428571
+eating cookie.mp3,I saw a monkey eating a cookie., I am E-M-I-E-N-U-E.,i saw a monkey eating a cookie,i am emienue,0.8571428571428571
+saw monkey.mp3,I saw a monkey eating a cookie.," Hi, I'm M1E and I'm English.",i saw a monkey eating a cookie,hi im m1e and im english,1.0
+dragon flew.mp3,The dragon flew over the kangaroo., The dragon knew over the angle.,the dragon flew over the kangaroo,the dragon knew over the angle,0.3333333333333333
+flew over.mp3,The dragon flew over the kangaroo.," Look at him, he's so cute. He's like a baby.",the dragon flew over the kangaroo,look at him hes so cute hes like a baby,1.6666666666666667
+over kangaroo.mp3,The dragon flew over the kangaroo.," Nhi ra ngel liu, omel nyi ngang nga lung.",the dragon flew over the kangaroo,nhi ra ngel liu omel nyi ngang nga lung,1.5
+wore sunglasses.mp3,She wore sunglasses to the garden., She will don't let it running on it.,she wore sunglasses to the garden,she will dont let it running on it,1.1666666666666667
+she wore sunglasses.mp3,She wore sunglasses to the garden.," See you all, and I'll see you in the next one.",she wore sunglasses to the garden,see you all and ill see you in the next one,1.6666666666666667
+sunglasses to garden.mp3,She wore sunglasses to the garden., He will then let it running on it.,she wore sunglasses to the garden,he will then let it running on it,1.3333333333333333
+the zebra jumped.mp3,The zebra jumped over the basket.," This is my friend, Omar Dima Iq.",the zebra jumped over the basket,this is my friend omar dima iq,1.1666666666666667
+zebra jumped.mp3,The zebra jumped over the basket., That's it for today. Thank you for watching.,the zebra jumped over the basket,thats it for today thank you for watching,1.3333333333333333
+jumped over basket.mp3,The zebra jumped over the basket., This is my mom. I love you.,the zebra jumped over the basket,this is my mom i love you,1.1666666666666667
+we are cheese.mp3,We ate cheese in the kitchen., We ate yeast in the eating.,we ate cheese in the kitchen,we ate yeast in the eating,0.3333333333333333
+ate cheese.mp3,We ate cheese in the kitchen., We ate ease in the eating.,we ate cheese in the kitchen,we ate ease in the eating,0.3333333333333333
+cheese in kitchen.mp3,We ate cheese in the kitchen., Me ate ease in the eating.,we ate cheese in the kitchen,me ate ease in the eating,0.5
+rabit hid.mp3,The rabbit hid behind the mirror., See you in the next video!,the rabbit hid behind the mirror,see you in the next video,1.0
+rabit hid behind.mp3,The rabbit hid behind the mirror., Did I miss him? Me or him in the mirror?,the rabbit hid behind the mirror,did i miss him me or him in the mirror,1.3333333333333333
+hid behind mirror.mp3,The rabbit hid behind the mirror., Then I made head behind the mirror.,the rabbit hid behind the mirror,then i made head behind the mirror,0.6666666666666666
+mother made.mp3,My mother made dinner this morning., My mother made dinner this morning.,my mother made dinner this morning,my mother made dinner this morning,0.0
+made dinner.mp3,My mother made dinner this morning., My my name is Nina. Good morning.,my mother made dinner this morning,my my name is nina good morning,0.8333333333333334
+made dinner morning.mp3,My mother made dinner this morning., My mother made dinner this morning.,my mother made dinner this morning,my mother made dinner this morning,0.0
+window faces.mp3,The window faces the mountain.," You will not win, you won't win.",the window faces the mountain,you will not win you wont win,1.4
+the window.mp3,The window faces the mountain.," Now we note the end, name our own end.",the window faces the mountain,now we note the end name our own end,1.6
+window mountain.mp3,The window faces the mountain.," There will be no witness, no one in.",the window faces the mountain,there will be no witness no one in,1.6
+forgot umbrella.mp3,I forgot my umbrella at the library., I forgot my umbrella in the library.,i forgot my umbrella at the library,i forgot my umbrella in the library,0.14285714285714285
+i forgot my umbrella.mp3,I forgot my umbrella at the library., I forgot my umbrella and then I'm ready.,i forgot my umbrella at the library,i forgot my umbrella and then im ready,0.5714285714285714
+umbrella at library.mp3,I forgot my umbrella at the library., I forgot my umbrella and the library.,i forgot my umbrella at the library,i forgot my umbrella and the library,0.14285714285714285
+magic show.mp3,The magic show starts at seven.," No money, you. Not a man.",the magic show starts at seven,no money you not a man,1.0
+show starts.mp3,The magic show starts at seven., You might need to use the level.,the magic show starts at seven,you might need to use the level,1.1666666666666667
+the magic starts.mp3,The magic show starts at seven.," Do you have a show? Yeah, I haven't.",the magic show starts at seven,do you have a show yeah i havent,1.1666666666666667
+glasses and scissors.mp3,Can you pass the scissors and glasses?, Can you put the easel and net it?,can you pass the scissors and glasses,can you put the easel and net it,0.5714285714285714
+can you pass the.mp3,Can you pass the scissors and glasses?, Can you pass the easel and let it?,can you pass the scissors and glasses,can you pass the easel and let it,0.42857142857142855
+pass scissors and.mp3,Can you pass the scissors and glasses?, Can you pass the scissors and get it?,can you pass the scissors and glasses,can you pass the scissors and get it,0.2857142857142857
+elephant drank.mp3,The elephant drank water from the vase., The element ran more in runway way.,the elephant drank water from the vase,the element ran more in runway way,0.8571428571428571
+elephant water.mp3,The elephant drank water from the vase., The element lamp won't run away.,the elephant drank water from the vase,the element lamp wont run away,0.8571428571428571
+elephant drank water.mp3,The elephant drank water from the vase., The anime drag won't end in vain.,the elephant drank water from the vase,the anime drag wont end in vain,0.8571428571428571
+brother fixed.mp3,My brother fixed the ladder yesterday., My brother made the ladle for me.,my brother fixed the ladder yesterday,my brother made the ladle for me,0.6666666666666666
+my brother fix.mp3,My brother fixed the ladder yesterday., My brother will do that only.,my brother fixed the ladder yesterday,my brother will do that only,0.6666666666666666
+bro fixed ladder.mp3,My brother fixed the ladder yesterday., My brother needs to learn a new language.,my brother fixed the ladder yesterday,my brother needs to learn a new language,1.0
+candle next.mp3,The candle is next to the envelope., Make a nail in next to the envelopes.,the candle is next to the envelope,make a nail in next to the envelopes,0.7142857142857143
+candle next to.mp3,The candle is next to the envelope., The handle is next to the envelope.,the candle is next to the envelope,the handle is next to the envelope,0.14285714285714285
+next to envelope.mp3,The candle is next to the envelope., The end is next to the envelope.,the candle is next to the envelope,the end is next to the envelope,0.14285714285714285
+coffee better.mp3,I like coffee better than tea., I like Mommy better than E.,i like coffee better than tea,i like mommy better than e,0.3333333333333333
+like coffee.mp3,I like coffee better than tea.," I like OP, but in an E.",i like coffee better than tea,i like op but in an e,0.8333333333333334
+coffee better tea.mp3,I like coffee better than tea., I like all me men and I,i like coffee better than tea,i like all me men and i,0.8333333333333334
+every morning water plants.mp3,"Every morning, I water the plants in my garden before breakfast."," Every morning, I water deep land in my garden with more rain water.",every morning i water the plants in my garden before breakfast,every morning i water deep land in my garden with more rain water,0.5454545454545454
+water plants before.mp3,"Every morning, I water the plants in my garden before breakfast."," Every morning, I will edit plans in my garden with more free work.",every morning i water the plants in my garden before breakfast,every morning i will edit plans in my garden with more free work,0.6363636363636364
+water before breakfast.mp3,"Every morning, I water the plants in my garden before breakfast."," Good morning, I'm on a deep land in my garden with more big plants.",every morning i water the plants in my garden before breakfast,good morning im on a deep land in my garden with more big plants,0.9090909090909091
+doctor asked me.mp3,The doctor asked me to describe how the accident happened.," You know, it's not me doing it right, how yet it didn't happen.",the doctor asked me to describe how the accident happened,you know its not me doing it right how yet it didnt happen,1.1
+doctor how accident.mp3,The doctor asked me to describe how the accident happened.," You know, it's all in me. You didn't like how yet it didn't happen.",the doctor asked me to describe how the accident happened,you know its all in me you didnt like how yet it didnt happen,1.2
+how accident happened.mp3,The doctor asked me to describe how the accident happened.," You know, there are only unique lives how yet you didn't happen.",the doctor asked me to describe how the accident happened,you know there are only unique lives how yet you didnt happen,1.1
+favourite memory visited.mp3,My favorite memory is the summer we visited my grandmother's house., My favorite memory is the summer we visited my grandmother's house.,my favorite memory is the summer we visited my grandmothers house,my favorite memory is the summer we visited my grandmothers house,0.0
+fav grandmother's house.mp3,My favorite memory is the summer we visited my grandmother's house., My favorite memory is that someone visited my grandmother's house.,my favorite memory is the summer we visited my grandmothers house,my favorite memory is that someone visited my grandmothers house,0.2727272727272727
+fav memory visited house.mp3,My favorite memory is the summer we visited my grandmother's house., My favorite memory is that someone visited my grandmother's house.,my favorite memory is the summer we visited my grandmothers house,my favorite memory is that someone visited my grandmothers house,0.2727272727272727
+bridge connects old city.mp3,The bridge connects the old city to the new shopping center., Don't forget to subscribe to the channel.,the bridge connects the old city to the new shopping center,dont forget to subscribe to the channel,0.8181818181818182
+bridge connects shopping centre.mp3,The bridge connects the old city to the new shopping center.," Love it and it, new old 80s to the new shopping ender.",the bridge connects the old city to the new shopping center,love it and it new old 80s to the new shopping ender,0.6363636363636364
+bridge new shopping.mp3,The bridge connects the old city to the new shopping center., Now let's go back to the new shopping center.,the bridge connects the old city to the new shopping center,now lets go back to the new shopping center,0.5454545454545454
+finish homework.mp3,I usually finish my homework before dinner so I can relax.," I usually finish my homework with all Nina, so I can relax.",i usually finish my homework before dinner so i can relax,i usually finish my homework with all nina so i can relax,0.2727272727272727
+finish before dinner.mp3,I usually finish my homework before dinner so I can relax., I usually finish my homework with all the notes so I can relax.,i usually finish my homework before dinner so i can relax,i usually finish my homework with all the notes so i can relax,0.36363636363636365
+before dinner relax.mp3,I usually finish my homework before dinner so I can relax., I usually finish my homework with more dinner so I can relax.,i usually finish my homework before dinner so i can relax,i usually finish my homework with more dinner so i can relax,0.18181818181818182
+kitchen smelled fresh.mp3,The kitchen smelled like fresh cookies and warm cinnamon., Thank you for watching and see you in the next video.,the kitchen smelled like fresh cookies and warm cinnamon,thank you for watching and see you in the next video,1.2222222222222223
+kitchen fresh cookies.mp3,The kitchen smelled like fresh cookies and warm cinnamon., Let it in the oven like bread and eat and warm dinner.,the kitchen smelled like fresh cookies and warm cinnamon,let it in the oven like bread and eat and warm dinner,1.0
+kitchen cookies cinnamon.mp3,The kitchen smelled like fresh cookies and warm cinnamon., There isn't much like fresh food and mom didn't want it.,the kitchen smelled like fresh cookies and warm cinnamon,there isnt much like fresh food and mom didnt want it,0.8888888888888888
+guitar every evening.mp3,She practices the guitar every evening after her college classes., She read it in detail every evening of the hour or the night.,she practices the guitar every evening after her college classes,she read it in detail every evening of the hour or the night,1.0
+she practices guitar every.mp3,She practices the guitar every evening after her college classes., She read it in the guitar every evening after her birthday.,she practices the guitar every evening after her college classes,she read it in the guitar every evening after her birthday,0.5
+guitar college classes.mp3,She practices the guitar every evening after her college classes., I keep writing to the guitar every evening after her call is ready.,she practices the guitar every evening after her college classes,i keep writing to the guitar every evening after her call is ready,0.7
+mountain train longer.mp3,The mountain trail was longer than we expected it to be., The mountain rail was longer than we expected it to be.,the mountain trail was longer than we expected it to be,the mountain rail was longer than we expected it to be,0.09090909090909091
+mountain train was longer.mp3,The mountain trail was longer than we expected it to be.," The mountain trail was long enough, then we were ready to leave.",the mountain trail was longer than we expected it to be,the mountain trail was long enough then we were ready to leave,0.5454545454545454
+mountain longer than expected.mp3,The mountain trail was longer than we expected it to be., The mount and rail was longer than we were going to be.,the mountain trail was longer than we expected it to be,the mount and rail was longer than we were going to be,0.45454545454545453
+my favourite subject.mp3,My favorite subject in school was always mathematics and science., My favorite subject in all was always my image and time.,my favorite subject in school was always mathematics and science,my favorite subject in all was always my image and time,0.4
+fav subj maths.mp3,My favorite subject in school was always mathematics and science., My name is Lita Jett and all was only Mathematics time down.,my favorite subject in school was always mathematics and science,my name is lita jett and all was only mathematics time down,0.9
+favourite subject was always maths.mp3,My favorite subject in school was always mathematics and science.," My favorite subject in all of us, always mad at me and dying.",my favorite subject in school was always mathematics and science,my favorite subject in all of us always mad at me and dying,0.7
+we planned picnic.mp3,We planned a picnic near the lake for the weekend., Plan a picnic near the lake for the weekend.,we planned a picnic near the lake for the weekend,plan a picnic near the lake for the weekend,0.2
+picnic near the lake.mp3,We planned a picnic near the lake for the weekend., We planned a picnic near the lake for the weekend.,we planned a picnic near the lake for the weekend,we planned a picnic near the lake for the weekend,0.0
+planned picnic near lake.mp3,We planned a picnic near the lake for the weekend., We planned a picnic near the lake for the weekend.,we planned a picnic near the lake for the weekend,we planned a picnic near the lake for the weekend,0.0
+aaa.mp3,aaa, Eeeeeeeeeeeeeee,aaa,eeeeeeeeeeeeeee,1.0
+aaa2.mp3,aaa, Eeeeeeeeeeeeeee,aaa,eeeeeeeeeeeeeee,1.0
+aaa3.mp3,aaa, Eeeeeeeeeeeeeee,aaa,eeeeeeeeeeeeeee,1.0
+aaa4.mp3,aaa, Eeeeeeeeeeeeeee,aaa,eeeeeeeeeeeeeee,1.0
+eee.mp3,eee, Eeeeeeeeeeeeeee,eee,eeeeeeeeeeeeeee,1.0
+eee2.mp3,eee, EEEEEEEEEEEE,eee,eeeeeeeeeeee,1.0
+eee3.mp3,eee, MMMMMMMM,eee,mmmmmmmm,1.0
+eee4.mp3,eee, EEEEEEEEEEEEEEE,eee,eeeeeeeeeeeeeee,1.0
+iii.mp3,iii, I... I...,iii,i i,2.0
+iii2.mp3,iii," Ay, ay, ay.",iii,ay ay ay,3.0
+iii3.mp3,iii, Bye!,iii,bye,1.0
+iii4.mp3,iii, Bye!,iii,bye,1.0
+ooo.mp3,ooo, Oooooooooooooooo,ooo,oooooooooooooooo,1.0
+ooo2.mp3,ooo, Ooooooooooooooo,ooo,ooooooooooooooo,1.0
+ooo3.mp3,ooo, Ooooooooooooooo,ooo,ooooooooooooooo,1.0
+ooo4.mp3,ooo, Aaaaaaaaaaaaaa,ooo,aaaaaaaaaaaaaa,1.0
+uuu.mp3,uuu, Yo!,uuu,yo,1.0
+uuu2.mp3,uuu," Yo, yo, yo.",uuu,yo yo yo,3.0
+uuu3.mp3,uuu, Yooooooooooooooo!,uuu,yooooooooooooooo,1.0
+uuu4.mp3,uuu," Yo, yo, yo.",uuu,yo yo yo,3.0
+focused_day.mp3,"I woke up at 7, went for a quick walk to get some fresh air. Came back, had a shower and breakfast. Then I sat and revised notes for 1 hour before heading to college. Attended all classes, and in the evening I worked out a bit and read a book. "," I woke up at 7, went for a meeting hall to get some fresh air. In that, I had a shower and a quick bath. Then I asked, and if I knew what went hard, before heading to morning, I ended up like this. And in the evening, I woke out of the bed and read a book.",i woke up at 7 went for a quick walk to get some fresh air came back had a shower and breakfast then i sat and revised notes for 1 hour before heading to college attended all classes and in the evening i worked out a bit and read a book,i woke up at 7 went for a meeting hall to get some fresh air in that i had a shower and a quick bath then i asked and if i knew what went hard before heading to morning i ended up like this and in the evening i woke out of the bed and read a book,0.49019607843137253
+morning routines.mp3,"This morning I woke up at 6:30, freshened up and went to the temple. After that I recorded some voice notes for my project. Then I attended all my classes. Later I had my lunch - lemon rice, it was really good and spent some time relaxing before getting back to the work. "," This morning, I woke up at 6.30, break your lunch and went to the temple. After that, I ordered some white notes for my project. Then, I had ended all my classes later I had my lunch, lemon rice. It was really good and spent some time relaxing before getting back to the work.",this morning i woke up at 630 freshened up and went to the temple after that i recorded some voice notes for my project then i attended all my classes later i had my lunch  lemon rice it was really good and spent some time relaxing before getting back to the work,this morning i woke up at 630 break your lunch and went to the temple after that i ordered some white notes for my project then i had ended all my classes later i had my lunch lemon rice it was really good and spent some time relaxing before getting back to the work,0.1346153846153846
+capstone proj_1.mp3,I am working on a capstone project titled ' Personalized voice preserving speech correction system for cleft lip and palate patients. So I am building a personalized AI system that recognizes mispronounced speech from a cleft lip or palate patients.," I am voting on an action project that is multiline wide-preserving V-Elicium system for left-lipped and valid regions. So, I am using a multilined AI system that recognizes McDonald's V from a left-lip or valid region.",i am working on a capstone project titled  personalized voice preserving speech correction system for cleft lip and palate patients so i am building a personalized ai system that recognizes mispronounced speech from a cleft lip or palate patients,i am voting on an action project that is multiline widepreserving velicium system for leftlipped and valid regions so i am using a multilined ai system that recognizes mcdonalds v from a leftlip or valid region,0.5384615384615384
+capstone proj tracks.mp3,"I've completed data collection - around 358 personal speech recordings, each paired with the correct intended word or sentence. I then measured a baseline: I ran the unmodified Whisper speech recognition model on my recordings and got a starting Word Error Rate "," I have completed data analytics around 388% of the audience. Even with the internet world or internet, I then measured a bit like I ran the unmodified which would be the only model on my audience and got a",ive completed data collection  around 358 personal speech recordings each paired with the correct intended word or sentence i then measured a baseline i ran the unmodified whisper speech recognition model on my recordings and got a starting word error rate,i have completed data analytics around 388 of the audience even with the internet world or internet i then measured a bit like i ran the unmodified which would be the only model on my audience and got a,0.6097560975609756
+1-20.mp3,"one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty"," 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,",one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 123456789101112131415,1.0
+1to20.mp3,"one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty"," 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. 1,2,3,4,5,6,7,8,9,10,12,13,14,15,17,18,19,20.",one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 123456789101213141517181920,1.0
+today weather.mp3,"Today in Jadcherla it’s cloudy and humid with a temperature around 23°C. There’s a high chance of showers through the afternoon and evening, with rain likely picking up later at night. Expect about 0.83 inches of rain for the day and humidity staying around 96%. The air quality is good. Overall it’s a cool, wet day so keep an umbrella handy if you’re heading out. "," Today, in your gala, it is a lonely and humid with an empire around 33 degrees and ignorant. There is a height and a shovel through your moon and evening, with rain lightly making of later at night. It fits about 0.83 inches of rain.",today in jadcherla its cloudy and humid with a temperature around 23c theres a high chance of showers through the afternoon and evening with rain likely picking up later at night expect about 083 inches of rain for the day and humidity staying around 96 the air quality is good overall its a cool wet day so keep an umbrella handy if youre heading out,today in your gala it is a lonely and humid with an empire around 33 degrees and ignorant there is a height and a shovel through your moon and evening with rain lightly making of later at night it fits about 083 inches of rain,0.8153846153846154
+vege food.mp3,"Vegetarian food in Hyderabad is actually really good — don’t worry, it’s not all about biryani Hyderabad’s veg scene is a mix of Telugu, Maharashtrian and South Indian flavors, with lots of spice and ghee."," Vegetarian food in Hyderabad is actually really good. Don't worry, it's not all about biryani. Hydrabad, right in, is a bit of a local Maharashtrian and South Indian language with lots of minds and ears.",vegetarian food in hyderabad is actually really good  dont worry its not all about biryani hyderabads veg scene is a mix of telugu maharashtrian and south indian flavors with lots of spice and ghee,vegetarian food in hyderabad is actually really good dont worry its not all about biryani hydrabad right in is a bit of a local maharashtrian and south indian language with lots of minds and ears,0.2647058823529412
+ML Model talk.mp3,"Machine Learning models are everywhere today. We can talk about basic types like supervised and unsupervised learning, popular algorithms like decision trees, random forests, and neural networks, and modern ones like transformers that power ChatGPT and other LLMs."," My in-learning models are everywhere today. We can talk about many types like supervised and un-supervised learning, popular algorithms like the in-design, random models, and neural networks, and modern ones like the performance, the power, the activity, and other",machine learning models are everywhere today we can talk about basic types like supervised and unsupervised learning popular algorithms like decision trees random forests and neural networks and modern ones like transformers that power chatgpt and other llms,my inlearning models are everywhere today we can talk about many types like supervised and unsupervised learning popular algorithms like the indesign random models and neural networks and modern ones like the performance the power the activity and other,0.3157894736842105
+ML model.mp3,"Popular algorithms like decision trees, random forests, and neural networks, and modern ones like transformers that power ChatGPT and other LLMs. Other interesting topics are model training, fine-tuning, overfitting, evaluation metrics, and real-world uses in healthcare."," Popular ones like this isn't the random forest and neural network and modern ones like transformer network and GPT and other elements. Other inputtings of it are model training, fine tuning, overprinting, evaluating metric and real-world user interface.",popular algorithms like decision trees random forests and neural networks and modern ones like transformers that power chatgpt and other llms other interesting topics are model training finetuning overfitting evaluation metrics and realworld uses in healthcare,popular ones like this isnt the random forest and neural network and modern ones like transformer network and gpt and other elements other inputtings of it are model training fine tuning overprinting evaluating metric and realworld user interface,0.6111111111111112
