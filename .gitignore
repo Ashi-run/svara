@@ -13,3 +13,13 @@ __pycache__/
 .DS_Store
 augmented_wav*/
 results/
+
+# Ignore Large Model Weights & Raw Datasets
+*.safetensors
+*.bin
+*.pth
+*.onnx
+*.wav
+*.mp4
+backend/ADAPTER_DIR/
+results/adapters/
