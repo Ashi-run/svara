@@ -18,6 +18,8 @@ Run locally with:
 
 import difflib
 import io
+import av
+import librosa
 import os
 from urllib.parse import quote
 
@@ -56,15 +58,48 @@ def health():
     return {"ok": True}
 
 
-def _load_audio_from_upload(raw_bytes: bytes) -> np.ndarray:
-    """Decode uploaded audio bytes to mono float32 @ 16kHz."""
+def _decode_with_soundfile(raw_bytes: bytes) -> np.ndarray:
     audio, sr = sf.read(io.BytesIO(raw_bytes))
     if audio.ndim > 1:
         audio = audio.mean(axis=1)
     if sr != 16000:
-        import librosa
         audio = librosa.resample(audio.astype(np.float32), orig_sr=sr, target_sr=16000)
     return audio.astype(np.float32)
+
+
+def _decode_with_pyav(raw_bytes: bytes) -> np.ndarray:
+    """
+    Decodes WebM/Opus (and most other containers/codecs) via PyAV, which
+    bundles its own ffmpeg - no separate system ffmpeg install needed.
+
+    THIS IS THE FIX FOR A REAL BUG: the browser's MediaRecorder
+    (hooks/useRecorder.js) has always produced `audio/webm` blobs, but
+    soundfile/libsndfile (used by `_decode_with_soundfile`) cannot decode
+    WebM containers at all. Every real transcribe/reconstruct call was
+    almost certainly failing and silently falling back to the offline mock
+    - this is what fixes that.
+    """
+    container = av.open(io.BytesIO(raw_bytes))
+    resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+    samples = []
+    for frame in container.decode(audio=0):
+        for resampled in resampler.resample(frame):
+            samples.append(resampled.to_ndarray())
+    container.close()
+    if not samples:
+        raise ValueError("No audio frames decoded from upload")
+    pcm = np.concatenate(samples, axis=1).flatten()
+    return (pcm.astype(np.float32) / 32768.0)
+
+
+def _load_audio_from_upload(raw_bytes: bytes) -> np.ndarray:
+    """Decode uploaded audio bytes to mono float32 @ 16kHz.
+    Tries soundfile first (fast path for WAV/FLAC), falls back to PyAV for
+    WebM/Opus and anything else soundfile can't handle."""
+    try:
+        return _decode_with_soundfile(raw_bytes)
+    except Exception:
+        return _decode_with_pyav(raw_bytes)
 
 
 def _char_level_diff(target_text: str, recognized_text: str):
