@@ -14,7 +14,7 @@ export default function BottomNav({ active, onNavigate }) {
     <nav className="bottom-nav-float" role="navigation" aria-label="Main">
       {TABS.map((tab) => {
         const Icon = tab.icon;
-        const isActive = active === tab.path;
+        const isActive = active === tab.path || active.startsWith(tab.path + "/");
         return (
           <button
             key={tab.path}

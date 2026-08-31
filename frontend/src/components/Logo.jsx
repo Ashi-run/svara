@@ -28,8 +28,8 @@ export default function Logo({ size = 28, className = "" }) {
     <img
       src={`/logo.${EXTENSIONS[attemptIndex]}`}
       alt="Svara"
-      height={size}
       className={`logo-img ${className}`}
+      style={{ height: size, width: "auto", maxWidth: "none", display: "block" }}
       onError={() => {
         if (attemptIndex < EXTENSIONS.length - 1) {
           setAttemptIndex((i) => i + 1);

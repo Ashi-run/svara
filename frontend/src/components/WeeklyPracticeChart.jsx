@@ -1,0 +1,47 @@
+const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function dayKey(d) {
+  return d.toISOString().slice(0, 10);
+}
+
+export default function WeeklyPracticeChart({ sessionDates }) {
+  const today = new Date();
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    days.push(d);
+  }
+
+  const countByDay = {};
+  sessionDates.forEach((d) => {
+    const key = dayKey(new Date(d));
+    countByDay[key] = (countByDay[key] || 0) + 1;
+  });
+
+  const counts = days.map((d) => countByDay[dayKey(d)] || 0);
+  const maxCount = Math.max(1, ...counts);
+
+  return (
+    <div className="weekly-chart">
+      {days.map((d, i) => {
+        const count = counts[i];
+        const heightPct = (count / maxCount) * 100;
+        const isToday = i === days.length - 1;
+        return (
+          <div key={i} className="weekly-chart-col">
+            <div className="weekly-chart-bar-track">
+              <div
+                className={`weekly-chart-bar${count > 0 ? " weekly-chart-bar-active" : ""}`}
+                style={{ height: `${count > 0 ? heightPct : 4}%` }}
+              />
+            </div>
+            <span className={`weekly-chart-label${isToday ? " weekly-chart-label-today" : ""}`}>
+              {DAY_LABELS[d.getDay()]}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
