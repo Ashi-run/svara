@@ -1,15 +1,8 @@
-/* ============================================================================
-   api.js
-   ----------------------------------------------------------------------------
-   All calls to the backend live here. The backend URL is currently hardcoded
-   to localhost for early development — Step 7 moves this into an
-   environment variable (VITE_API_URL) once the backend is deployed
-   somewhere real.
+import { triggerDownload, writeFileInDir, toCSV } from "./files";
+import { mockRecognize } from "./speechMock";
+import { queueForSync, getPendingSync, clearSyncItem } from "./db";
 
-   getSentences() tries the real backend first. If it's unreachable (backend
-   teammate hasn't started their server yet, or it's still being built),
-   this falls back to the local mock JSON so frontend work isn't blocked.
-   ============================================================================ */
+const isOnline = () => (typeof navigator === "undefined" ? true : navigator.onLine);
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -30,7 +23,16 @@ export const api = {
     return { ok: true, filename };
   },
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+  // Real version (later): POST rows to the backend, or drop entirely if the
+  // backend derives the log from saved recordings server-side.
+  async writeLog({ dirHandle, rows }) {
+    const csvText = toCSV(rows);
+    if (dirHandle) {
+      await writeFileInDir(dirHandle, "recordings_log.csv", csvText);
+    } else {
+      triggerDownload(new Blob([csvText], { type: "text/csv;charset=utf-8;" }), "recordings_log.csv");
+    }
+  },
 
   /* ------------------------------ patient app ------------------------------ */
   // POSTs audio to /api/transcribe, which runs ASR + the LoRA/DoRA
@@ -89,14 +91,21 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
     }
   },
 
-  const res = await fetch(`${API_URL}/api/recordings`, {
-    method: "POST",
-    body: form,
-  });
+  /* ------------------------------ offline sync ------------------------------ */
+  async getPendingCount() {
+    const items = await getPendingSync();
+    return items.length;
+  },
 
-  if (!res.ok) {
-    throw new Error(`Upload failed: ${res.status}`);
-  }
-
-  return res.json();
-}
+  // Flushes anything queued while offline. Real version: actually POST each
+  // item, then clear it on success.
+  async syncPending(onProgress) {
+    const items = await getPendingSync();
+    for (let i = 0; i < items.length; i++) {
+      await new Promise((r) => setTimeout(r, 400));
+      await clearSyncItem(items[i].id);
+      onProgress?.(i + 1, items.length);
+    }
+    return items.length;
+  },
+};
