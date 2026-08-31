@@ -1,6 +1,4 @@
-* {
-  box-sizing: border-box;
-}
+@import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 :root {
@@ -293,6 +291,43 @@ button:disabled {
   margin: 0 0 10px;
 }
 
+.exercise-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.exercise-icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  background: white;
+  border: 1px solid #e3dfd6;
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+}
+.exercise-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.exercise-icon-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #262624;
+}
+.exercise-icon-desc {
+  font-size: 11.5px;
+  color: #9a968d;
+  line-height: 1.4;
+}
+.qa-blue { background: #e6eef7; color: #2f5e8a; }
+
 .exercise-list {
   display: flex;
   flex-direction: column;
@@ -509,7 +544,8 @@ button:disabled {
   margin-bottom: 14px;
 }
 
-.waveform-canvas {
+.waveform-canvas,
+.playback-waveform-canvas {
   width: 100%;
   height: 110px;
   margin-top: 10px;
@@ -1273,7 +1309,7 @@ button:disabled {
 .app-bar-inner {
   max-width: 520px;
   margin: 0 auto;
-  height: 56px;
+  height: 72px;
   padding: 0 16px;
   display: flex;
   align-items: center;
@@ -1400,10 +1436,6 @@ button:disabled {
   color: white;
   font-size: 24px;
 }
-.hero-banner-logo {
-  filter: brightness(0) invert(1);
-  opacity: 0.9;
-}
 .hero-banner-cta {
   display: flex;
   align-items: center;
@@ -1515,6 +1547,98 @@ button:disabled {
 }
 .dark .streak-calendar-cell { background: #3a382f; }
 
+.month-calendar-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.month-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.month-calendar-weekdays span {
+  text-align: center;
+  font-size: 10px;
+  color: #9a968d;
+  font-weight: 600;
+}
+.month-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 11px;
+  color: #6b6862;
+  background: #f7f5f1;
+}
+.cal-cell-empty {
+  background: none;
+}
+.cal-cell-heat-1 { background: #d6e6e1; color: #2c4e49; }
+.cal-cell-heat-2 { background: #a9cec3; color: #1f3b37; }
+.cal-cell-heat-3 { background: #3e6b64; color: white; }
+.cal-cell-today {
+  outline: 2px solid #c1604a;
+  outline-offset: -1px;
+  font-weight: 700;
+}
+.dark .cal-cell { background: #22201c; color: #a7a399; }
+.dark .cal-cell-heat-1 { background: #1e2e2a; color: #8fc9bb; }
+.dark .cal-cell-heat-2 { background: #2c4741; color: #a9d9cb; }
+
+.weekly-chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+  height: 100px;
+}
+.weekly-chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+.weekly-chart-bar-track {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.weekly-chart-bar {
+  width: 60%;
+  background: #e3dfd6;
+  border-radius: 6px 6px 2px 2px;
+  min-height: 4px;
+}
+.weekly-chart-bar-active {
+  background: #3e6b64;
+}
+.weekly-chart-label {
+  font-size: 10px;
+  color: #9a968d;
+  margin-top: 6px;
+}
+.weekly-chart-label-today {
+  color: #3e6b64;
+  font-weight: 700;
+}
+.history-timestamp {
+  font-size: 11px;
+  color: #9a968d;
+}
+
 /* ============================== Profile avatar ============================== */
 .profile-avatar-block {
   display: flex;
@@ -1539,3 +1663,80 @@ button:disabled {
   margin: 0 0 2px;
 }
 .dark .profile-avatar { background: #1e2e2a; color: #8fc9bb; }
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stats-cell {
+  flex: 1;
+  background: white;
+  border: 1px solid #e3dfd6;
+  border-radius: 16px;
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stats-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3e6b64;
+}
+.stats-label {
+  font-size: 10px;
+  color: #9a968d;
+}
+.dark .stats-cell { background: #22201c; border-color: #3a382f; }
+.dark .qa-blue { background: #1c2a38; color: #7fb0dd; }
+.dark .exercise-icon-card { background: #22201c; border-color: #3a382f; }
+.dark .exercise-icon-title { color: #edeae2; }
+
+/* ============================== Dark mode completeness pass ==============================
+   The following selectors had white/light backgrounds with no dark override at all -
+   real "white card on black background" bugs, not intentional. Fixed with the same
+   card palette already used elsewhere (#22201C bg, #3A382F border, #EDEAE2 text) so
+   this is one consistent dark palette, not per-component patches. */
+.dark .analysis-card,
+.dark .exercise-card,
+.dark .sentence-card,
+.dark .word-breakdown,
+.dark .waveform-section,
+.dark .waveform-display,
+.dark .streak-widget,
+.dark .self-eval-widget {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #edeae2;
+}
+.dark .retry-btn,
+.dark .deck-word-btn,
+.dark .deck-remove-btn {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #edeae2;
+}
+.dark .top-nav-btn.active {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #8fc9bb;
+}
+.dark .chip {
+  background: #2e2018;
+  border-color: #4a3428;
+  color: #e0997e;
+}
+.dark .emoji-btn {
+  background: #22201c;
+}
+.dark .mic-error {
+  background: #2e2018;
+  border-color: #4a3428;
+  color: #e0997e;
+}
+.dark .waveform-canvas,
+.dark .playback-waveform-canvas {
+  background: #1c1b18;
+}

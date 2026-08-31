@@ -10,15 +10,49 @@ import {
   UserRound,
   ShieldCheck,
 } from "lucide-react";
-import { getSetting } from "../lib/db";
+import { getSetting, setSetting, getAllSessionHistory } from "../lib/db";
+import { getStreakState } from "../lib/streaks";
+
+function generatePatientId() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no ambiguous chars
+  let id = "";
+  for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
+  return `SVR-${id}`;
+}
 
 export default function Profile({ navigate, dark, toggleDark }) {
   const [consentAccepted, setConsentAccepted] = useState(null);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [patientId, setPatientId] = useState(null);
+  const [stats, setStats] = useState({ totalSessions: 0, avgAccuracy: null, daysPracticed: 0 });
 
   useEffect(() => {
     getSetting("consentAccepted", false).then(setConsentAccepted).catch(() => {});
+
+    // Real, persisted local identifier - no account system exists, so this
+    // is generated once and stored locally rather than fabricated per view.
+    getSetting("localPatientId", null).then(async (existing) => {
+      if (existing) {
+        setPatientId(existing);
+      } else {
+        const generated = generatePatientId();
+        await setSetting("localPatientId", generated);
+        setPatientId(generated);
+      }
+    });
+
+    getAllSessionHistory().then((rows) => {
+      const withAccuracy = rows.filter((r) => typeof r.accuracyPct === "number");
+      const avg =
+        withAccuracy.length > 0
+          ? withAccuracy.reduce((s, r) => s + r.accuracyPct, 0) / withAccuracy.length
+          : null;
+      const uniqueDays = new Set(rows.map((r) => (r.date || "").slice(0, 10)));
+      setStats({ totalSessions: rows.length, avgAccuracy: avg, daysPracticed: uniqueDays.size });
+    }).catch(() => {});
   }, []);
+
+  const streak = getStreakState();
 
   return (
     <div className="app-shell">
@@ -26,8 +60,6 @@ export default function Profile({ navigate, dark, toggleDark }) {
         <h1>Profile</h1>
       </header>
 
-      {/* No real user-identity system exists yet (no stored name/photo) -
-          honest generic avatar rather than a fabricated name/photo. */}
       <div className="profile-avatar-block">
         <div className="profile-avatar">
           <UserRound className="w-8 h-8" />
@@ -35,8 +67,25 @@ export default function Profile({ navigate, dark, toggleDark }) {
         <div>
           <p className="profile-avatar-name">Svara patient</p>
           <p className="exercise-sub" style={{ margin: 0 }}>
-            No account system yet — practice data stays on this device.
+            {patientId || "Generating ID…"} — practice data stays on this device.
           </p>
+        </div>
+      </div>
+
+      <div className="stats-row">
+        <div className="stats-cell">
+          <span className="stats-value">{stats.totalSessions}</span>
+          <span className="stats-label">Sessions</span>
+        </div>
+        <div className="stats-cell">
+          <span className="stats-value">
+            {stats.avgAccuracy !== null ? `${Math.round(stats.avgAccuracy)}%` : "—"}
+          </span>
+          <span className="stats-label">Avg accuracy</span>
+        </div>
+        <div className="stats-cell">
+          <span className="stats-value">{streak?.currentStreak ?? 0}</span>
+          <span className="stats-label">Day streak</span>
         </div>
       </div>
 

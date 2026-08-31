@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Mic2, Dumbbell, TrendingUp, UserRound, ClipboardList, ArrowRight } from "lucide-react";
 import ProgressRing from "../components/ProgressRing";
-import Logo from "../components/Logo";
 import { getStreakState } from "../lib/streaks";
 import { getAllSessionHistory, getSetting } from "../lib/db";
 
@@ -70,7 +69,6 @@ export default function Home({ navigate }) {
             <p className="home-eyebrow">{greetingForHour(hour)}</p>
             <h1 className="home-hero-greeting">Ready to practice?</h1>
           </div>
-          <Logo size={30} className="hero-banner-logo" />
         </div>
         <button className="hero-banner-cta" onClick={() => navigate("/reconstruct")}>
           <span>Start Voice Reconstruction</span>

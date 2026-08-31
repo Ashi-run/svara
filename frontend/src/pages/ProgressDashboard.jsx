@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import AccuracyTrendChart from "../components/AccuracyTrendChart";
-import StreakCalendar from "../components/StreakCalendar";
+import MonthCalendar from "../components/MonthCalendar";
+import WeeklyPracticeChart from "../components/WeeklyPracticeChart";
 import { getStreakState } from "../lib/streaks";
 import { getAllSessionHistory } from "../lib/db";
 import PatientApp from "./PatientApp";
@@ -14,6 +15,17 @@ const fadeUp = {
     transition: { delay: i * 0.06, duration: 0.35, ease: "easeOut" },
   }),
 };
+
+function timeAgo(dateStr) {
+  const diffMs = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  return `${days}d ago`;
+}
 
 export default function ProgressDashboard() {
   const [streak, setStreak] = useState(null);
@@ -35,6 +47,7 @@ export default function ProgressDashboard() {
     .map((r) => r.accuracyPct);
 
   const sessionDates = history.map((r) => r.date).filter(Boolean);
+  const recentHistory = [...history].reverse().slice(0, 8);
 
   return (
     <div className="app-shell">
@@ -62,16 +75,54 @@ export default function ProgressDashboard() {
         custom={1}
         style={{ marginBottom: 12 }}
       >
-        <span className="sentence-label">Practice calendar — last 28 days</span>
-        <StreakCalendar sessionDates={sessionDates} />
-        <div className="dashboard-streak-inline" style={{ marginTop: 10 }}>
+        <span className="sentence-label">This week</span>
+        <WeeklyPracticeChart sessionDates={sessionDates} />
+      </motion.div>
+
+      <motion.div
+        className="analysis-card"
+        variants={fadeUp}
+        initial="hidden"
+        animate="show"
+        custom={2}
+        style={{ marginBottom: 12 }}
+      >
+        <MonthCalendar sessionDates={sessionDates} />
+        <div className="dashboard-streak-inline" style={{ marginTop: 12 }}>
           <span className="streak-flame">🔥</span>
           <span className="streak-number">{streak?.currentStreak ?? 0}</span>
           <span className="streak-label">day streak</span>
         </div>
       </motion.div>
 
-      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={2}>
+      {recentHistory.length > 0 && (
+        <motion.div
+          className="analysis-card"
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={3}
+          style={{ marginBottom: 12 }}
+        >
+          <span className="sentence-label">Recording history</span>
+          <div className="dashboard-recent-list" style={{ marginTop: 8 }}>
+            {recentHistory.map((r, i) => (
+              <div key={r.id || i} className="dashboard-recent-item">
+                <div>
+                  <span className="dashboard-recent-text">{r.targetText || r.promptText}</span>
+                  <br />
+                  <span className="history-timestamp">{timeAgo(r.date)}</span>
+                </div>
+                <span className="dashboard-recent-accuracy">
+                  {typeof r.accuracyPct === "number" ? `${Math.round(r.accuracyPct)}%` : "—"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
+      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4}>
         <span className="sentence-label" style={{ display: "block", margin: "8px 0" }}>
           Record &amp; review
         </span>

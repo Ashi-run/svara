@@ -1,33 +1,17 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { useRecorder } from "../../hooks/useRecorder";
 import { markPracticeToday } from "../../lib/streaks";
 import { getWaveformPeaks } from "../../lib/waveform";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
+import PlaybackWaveform from "../../components/PlaybackWaveform";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-
-function MiniWaveform({ peaks, color }) {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !peaks) return;
-    const ctx = canvas.getContext("2d");
-    const { width, height } = canvas;
-    ctx.clearRect(0, 0, width, height);
-    const mid = height / 2;
-    const barWidth = width / peaks.length;
-    ctx.fillStyle = color;
-    peaks.forEach((p, i) => {
-      const barHeight = Math.max(1, p * (height - 8));
-      ctx.fillRect(i * barWidth, mid - barHeight / 2, Math.max(1, barWidth - 1), barHeight);
-    });
-  }, [peaks, color]);
-  return <canvas ref={canvasRef} width={280} height={80} className="waveform-canvas" />;
-}
 
 export default function VoiceReconstruction({ onBack }) {
   const recorder = useRecorder();
   const mediaStreamRef = useRef(null);
+  const beforeAudioRef = useRef(null);
+  const afterAudioRef = useRef(null);
   const [phase, setPhase] = useState("idle"); // idle | processing | done | error
   const [recognizedText, setRecognizedText] = useState("");
   const [reconstructedUrl, setReconstructedUrl] = useState(null);
@@ -44,7 +28,7 @@ export default function VoiceReconstruction({ onBack }) {
 
     const originalBlob = recorder.blobRef.current;
     const form = new FormData();
-    form.append("audio", originalBlob, "recording.wav");
+    form.append("audio", originalBlob, "recording.webm");
 
     try {
       const [res, originalPeaks] = await Promise.all([
@@ -131,13 +115,21 @@ export default function VoiceReconstruction({ onBack }) {
           <div className="before-after-row">
             <div className="before-after-col">
               <span className="sentence-label">Before</span>
-              <MiniWaveform peaks={beforePeaks} color="rgba(154, 150, 141, 0.75)" />
-              <audio controls src={recorder.audioURL} />
+              <PlaybackWaveform
+                peaks={beforePeaks}
+                audioRef={beforeAudioRef}
+                color="rgba(154, 150, 141, 0.9)"
+              />
+              <audio ref={beforeAudioRef} controls src={recorder.audioURL} />
             </div>
             <div className="before-after-col">
               <span className="sentence-label">{isStub ? "After (stub)" : "After"}</span>
-              <MiniWaveform peaks={afterPeaks} color="rgba(62, 107, 100, 0.85)" />
-              <audio controls src={reconstructedUrl} />
+              <PlaybackWaveform
+                peaks={afterPeaks}
+                audioRef={afterAudioRef}
+                color="#3E6B64"
+              />
+              <audio ref={afterAudioRef} controls src={reconstructedUrl} />
             </div>
           </div>
 

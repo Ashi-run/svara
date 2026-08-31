@@ -5,6 +5,7 @@ import Onboarding from "./components/Onboarding";
 import TopNav from "./components/TopNav";
 import BottomNav from "./components/BottomNav";
 import OfflineBanner from "./components/OfflineBanner";
+import BackendStatusBanner from "./components/BackendStatusBanner";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import DataCollection from "./pages/DataCollection";
@@ -41,28 +42,9 @@ export default function App() {
     })();
   }, []);
 
-  const current = sentences[currentIndex];
-  const completedCount = sentences.filter((s) => s.completed).length;
-
-  const handleSave = async () => {
-    if (!recorder.blobRef.current || !current) return;
-    const nextTake = (current.takeCount || 0) + 1;
-    setUploadState("uploading");
-    try {
-      await uploadRecording({
-        sentenceId: current.id,
-        takeNumber: nextTake,
-        blob: recorder.blobRef.current,
-      });
-      setSentences((prev) =>
-        prev.map((s) =>
-          s.id === current.id ? { ...s, completed: true, takeCount: nextTake } : s
-        )
-      );
-      setUploadState("success");
-    } catch (err) {
-      setUploadState("error");
-    }
+  const handleAccept = async () => {
+    await setSetting("consentAccepted", true);
+    setConsentGiven(true);
   };
 
   const handleSplashFinish = async () => {
@@ -94,14 +76,22 @@ export default function App() {
   }
 
   // 4. Main app, router-driven
+  const practiceExerciseId = path.startsWith("/practice/") ? path.slice("/practice/".length) : null;
+
   const renderPage = () => {
+    if (path === "/practice" || path.startsWith("/practice/")) {
+      return (
+        <PracticeHub
+          activeExercise={practiceExerciseId}
+          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice")}
+        />
+      );
+    }
     switch (path) {
       case "/home":
         return <Home navigate={navigate} />;
       case "/reconstruct":
         return <VoiceReconstruction onBack={() => navigate("/home")} />;
-      case "/practice":
-        return <PracticeHub />;
       case "/progress":
         return <ProgressDashboard />;
       case "/profile":
@@ -124,6 +114,7 @@ export default function App() {
     >
       <TopNav dark={dark} onToggleDark={toggle} onProfileClick={() => navigate("/profile")} />
       <OfflineBanner />
+      <BackendStatusBanner />
       {showBackToProfile && (
         <div className="app-shell" style={{ paddingBottom: 0 }}>
           <button className="back-btn" onClick={() => navigate("/profile")}>
