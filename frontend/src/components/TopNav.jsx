@@ -1,5 +1,6 @@
 import { Sun, Moon, UserRound } from "lucide-react";
 import Logo from "./Logo";
+import BackendStatusDot from "./BackendStatusDot";
 
 /**
  * Slim, persistent app bar - real logo (falls back gracefully if the asset
@@ -13,6 +14,7 @@ export default function TopNav({ dark, onToggleDark, onProfileClick }) {
       <div className="app-bar-inner">
         <Logo size={32} />
         <div className="app-bar-actions">
+          <BackendStatusDot />
           <button
             onClick={onToggleDark}
             aria-label="Toggle dark mode"
