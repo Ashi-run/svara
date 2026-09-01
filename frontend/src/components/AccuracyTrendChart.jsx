@@ -1,3 +1,5 @@
+import { XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area, AreaChart } from "recharts";
+
 export default function AccuracyTrendChart({ points }) {
   if (!points || points.length < 2) {
     return (
@@ -7,32 +9,35 @@ export default function AccuracyTrendChart({ points }) {
     );
   }
 
-  const width = 320;
-  const height = 120;
-  const padding = 10;
-  const maxVal = 100;
-  const minVal = 0;
-
-  const stepX = (width - padding * 2) / (points.length - 1);
-  const coords = points.map((p, i) => {
-    const x = padding + i * stepX;
-    const y = height - padding - ((p - minVal) / (maxVal - minVal)) * (height - padding * 2);
-    return [x, y];
-  });
-
-  const linePath = coords.map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`).join(" ");
-  const areaPath =
-    `M ${coords[0][0]} ${height - padding} ` +
-    coords.map(([x, y]) => `L ${x} ${y}`).join(" ") +
-    ` L ${coords[coords.length - 1][0]} ${height - padding} Z`;
+  const data = points.map((p, i) => ({ session: i + 1, accuracy: Math.round(p) }));
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="accuracy-chart">
-      <path d={areaPath} fill="rgba(62, 107, 100, 0.12)" />
-      <path d={linePath} fill="none" stroke="#3E6B64" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-      {coords.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3" fill="#3E6B64" />
-      ))}
-    </svg>
+    <div style={{ width: "100%", height: 130, marginTop: 8 }}>
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart data={data} margin={{ top: 8, right: 8, left: -28, bottom: 0 }}>
+          <defs>
+            <linearGradient id="accuracyFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3E6B64" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="#3E6B64" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD6" vertical={false} />
+          <XAxis dataKey="session" tick={{ fontSize: 10, fill: "#9A968D" }} axisLine={false} tickLine={false} />
+          <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: "#9A968D" }} axisLine={false} tickLine={false} width={28} />
+          <Tooltip
+            contentStyle={{ borderRadius: 10, border: "1px solid #E3DFD6", fontSize: 12 }}
+            formatter={(value) => [`${value}%`, "Accuracy"]}
+          />
+          <Area
+            type="monotone"
+            dataKey="accuracy"
+            stroke="#3E6B64"
+            strokeWidth={2.5}
+            fill="url(#accuracyFill)"
+            dot={{ r: 3, fill: "#3E6B64" }}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 }

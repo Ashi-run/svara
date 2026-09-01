@@ -56,11 +56,28 @@ export default function ProgressDashboard() {
       </header>
 
       <motion.div
-        className="analysis-card"
+        className="stats-row"
         variants={fadeUp}
         initial="hidden"
         animate="show"
         custom={0}
+      >
+        <div className="stats-cell">
+          <span className="stats-value">{history.length}</span>
+          <span className="stats-label">Recordings</span>
+        </div>
+        <div className="stats-cell">
+          <span className="stats-value">{streak?.longestStreak ?? 0}</span>
+          <span className="stats-label">Longest streak</span>
+        </div>
+      </motion.div>
+
+      <motion.div
+        className="analysis-card"
+        variants={fadeUp}
+        initial="hidden"
+        animate="show"
+        custom={1}
         style={{ marginBottom: 12 }}
       >
         <span className="sentence-label">Accuracy trend — last {accuracyPoints.length || 0} sessions</span>

@@ -13,6 +13,15 @@ import {
 import { getSetting, setSetting, getAllSessionHistory } from "../lib/db";
 import { getStreakState } from "../lib/streaks";
 
+const APP_VERSION = "0.1.0"; // keep in sync with frontend/package.json
+
+function speechLevelFrom(avgAccuracy) {
+  if (avgAccuracy === null) return null;
+  if (avgAccuracy >= 80) return "Strong progress";
+  if (avgAccuracy >= 55) return "Developing steadily";
+  return "Building foundations";
+}
+
 function generatePatientId() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no ambiguous chars
   let id = "";
@@ -89,6 +98,18 @@ export default function Profile({ navigate, dark, toggleDark }) {
         </div>
       </div>
 
+      {stats.avgAccuracy !== null && (
+        <div className="analysis-card" style={{ marginBottom: 12 }}>
+          <span className="sentence-label">Speech level</span>
+          <p className="dashboard-exercise-title" style={{ marginBottom: 2 }}>
+            {speechLevelFrom(stats.avgAccuracy)}
+          </p>
+          <p className="exercise-sub" style={{ margin: 0 }}>
+            A rough guide from your recent accuracy trend — not a clinical assessment.
+          </p>
+        </div>
+      )}
+
       <div className="analysis-card" style={{ marginBottom: 12 }}>
         <span className="sentence-label">Appearance</span>
         <button className="profile-row-btn" onClick={toggleDark}>
@@ -153,6 +174,8 @@ export default function Profile({ navigate, dark, toggleDark }) {
           )}
         </AnimatePresence>
       </div>
+
+      <p className="profile-version">Svara v{APP_VERSION}</p>
     </div>
   );
 }
