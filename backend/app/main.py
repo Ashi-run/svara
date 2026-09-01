@@ -10,6 +10,12 @@ frontend/src/lib/api.js and frontend/src/lib/speechMock.js):
                             Chatterbox is a separate, not-yet-built stage 5,
                             this is intentionally NOT a real synthesis call)
 
+The model loads ONCE at server startup (see the startup event below), not
+lazily on the first request - this is what fixes "reconstruction is
+unusably slow": previously the first real user request paid the full
+model-load + cold-inference cost. Now that cost is paid once, before the
+server even starts accepting connections.
+
 Run locally with:
     cd backend
     pip install -r requirements.txt
@@ -26,13 +32,23 @@ from urllib.parse import quote
 import numpy as np
 import soundfile as sf
 import torch
-from fastapi import FastAPI, File, Form, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
-from .model import get_model_bundle
+from . import model as model_module
+from .model import get_model_bundle, get_status, load_model_bundle
 
 app = FastAPI(title="Svara backend")
+
+
+@app.on_event("startup")
+def _on_startup():
+    # Blocking on purpose: the server shouldn't start accepting requests
+    # until the model is either ready or has failed with a clear reason -
+    # both are better than a request racing an in-progress lazy load.
+    load_model_bundle()
+
 
 # Frontend runs on Vite's default dev port; VITE_API_URL in frontend/.env.local
 # points at this server. Adjust origins if you deploy somewhere else.
@@ -41,6 +57,10 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+        "http://localhost:5175",
+        "http://127.0.0.1:5175",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
@@ -55,7 +75,27 @@ FRICATION_SET = set("szfv")
 
 @app.get("/health")
 def health():
-    return {"ok": True}
+    status = get_status()
+    model_loaded = status["model_loaded"]
+    adapter_present = status["adapter_present"]
+    return {
+        "server": True,
+        "model": model_loaded,
+        "adapter": adapter_present,
+        "ready": model_loaded and adapter_present,
+        "adapter_dir": model_module.ADAPTER_DIR,
+        "load_seconds": status["load_seconds"],
+        "error": status["error"],
+    }
+
+
+def _require_ready():
+    status = get_status()
+    if not (status["model_loaded"] and status["adapter_present"]):
+        raise HTTPException(
+            status_code=503,
+            detail=status["error"] or "Model not ready yet - check /health.",
+        )
 
 
 def _decode_with_soundfile(raw_bytes: bytes) -> np.ndarray:
@@ -94,8 +134,8 @@ def _decode_with_pyav(raw_bytes: bytes) -> np.ndarray:
 
 def _load_audio_from_upload(raw_bytes: bytes) -> np.ndarray:
     """Decode uploaded audio bytes to mono float32 @ 16kHz.
-    Tries soundfile first (fast path for WAV/FLAC), falls back to PyAV for
-    WebM/Opus and anything else soundfile can't handle."""
+    Tries soundfile first (fast path for WAV/FLAC/OGG), falls back to PyAV
+    for WebM/Opus/M4A and anything else soundfile can't handle."""
     try:
         return _decode_with_soundfile(raw_bytes)
     except Exception:
@@ -152,10 +192,11 @@ async def transcribe(
     promptText: str = Form(...),
     audio: UploadFile = File(...),
 ):
+    _require_ready()
     raw_bytes = await audio.read()
     audio_array = _load_audio_from_upload(raw_bytes)
 
-    bundle = get_model_bundle()  # lazy-loaded, cached after first call
+    bundle = get_model_bundle()  # already loaded at startup - fast, no load cost here
     recognized_text = bundle.transcribe(audio_array)
 
     chars, accuracy_pct, errored_sounds = _char_level_diff(promptText, recognized_text)
@@ -203,6 +244,7 @@ async def reconstruct(audio: UploadFile = File(...)):
     prototype exists; the request/response shape (audio in, audio + headers
     out) is designed to not need to change on the frontend when you do.
     """
+    _require_ready()
     raw_bytes = await audio.read()
     audio_array = _load_audio_from_upload(raw_bytes)
 

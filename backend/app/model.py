@@ -1,21 +1,23 @@
 """
-Loads openai/whisper-small + your fine-tuned LoRA/DoRA adapter, once, and
-reuses it across requests (loading it per-request would be far too slow).
+Loads openai/whisper-small + your fine-tuned LoRA/DoRA adapter ONCE, at
+FastAPI startup (see main.py's startup event) - not lazily on the first
+request. This is the fix for "reconstruction is unusably slow": the old
+lru_cache-based lazy loading meant the very first real user request paid
+the full cost of downloading/loading the model AND a cold-start inference
+(CUDA kernel warmup etc.), which can be tens of seconds. Startup pays that
+cost once, before anyone is waiting on it, and includes a real warmup
+inference so even the user's first real request is fast.
 
-IMPORTANT - the adapter directories in your uploaded project zip
-(results/Lora/whisper_cleft_kaggle/lora_run/final_adapter and the DoRA
-equivalent) only contain tokenizer/config/README files. The actual weight
-file (adapter_model.safetensors) was not present in what you uploaded - it
-was almost certainly excluded by whatever "clean" step stripped large files.
-
-Before this will actually work, point ADAPTER_DIR (below, or via the
-ADAPTER_DIR environment variable) at a LOCAL copy of your adapter folder
-that DOES include adapter_model.safetensors - e.g. copy it down from your
-Kaggle output or Google Drive first.
+IMPORTANT - if ADAPTER_DIR only contains tokenizer/config/README files (no
+adapter_model.safetensors), the app will still start, but /health will
+report adapter: false and reconstruction endpoints will return a clear 503
+rather than crash-looping the whole server.
 """
 
+from __future__ import annotations
+
 import os
-from functools import lru_cache
+import time
 
 import numpy as np
 import torch
@@ -49,35 +51,103 @@ class ModelBundle:
         return self.processor.tokenizer.decode(ids[0], skip_special_tokens=True)
 
 
-@lru_cache(maxsize=1)
+# --- Module-level state, populated once by load_model_bundle() at startup ---
+_bundle: ModelBundle | None = None
+_status = {
+    "model_loaded": False,
+    "adapter_present": False,
+    "error": None,
+    "load_seconds": None,
+}
+
+
+def get_status() -> dict:
+    """Cheap, non-blocking - used by /health. Never triggers a load."""
+    return dict(_status)
+
+
 def get_model_bundle() -> ModelBundle:
-    """Loaded once on first request, cached for the life of the server process."""
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-
-    if not os.path.isdir(ADAPTER_DIR):
+    """Returns the already-loaded bundle. Raises clearly if startup hasn't
+    completed yet or failed - callers (the API routes) turn this into a 503,
+    never a silent lazy-load, so a request can never trigger a multi-second
+    model load on the user's time."""
+    if _bundle is None:
         raise RuntimeError(
-            f"ADAPTER_DIR does not exist: {ADAPTER_DIR}\n"
-            "Set the ADAPTER_DIR environment variable to a local folder containing "
-            "your trained adapter (must include adapter_model.safetensors, not just "
-            "the config/tokenizer files)."
+            "Model not loaded yet. This should only happen if a request "
+            "arrives before FastAPI's startup event has finished, or if "
+            f"startup failed - check server logs. Last known error: {_status['error']}"
         )
-    if not os.path.exists(os.path.join(ADAPTER_DIR, "adapter_model.safetensors")) and not os.path.exists(
+    return _bundle
+
+
+def _adapter_weight_present() -> bool:
+    return os.path.exists(os.path.join(ADAPTER_DIR, "adapter_model.safetensors")) or os.path.exists(
         os.path.join(ADAPTER_DIR, "adapter_model.bin")
-    ):
-        raise RuntimeError(
-            f"{ADAPTER_DIR} is missing adapter_model.safetensors (or .bin) - "
-            "only config/tokenizer files are present. Copy the full adapter folder "
-            "from Kaggle/Drive, including the actual weight file, then retry."
+    )
+
+
+def _load_with_local_files_only_fallback(loader_fn, *args, **kwargs):
+    """Tries local_files_only=True first (fast path, no network round-trip
+    to check for cache validity) - falls back to allowing a network download
+    only if nothing is cached locally yet. This is the "local_files_only
+    after the first download" behavior: every run after the very first one
+    on a machine takes this fast path."""
+    try:
+        return loader_fn(*args, local_files_only=True, **kwargs)
+    except Exception:
+        return loader_fn(*args, **kwargs)
+
+
+def load_model_bundle() -> None:
+    """Called exactly once, from FastAPI's startup event. Populates the
+    module-level _bundle and _status. Never raises - failures are recorded
+    in _status so /health can report them, rather than crashing the whole
+    server (a missing adapter shouldn't take down the app)."""
+    global _bundle, _status
+    start = time.time()
+
+    _status["adapter_present"] = os.path.isdir(ADAPTER_DIR) and _adapter_weight_present()
+    if not _status["adapter_present"]:
+        _status["error"] = (
+            f"ADAPTER_DIR ({ADAPTER_DIR}) missing or has no adapter_model.safetensors/.bin. "
+            "Server will run, but /api/reconstruct and /api/transcribe will 503 until this is fixed."
         )
+        print("[startup] WARNING:", _status["error"])
+        return
 
-    processor = WhisperProcessor.from_pretrained(MODEL_NAME, language="English", task="transcribe")
-    base = WhisperForConditionalGeneration.from_pretrained(MODEL_NAME)
-    base.generation_config.forced_decoder_ids = None
-    base.generation_config.suppress_tokens = []
+    try:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        print(f"[startup] Loading {MODEL_NAME} on {device}...")
 
-    peft_model = PeftModel.from_pretrained(base, ADAPTER_DIR)
-    merged = peft_model.merge_and_unload()
-    merged.to(device)
-    merged.eval()
+        processor = _load_with_local_files_only_fallback(
+            WhisperProcessor.from_pretrained, MODEL_NAME, language="English", task="transcribe"
+        )
+        base = _load_with_local_files_only_fallback(
+            WhisperForConditionalGeneration.from_pretrained, MODEL_NAME
+        )
+        base.generation_config.forced_decoder_ids = None
+        base.generation_config.suppress_tokens = []
 
-    return ModelBundle(model=merged, processor=processor, device=device)
+        peft_model = PeftModel.from_pretrained(base, ADAPTER_DIR)
+        merged = peft_model.merge_and_unload()
+        merged.to(device)
+        merged.eval()
+
+        bundle = ModelBundle(model=merged, processor=processor, device=device)
+
+        # Warm-up inference: on GPU especially, the first .generate() call
+        # pays a real one-time cost (CUDA kernel selection/compilation) that
+        # has nothing to do with model loading. Paying it here, at startup,
+        # means the user's actual first request doesn't eat that cost.
+        print("[startup] Warming up with one dummy inference...")
+        warmup_audio = np.zeros(16000, dtype=np.float32)  # 1s of silence
+        bundle.transcribe(warmup_audio)
+
+        _bundle = bundle
+        _status["model_loaded"] = True
+        _status["error"] = None
+        _status["load_seconds"] = round(time.time() - start, 1)
+        print(f"[startup] Ready in {_status['load_seconds']}s.")
+    except Exception as e:
+        _status["error"] = f"Model load failed: {e}"
+        print("[startup] ERROR:", _status["error"])
