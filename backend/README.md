@@ -21,7 +21,21 @@ expects to call once mocking is switched off.
   audio back unchanged. Used by the existing Patient App playback screen -
   kept separate from `/api/reconstruct` so the two features can evolve
   independently.
-- `GET /health` - basic liveness check.
+- `GET /health` - reports `{ server, model, adapter, ready, adapter_dir, load_seconds, error }`.
+  `ready` is `true` only once both the model and adapter are loaded. `/api/transcribe`
+  and `/api/reconstruct` return a `503` with a clear message if called before `ready`.
+
+## Model loading - startup, not lazy
+
+The model loads **once**, when the server starts (`@app.on_event("startup")`),
+not on the first request. Startup will take a real amount of time the first
+time (downloading + loading Whisper-small + merging the adapter + one warmup
+inference) - that's expected and only happens once per server process, not
+per recording. Watch the terminal: you'll see
+`[startup] Loading openai/whisper-small on cpu/cuda...` then
+`[startup] Warming up with one dummy inference...` then
+`[startup] Ready in N.Ns.`
+Only after that line does `/health` report `ready: true`.
 
 ## Before running this
 
@@ -36,6 +50,9 @@ expects to call once mocking is switched off.
    If you skip this, it defaults to looking under
    `results/Lora/whisper_cleft_kaggle/lora_run/final_adapter` relative to this
    repo - which, from what you uploaded, does NOT currently have weights in it.
+   A missing adapter no longer crashes the server - it starts fine, but
+   `/health` reports `adapter: false` and the two ASR endpoints 503 with a
+   clear message until you fix `ADAPTER_DIR` and restart.
 
 ## Run
 
@@ -46,7 +63,14 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Then `GET http://localhost:8000/health` should return `{"ok": true}`.
+Then `GET http://localhost:8000/health` should eventually return
+`{"server": true, "model": true, "adapter": true, "ready": true, ...}`.
+If `ready` is `false`, check the `error` field and the terminal logs.
+
+**Note on `--reload`:** uvicorn's `--reload` restarts the whole process (and
+re-runs startup, including the full model load) whenever it detects a file
+change under `app/`. That's expected during development - just don't edit
+backend files mid-demo. For a stable demo session, drop `--reload`.
 
 ## Note on accuracy scoring
 

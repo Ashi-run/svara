@@ -3,5 +3,7 @@ node_modules/
 dist/
 build/
 
-# Model Weights
+# Ignore Python Cache & Adapters
+__pycache__/
+*.pyc
 *.safetensors
