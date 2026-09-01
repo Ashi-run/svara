@@ -1,12 +1,13 @@
-import { useEffect, useRef } from "react";
-import { Mic, Pause, Play, Square, RotateCcw, AlertCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Mic, Pause, Play, Square, RotateCcw, AlertCircle, Loader2 } from "lucide-react";
 import { useRealtimeAudioAnalysis } from "../hooks/useRealtimeAudioAnalysis";
+import VoiceBloom from "./VoiceBloom";
 
 const HISTORY_LENGTH = 150; // ~5s of history at 30fps - scrolling waveform strip width
 
 export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
   const { status, elapsed, audioURL, micError, start, stop, pause, resume } = recorder;
-  const { waveformData, frequencyData, startAnalysis, stopAnalysis } =
+  const { waveformData, frequencyData, volume, startAnalysis, stopAnalysis } =
     useRealtimeAudioAnalysis();
 
   const waveCanvasRef = useRef(null);
@@ -14,6 +15,8 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
   const rafRef = useRef(null);
   const waveHistoryRef = useRef([]); // rolling buffer of peak amplitudes, for the scrolling waveform
   const specInitializedRef = useRef(false);
+  const silenceStartRef = useRef(null);
+  const [showSilenceHint, setShowSilenceHint] = useState(false);
 
   // Keep canvas drawing-buffer resolution matched to actual CSS size.
   useEffect(() => {
@@ -40,16 +43,25 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
   }, []);
 
   const handleStart = async () => {
+    console.log("[debug] Mic clicked"); // TEMP - remove once confirmed fixed
     waveHistoryRef.current = [];
     specInitializedRef.current = false;
+    silenceStartRef.current = null;
+    setShowSilenceHint(false);
+    // recorder.start() (below) already flips status to "listening" immediately,
+    // before its own getUserMedia call resolves - see hooks/useRecorder.js.
+    const startPromise = start();
     try {
+      console.log("[debug] Requesting microphone (analysis stream)"); // TEMP
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      console.log("[debug] Microphone granted (analysis stream)"); // TEMP
       if (mediaStreamRef) mediaStreamRef.current = stream;
       startAnalysis(stream);
-    } catch {
-      // useRecorder.start() below will surface its own micError if this fails too
+    } catch (err) {
+      console.error("[debug] Analysis stream getUserMedia failed:", err); // TEMP
+      // useRecorder's own start() surfaces its own micError if this fails too
     }
-    start();
+    await startPromise;
   };
 
   const handleStop = () => {
@@ -70,7 +82,18 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
       const specCanvas = specCanvasRef.current;
 
       if (status === "recording") {
-        // Compute this frame's peak amplitude (0-1) from the real time-domain data.
+        const SILENCE_THRESHOLD = 0.04;
+        if (volume < SILENCE_THRESHOLD) {
+          if (silenceStartRef.current === null) silenceStartRef.current = performance.now();
+          else if (performance.now() - silenceStartRef.current > 2500) setShowSilenceHint(true);
+        } else {
+          silenceStartRef.current = null;
+          setShowSilenceHint(false);
+        }
+      }
+
+      // Compute this frame's peak amplitude (0-1) from the real time-domain data.
+      if (status === "recording") {
         let peak = 0;
         for (let i = 0; i < waveformData.length; i++) {
           const v = Math.abs(waveformData[i] / 128.0 - 1);
@@ -82,8 +105,10 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         }
       }
 
-      // --- Scrolling waveform: draws the real accumulated peak history as a
-      // left-to-right strip chart, most recent sample on the right. ---
+      // --- Scrolling waveform (Voice Memos-style): draws the real
+      // accumulated peak history as a left-to-right strip chart, most
+      // recent sample on the right. Real Web Audio API amplitude data,
+      // not a canned animation. ---
       if (waveCanvas) {
         const ctx = waveCanvas.getContext("2d");
         const { width, height } = waveCanvas;
@@ -108,9 +133,14 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         }
       }
 
-      // --- Scrolling waterfall spectrogram: shifts existing pixels left by
-      // one column each frame, draws the current real FFT column at the
-      // right edge, color-mapped by intensity per frequency bin. ---
+      // --- Scrolling waterfall spectrogram: shifts the EXISTING CANVAS
+      // CONTENT one pixel left via a hardware-accelerated self-blit
+      // (ctx.drawImage), then draws the current real FFT column at the
+      // right edge. This replaces a getImageData/putImageData round-trip
+      // that ran every animation frame - a well-known, expensive CPU<->GPU
+      // pixel-array copy that was almost certainly the real cause of the
+      // "recording UI appears unresponsive" symptom. Same visual result,
+      // much cheaper. ---
       if (specCanvas) {
         const ctx = specCanvas.getContext("2d");
         const { width, height } = specCanvas;
@@ -122,8 +152,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         }
 
         if (status === "recording") {
-          const imageData = ctx.getImageData(1, 0, width - 1, height);
-          ctx.putImageData(imageData, 0, 0);
+          ctx.drawImage(specCanvas, 1, 0, width - 1, height, 0, 0, width - 1, height);
 
           const bins = frequencyData.length;
           for (let y = 0; y < height; y++) {
@@ -144,7 +173,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [waveformData, frequencyData, status]);
+  }, [waveformData, frequencyData, status, volume]);
 
   return (
     <div className="professional-recorder">
@@ -164,6 +193,12 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         <span className={`mic-status-dot mic-status-${status}`} />
         <span className="mic-status-text">
           {status === "idle" && "Ready"}
+          {status === "listening" && (
+            <>
+              <Loader2 className="w-3 h-3 inline animate-spin mr-1" />
+              Listening…
+            </>
+          )}
           {status === "recording" && "Recording"}
           {status === "paused" && "Paused"}
           {status === "recorded" && "Recorded"}
@@ -174,21 +209,43 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
           </span>
         )}
       </div>
+      {showSilenceHint && status === "recording" && (
+        <p className="silence-hint">Not picking up much sound — try speaking a little louder.</p>
+      )}
 
       <div className="recorder-controls">
         {status === "idle" && (
-          <button className="recorder-btn recorder-btn-glow-mic" onClick={handleStart}>
-            <Mic className="w-5 h-5" />
-          </button>
+          <div className="voice-bloom-wrap">
+            <VoiceBloom volume={0} active={false} />
+            <button className="recorder-btn recorder-btn-glow-mic" onClick={handleStart}>
+              <Mic className="w-5 h-5" />
+            </button>
+          </div>
+        )}
+        {status === "listening" && (
+          <div className="voice-bloom-wrap">
+            <VoiceBloom volume={0} active={false} />
+            <span className="recorder-btn recorder-btn-glow-mic recorder-btn-glow-mic-active">
+              <Loader2 className="w-5 h-5 animate-spin" />
+            </span>
+          </div>
         )}
         {status === "recording" && (
           <>
-            <button className="recorder-btn" onClick={handlePause}>
-              <Pause className="w-4 h-4" /> Pause
-            </button>
-            <button className="recorder-btn recorder-btn-stop" onClick={handleStop}>
-              <Square className="w-4 h-4" /> Stop
-            </button>
+            <div className="voice-bloom-wrap">
+              <VoiceBloom volume={volume} active />
+              <span className="recorder-btn recorder-btn-glow-mic recorder-btn-glow-mic-active">
+                <Mic className="w-5 h-5" />
+              </span>
+            </div>
+            <div className="recorder-controls-row">
+              <button className="recorder-btn" onClick={handlePause}>
+                <Pause className="w-4 h-4" /> Pause
+              </button>
+              <button className="recorder-btn recorder-btn-stop" onClick={handleStop}>
+                <Square className="w-4 h-4" /> Stop
+              </button>
+            </div>
           </>
         )}
         {status === "paused" && (

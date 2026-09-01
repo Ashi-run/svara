@@ -880,6 +880,10 @@ button:disabled {
   background: #c1604a;
   animation: pulse-dot 1.1s ease-in-out infinite;
 }
+.mic-status-dot.mic-status-listening {
+  background: #d9a441;
+  animation: pulse-dot 0.9s ease-in-out infinite;
+}
 .mic-status-dot.mic-status-paused {
   background: #d9a441;
 }
@@ -979,6 +983,47 @@ button:disabled {
 .processing-label {
   font-size: 13px;
   color: #6b6862;
+}
+
+.processing-indicator-v2 {
+  padding: 18px 4px;
+  text-align: center;
+}
+.processing-heading {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.processing-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e3dfd6;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.processing-bar-fill {
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3e6b64, #6ba89c);
+  animation: processing-sweep 1.3s ease-in-out infinite;
+}
+@keyframes processing-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+.processing-model-label {
+  font-size: 11px;
+  color: #9a968d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.dark .processing-bar-track { background: #3a382f; }
+.processing-bar-fill-determinate {
+  width: 0%;
+  animation: none;
+  transition: width 0.15s linear;
 }
 
 /* ============================== Before/After (Voice Reconstruction) ============================== */
@@ -1305,6 +1350,7 @@ button:disabled {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid #e3dfd633;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 .app-bar-inner {
   max-width: 520px;
@@ -1690,6 +1736,12 @@ button:disabled {
   color: #9a968d;
 }
 .dark .stats-cell { background: #22201c; border-color: #3a382f; }
+.profile-version {
+  text-align: center;
+  font-size: 11px;
+  color: #9a968d;
+  margin: 24px 0 8px;
+}
 .dark .qa-blue { background: #1c2a38; color: #7fb0dd; }
 .dark .exercise-icon-card { background: #22201c; border-color: #3a382f; }
 .dark .exercise-icon-title { color: #edeae2; }
@@ -1739,4 +1791,110 @@ button:disabled {
 .dark .waveform-canvas,
 .dark .playback-waveform-canvas {
   background: #1c1b18;
+}
+
+/* ============================== Backend status ============================== */
+.backend-status-banner {
+  width: 100%;
+  font-size: 13px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.backend-status-error {
+  background: #fbeeea;
+  color: #8a3e2a;
+}
+.backend-status-warn {
+  background: #fdf3e0;
+  color: #7a5a1e;
+}
+.dark .backend-status-error { background: #2e2018; color: #e0997e; }
+.dark .backend-status-warn { background: #2e2718; color: #e0b877; }
+.backend-status-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.backend-status-dot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  font-size: 11px;
+  color: #9a968d;
+}
+.backend-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8d4c9;
+}
+.backend-status-dot-healthy { background: #3e6b64; }
+.backend-status-dot-checking { background: #d9a441; animation: pulse-dot 1.1s ease-in-out infinite; }
+.backend-status-dot-unreachable,
+.backend-status-dot-adapter-missing,
+.backend-status-dot-model-failed { background: #c1604a; }
+.backend-status-dot-label {
+  display: none;
+}
+@media (min-width: 480px) {
+  .backend-status-dot-label { display: inline; }
+}
+
+/* ============================== Voice Bloom ============================== */
+.voice-bloom-wrap {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.voice-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* ROOT CAUSE FIX: without this, this decorative overlay
+    (position:absolute stacks above the button's position:static by default,
+    regardless of DOM order) silently intercepted every click on the mic
+    button beneath it - the button's onClick never fired at all. */
+}
+.voice-bloom-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 30px;
+  margin-left: -4px;
+  margin-top: -15px;
+  background: linear-gradient(180deg, #6ba89c, #3e6b64);
+  border-radius: 8px;
+  transform-origin: center 46px;
+  transform: rotate(var(--angle)) scaleY(0.55);
+}
+.recorder-btn-glow-mic-active {
+  animation: glow-pulse 1.4s ease-out infinite;
+}
+.recorder-controls-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.silence-hint {
+  font-size: 12px;
+  color: #d9a441;
+  margin: -4px 0 8px;
 }

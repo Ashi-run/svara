@@ -62,8 +62,11 @@ export function useRecorder() {
 
   const start = useCallback(async () => {
     setMicError(null);
+    setStatus("listening");
+    console.log("[debug] useRecorder.start() called, requesting microphone (recording stream)"); // TEMP
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      console.log("[debug] Microphone granted (recording stream)"); // TEMP
       streamRef.current = stream;
 
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -80,6 +83,7 @@ export function useRecorder() {
       chunksRef.current = [];
 
       recorder.ondataavailable = (e) => {
+        console.log("[debug] ondataavailable fired, size:", e.data.size); // TEMP
         if (e.data.size > 0) chunksRef.current.push(e.data);
       };
       recorder.onstop = () => {
@@ -92,12 +96,15 @@ export function useRecorder() {
       };
 
       recorder.start();
+      console.log("[debug] MediaRecorder.start() called, state:", recorder.state); // TEMP
       setStatus("recording");
       setElapsed(0);
       setLevels(new Array(LEVEL_BARS).fill(0.04));
       timerRef.current = setInterval(() => setElapsed((e) => e + 1), 1000);
       rafRef.current = requestAnimationFrame(tickLevels);
     } catch (err) {
+      console.error("[debug] useRecorder.start() failed:", err); // TEMP
+      setStatus("idle");
       setMicError(
         "Couldn't access the microphone. Check your browser's permission settings and try again."
       );
