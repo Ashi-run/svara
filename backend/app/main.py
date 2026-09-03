@@ -225,15 +225,16 @@ async def synthesize_corrected_audio(audio: UploadFile = File(...)):
 
 
 @app.post("/api/reconstruct")
-async def reconstruct(audio: UploadFile = File(...)):
+async def reconstruct(audio: UploadFile = File(...), promptText: str = Form(None)):
     """
     Voice Reconstruction feature: cleft speech in -> (real) transcription via
     the fine-tuned LoRA/DoRA model -> (PLACEHOLDER) clean, non-nasal speech
     back in the speaker's own voice timbre.
 
-    WHAT'S REAL RIGHT NOW: the transcription. This calls the exact same
-    model bundle as /api/transcribe, so `X-Recognized-Text` reflects genuine
-    cleft-adapted ASR output.
+    WHAT'S REAL RIGHT NOW: the transcription, and - if the caller supplies
+    `promptText` (optional, since Reconstruct is otherwise freeform) - a real
+    accuracy score via the same `_char_level_diff` used by /api/transcribe,
+    so there's one canonical scoring method, not two that could disagree.
 
     WHAT'S A PLACEHOLDER: the "reconstructed" audio. Voice conversion / TTS
     (Chatterbox, per the project plan) has not been built yet, so this
@@ -260,6 +261,10 @@ async def reconstruct(audio: UploadFile = File(...)):
         "X-Recognized-Text": quote(recognized_text),
         "X-Reconstruction-Status": "stub",
     }
+    if promptText:
+        _, accuracy_pct, _ = _char_level_diff(promptText, recognized_text)
+        headers["X-Accuracy-Pct"] = str(accuracy_pct)
+
     return Response(
         content=reconstructed_audio_bytes,
         media_type=audio.content_type or "audio/wav",
