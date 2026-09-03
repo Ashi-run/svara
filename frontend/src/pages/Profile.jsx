@@ -15,6 +15,8 @@ import { getStreakState } from "../lib/streaks";
 
 const APP_VERSION = "0.1.0"; // keep in sync with frontend/package.json
 
+const BADGE_LABELS = { 3: "3-day streak", 7: "1-week streak", 14: "2-week streak", 30: "1-month streak" };
+
 function speechLevelFrom(avgAccuracy) {
   if (avgAccuracy === null) return null;
   if (avgAccuracy >= 80) return "Strong progress";
@@ -33,7 +35,13 @@ export default function Profile({ navigate, dark, toggleDark }) {
   const [consentAccepted, setConsentAccepted] = useState(null);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [patientId, setPatientId] = useState(null);
-  const [stats, setStats] = useState({ totalSessions: 0, avgAccuracy: null, daysPracticed: 0 });
+  const [stats, setStats] = useState({
+    totalSessions: 0,
+    avgAccuracy: null,
+    daysPracticed: 0,
+    totalMinutes: 0,
+    sessionsWithDuration: 0,
+  });
 
   useEffect(() => {
     getSetting("consentAccepted", false).then(setConsentAccepted).catch(() => {});
@@ -57,7 +65,15 @@ export default function Profile({ navigate, dark, toggleDark }) {
           ? withAccuracy.reduce((s, r) => s + r.accuracyPct, 0) / withAccuracy.length
           : null;
       const uniqueDays = new Set(rows.map((r) => (r.date || "").slice(0, 10)));
-      setStats({ totalSessions: rows.length, avgAccuracy: avg, daysPracticed: uniqueDays.size });
+      const withDuration = rows.filter((r) => typeof r.durationSec === "number");
+      const totalMinutes = withDuration.reduce((s, r) => s + r.durationSec, 0) / 60;
+      setStats({
+        totalSessions: rows.length,
+        avgAccuracy: avg,
+        daysPracticed: uniqueDays.size,
+        totalMinutes,
+        sessionsWithDuration: withDuration.length,
+      });
     }).catch(() => {});
   }, []);
 
@@ -84,7 +100,7 @@ export default function Profile({ navigate, dark, toggleDark }) {
       <div className="stats-row">
         <div className="stats-cell">
           <span className="stats-value">{stats.totalSessions}</span>
-          <span className="stats-label">Sessions</span>
+          <span className="stats-label">Recordings</span>
         </div>
         <div className="stats-cell">
           <span className="stats-value">
@@ -97,6 +113,26 @@ export default function Profile({ navigate, dark, toggleDark }) {
           <span className="stats-label">Day streak</span>
         </div>
       </div>
+
+      {stats.sessionsWithDuration > 0 && (
+        <p className="exercise-sub" style={{ marginTop: -10, marginBottom: 14 }}>
+          {Math.round(stats.totalMinutes)} practice minute{Math.round(stats.totalMinutes) === 1 ? "" : "s"} tracked
+          (duration tracking only covers sessions since this update — earlier sessions aren't counted).
+        </p>
+      )}
+
+      {streak?.badges?.length > 0 && (
+        <div className="analysis-card" style={{ marginBottom: 12 }}>
+          <span className="sentence-label">Achievements</span>
+          <div className="badge-row" style={{ marginTop: 8 }}>
+            {streak.badges.map((b) => (
+              <span key={b} className="badge-pill">
+                🏅 {BADGE_LABELS[b] || `${b}-day streak`}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {stats.avgAccuracy !== null && (
         <div className="analysis-card" style={{ marginBottom: 12 }}>
