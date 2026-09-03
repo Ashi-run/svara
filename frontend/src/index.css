@@ -1898,3 +1898,37 @@ button:disabled {
   color: #d9a441;
   margin: -4px 0 8px;
 }
+
+/* ============================== Reconstruct: target text + real highlighting ============================== */
+.target-text-block {
+  margin-bottom: 14px;
+}
+.tagged-words-display {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.tagged-word {
+  margin-right: 6px;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.tagged-word-match {
+  background: #e4efec;
+  color: #2c4e49;
+}
+.tagged-word-error {
+  background: #fbeeea;
+  color: #8a3e2a;
+  text-decoration: underline;
+  text-decoration-color: #c1604a;
+}
+.dark .tagged-word-match { background: #1e2e2a; color: #8fc9bb; }
+.dark .tagged-word-error { background: #2e2018; color: #e0997e; }
+.reconstruct-score {
+  font-size: 32px;
+  font-weight: 700;
+  color: #3e6b64;
+  margin-top: 4px;
+}
