@@ -26,12 +26,38 @@ from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
 MODEL_NAME = "openai/whisper-small"
 
+_REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
+
+
+def _has_adapter_weights(path: str) -> bool:
+    return os.path.isdir(path) and (
+        os.path.exists(os.path.join(path, "adapter_model.safetensors"))
+        or os.path.exists(os.path.join(path, "adapter_model.bin"))
+    )
+
+
+def _autodetect_adapter_dir() -> str:
+    """Scans a few real, known candidate locations from this project's own
+    structure (Kaggle LoRA/DoRA output, the personal-project adapter) for
+    one that actually contains weight files - not just a guess at one fixed
+    path. Returns the first real match, or the original default guess
+    (unchanged behavior) if nothing is found, so /health can still report
+    exactly what's missing."""
+    candidates = [
+        os.path.join(_REPO_ROOT, "results", "Lora", "whisper_cleft_kaggle", "lora_run", "final_adapter"),
+        os.path.join(_REPO_ROOT, "results", "Dora", "whisper_cleft_kaggle", "dora_run", "final_adapter"),
+        os.path.join(_REPO_ROOT, "results", "adapters", "personal_lora_v3"),
+        os.path.join(_REPO_ROOT, "results", "personal", "personal_dora_adapter"),
+    ]
+    for c in candidates:
+        if _has_adapter_weights(c):
+            return c
+    return candidates[0]  # unchanged fallback - /health will report adapter: false
+
+
 # Point this at whichever adapter you want the app to serve - LoRA or DoRA.
 # Override with: export ADAPTER_DIR=/path/to/final_adapter
-ADAPTER_DIR = os.environ.get(
-    "ADAPTER_DIR",
-    os.path.join(os.path.dirname(__file__), "..", "..", "results", "Lora", "whisper_cleft_kaggle", "lora_run", "final_adapter"),
-)
+ADAPTER_DIR = os.environ.get("ADAPTER_DIR") or _autodetect_adapter_dir()
 
 MAX_NEW_TOKENS = int(os.environ.get("MAX_NEW_TOKENS", "200"))
 
@@ -80,12 +106,6 @@ def get_model_bundle() -> ModelBundle:
     return _bundle
 
 
-def _adapter_weight_present() -> bool:
-    return os.path.exists(os.path.join(ADAPTER_DIR, "adapter_model.safetensors")) or os.path.exists(
-        os.path.join(ADAPTER_DIR, "adapter_model.bin")
-    )
-
-
 def _load_with_local_files_only_fallback(loader_fn, *args, **kwargs):
     """Tries local_files_only=True first (fast path, no network round-trip
     to check for cache validity) - falls back to allowing a network download
@@ -106,7 +126,7 @@ def load_model_bundle() -> None:
     global _bundle, _status
     start = time.time()
 
-    _status["adapter_present"] = os.path.isdir(ADAPTER_DIR) and _adapter_weight_present()
+    _status["adapter_present"] = _has_adapter_weights(ADAPTER_DIR)
     if not _status["adapter_present"]:
         _status["error"] = (
             f"ADAPTER_DIR ({ADAPTER_DIR}) missing or has no adapter_model.safetensors/.bin. "
