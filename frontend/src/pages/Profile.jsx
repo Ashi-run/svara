@@ -10,8 +10,9 @@ import {
   UserRound,
   ShieldCheck,
 } from "lucide-react";
-import { getSetting, setSetting, getAllSessionHistory } from "../lib/db";
+import { getSetting, getAllSessionHistory } from "../lib/db";
 import { getStreakState } from "../lib/streaks";
+import { getOrCreatePatientId } from "../lib/patientId";
 
 const APP_VERSION = "0.1.0"; // keep in sync with frontend/package.json
 
@@ -22,13 +23,6 @@ function speechLevelFrom(avgAccuracy) {
   if (avgAccuracy >= 80) return "Strong progress";
   if (avgAccuracy >= 55) return "Developing steadily";
   return "Building foundations";
-}
-
-function generatePatientId() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no ambiguous chars
-  let id = "";
-  for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
-  return `SVR-${id}`;
 }
 
 export default function Profile({ navigate, dark, toggleDark }) {
@@ -48,15 +42,7 @@ export default function Profile({ navigate, dark, toggleDark }) {
 
     // Real, persisted local identifier - no account system exists, so this
     // is generated once and stored locally rather than fabricated per view.
-    getSetting("localPatientId", null).then(async (existing) => {
-      if (existing) {
-        setPatientId(existing);
-      } else {
-        const generated = generatePatientId();
-        await setSetting("localPatientId", generated);
-        setPatientId(generated);
-      }
-    });
+    getOrCreatePatientId().then(setPatientId).catch(() => {});
 
     getAllSessionHistory().then((rows) => {
       const withAccuracy = rows.filter((r) => typeof r.accuracyPct === "number");
