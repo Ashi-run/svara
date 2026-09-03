@@ -44,6 +44,7 @@ export default function PatientApp() {
 
   const [correctedURL, setCorrectedURL] = useState(null);
   const [synthesizing, setSynthesizing] = useState(false);
+  const [synthesizeError, setSynthesizeError] = useState(null);
   const [loggedThisResult, setLoggedThisResult] = useState(false);
 
   const { status, elapsed, audioURL, levels, micError, blobRef, start, stop, reset } =
@@ -76,6 +77,7 @@ export default function PatientApp() {
   const goToPlayback = async () => {
     setStep("playback");
     setSynthesizing(true);
+    setSynthesizeError(null);
     try {
       const blob = await api.synthesizeCorrectedAudio({
         patientId,
@@ -83,6 +85,8 @@ export default function PatientApp() {
         originalBlob: blobRef.current,
       });
       setCorrectedURL(URL.createObjectURL(blob));
+    } catch (err) {
+      setSynthesizeError("Couldn't reach the backend for playback synthesis.");
     } finally {
       setSynthesizing(false);
     }
@@ -142,6 +146,7 @@ export default function PatientApp() {
           originalURL={audioURL}
           correctedURL={correctedURL}
           synthesizing={synthesizing}
+          synthesizeError={synthesizeError}
           accuracyPct={analysis?.accuracyPct}
           onRecordAnother={resetAll}
           onViewProgress={() => setStep("progress")}
@@ -408,6 +413,7 @@ function PlaybackScreen({
   originalURL,
   correctedURL,
   synthesizing,
+  synthesizeError,
   accuracyPct,
   onRecordAnother,
   onViewProgress,
@@ -432,6 +438,8 @@ function PlaybackScreen({
               <div className="w-4 h-4 rounded-full border-2 border-[#3E6B64] border-t-transparent animate-spin" />
               Synthesizing…
             </div>
+          ) : synthesizeError ? (
+            <p className="text-sm text-[#8A3E2A] mt-3">{synthesizeError}</p>
           ) : (
             <audio src={correctedURL} controls className="w-full h-11 rounded-full mt-3" />
           )}
