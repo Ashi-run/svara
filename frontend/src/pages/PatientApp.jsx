@@ -97,6 +97,7 @@ export default function PatientApp() {
         recognizedText: analysis.recognizedText,
         accuracyPct: analysis.accuracyPct,
         erroredSounds: analysis.erroredSounds,
+        durationSec: elapsed,
       }).catch(() => {});
       setLoggedThisResult(true);
     }
