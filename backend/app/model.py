@@ -68,12 +68,12 @@ class ModelBundle:
         self.processor = processor
         self.device = device
 
-    def transcribe(self, audio_array: np.ndarray) -> str:
+    def transcribe(self, audio_array: np.ndarray, max_new_tokens: int = None) -> str:
         inputs = self.processor.feature_extractor(
             audio_array, sampling_rate=16000, return_tensors="pt"
         ).input_features.to(self.device)
         with torch.no_grad():
-            ids = self.model.generate(inputs, max_new_tokens=MAX_NEW_TOKENS)
+            ids = self.model.generate(inputs, max_new_tokens=max_new_tokens or MAX_NEW_TOKENS)
         return self.processor.tokenizer.decode(ids[0], skip_special_tokens=True)
 
 
@@ -82,9 +82,27 @@ _bundle: ModelBundle | None = None
 _status = {
     "model_loaded": False,
     "adapter_present": False,
+    "adapter_type": None,  # "LoRA" | "DoRA" | None - read from the real config, not guessed
     "error": None,
     "load_seconds": None,
 }
+
+
+def _detect_adapter_type(adapter_dir: str) -> str | None:
+    """Reads adapter_config.json's real `use_dora` flag - not inferred from
+    the folder name (e.g. 'lora_run' vs 'dora_run'), which could be wrong
+    if someone renames a folder."""
+    import json
+
+    config_path = os.path.join(adapter_dir, "adapter_config.json")
+    if not os.path.exists(config_path):
+        return None
+    try:
+        with open(config_path) as f:
+            config = json.load(f)
+        return "DoRA" if config.get("use_dora") else "LoRA"
+    except Exception:
+        return None
 
 
 def get_status() -> dict:
@@ -127,6 +145,7 @@ def load_model_bundle() -> None:
     start = time.time()
 
     _status["adapter_present"] = _has_adapter_weights(ADAPTER_DIR)
+    _status["adapter_type"] = _detect_adapter_type(ADAPTER_DIR) if _status["adapter_present"] else None
     if not _status["adapter_present"]:
         _status["error"] = (
             f"ADAPTER_DIR ({ADAPTER_DIR}) missing or has no adapter_model.safetensors/.bin. "
