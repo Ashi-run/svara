@@ -1,6 +1,6 @@
 # SVARA
 
-## Personalized Voice-Preserving Speech Correction System for Cleft Lip and Palate Speech
+## Voice-Preserving Speech Recognition & Therapy Platform for Cleft Speech
 
 SVARA is a research-oriented speech processing system designed to improve the recognition and correction of speech affected by cleft lip and palate (CLP), while ultimately preserving the speaker's individual vocal characteristics.
 
