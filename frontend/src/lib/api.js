@@ -1,15 +1,9 @@
 import { triggerDownload, writeFileInDir, toCSV } from "./files";
-import { mockRecognize } from "./speechMock";
 import { queueForSync, getPendingSync, clearSyncItem } from "./db";
 
 const isOnline = () => (typeof navigator === "undefined" ? true : navigator.onLine);
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-
-// Set to true to force the mock even when online (handy for UI work without
-// a running backend). Real requests are used by default now that the
-// backend exists.
-const USE_MOCK = false;
 
 export const api = {
   /* --------------------------- data collection --------------------------- */
@@ -35,60 +29,44 @@ export const api = {
   },
 
   /* ------------------------------ patient app ------------------------------ */
-  // POSTs audio to /api/transcribe, which runs ASR + the LoRA/DoRA
-  // correction model server-side and returns { recognizedText, chars,
-  // accuracyPct, ... }. If the network is down, this is queued and the UI
-  // falls back to a locally-generated placeholder so practice isn't blocked.
+  // POSTs audio to /api/transcribe, which runs the real cleft-adapted
+  // Whisper + LoRA/DoRA model server-side and returns { recognizedText,
+  // chars, accuracyPct, ... }. No mock fallback - if the backend is
+  // unreachable, this is queued for later sync AND throws, so the caller's
+  // real error UI shows honestly rather than silently displaying
+  // fabricated results.
   async analyzeRecording({ patientId, promptText, blob }) {
     if (!isOnline()) {
       await queueForSync({ type: "analyze", patientId, promptText, blob });
-      return mockRecognize(promptText, Date.now());
-    }
-
-    if (USE_MOCK) {
-      await new Promise((r) => setTimeout(r, 900));
-      return mockRecognize(promptText, Date.now());
+      throw new Error("Offline - recording queued for sync once you're back online.");
     }
 
     const form = new FormData();
     form.append("patientId", patientId);
     form.append("promptText", promptText);
-    form.append("audio", blob, "recording.wav");
+    form.append("audio", blob, "recording.webm");
 
-    try {
-      const res = await fetch(`${API_URL}/api/transcribe`, { method: "POST", body: form });
-      if (!res.ok) throw new Error(`Backend returned ${res.status}`);
-      return await res.json();
-    } catch (err) {
-      // Backend unreachable (not down, actually down/erroring) - queue and
-      // fall back so a broken connection never blocks a practice session.
-      console.error("analyzeRecording failed, falling back to local mock:", err);
+    const res = await fetch(`${API_URL}/api/transcribe`, { method: "POST", body: form });
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "");
       await queueForSync({ type: "analyze", patientId, promptText, blob });
-      return mockRecognize(promptText, Date.now());
+      throw new Error(`Backend returned ${res.status}${detail ? `: ${detail}` : ""}`);
     }
+    return await res.json();
   },
 
   // POSTs to /api/tts. NOTE: the backend endpoint is currently a stub that
   // echoes the original audio back - real voice-preserved synthesis
-  // (Chatterbox) is a separate stage that hasn't been built yet. This call
-  // exists now so the wiring won't need to change once that stage exists.
+  // (Chatterbox) is a separate stage that hasn't been built yet. No mock
+  // fallback - throws a real error if the backend is unreachable, rather
+  // than silently returning the original audio as if synthesis succeeded.
   async synthesizeCorrectedAudio({ originalBlob }) {
-    if (USE_MOCK || !isOnline()) {
-      await new Promise((r) => setTimeout(r, 700));
-      return originalBlob;
-    }
-
     const form = new FormData();
-    form.append("audio", originalBlob, "recording.wav");
+    form.append("audio", originalBlob, "recording.webm");
 
-    try {
-      const res = await fetch(`${API_URL}/api/tts`, { method: "POST", body: form });
-      if (!res.ok) throw new Error(`Backend returned ${res.status}`);
-      return await res.blob();
-    } catch (err) {
-      console.error("synthesizeCorrectedAudio failed, falling back to original audio:", err);
-      return originalBlob;
-    }
+    const res = await fetch(`${API_URL}/api/tts`, { method: "POST", body: form });
+    if (!res.ok) throw new Error(`Backend returned ${res.status}`);
+    return await res.blob();
   },
 
   /* ------------------------------ offline sync ------------------------------ */
