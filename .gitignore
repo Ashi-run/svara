@@ -2,8 +2,3 @@ node_modules/
 .env
 dist/
 build/
-
-# Ignore Python Cache & Adapters
-__pycache__/
-*.pyc
-*.safetensors
