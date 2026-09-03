@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function dayKey(d) {
@@ -31,9 +33,11 @@ export default function WeeklyPracticeChart({ sessionDates }) {
         return (
           <div key={i} className="weekly-chart-col">
             <div className="weekly-chart-bar-track">
-              <div
+              <motion.div
                 className={`weekly-chart-bar${count > 0 ? " weekly-chart-bar-active" : ""}`}
-                style={{ height: `${count > 0 ? heightPct : 4}%` }}
+                initial={{ height: "4%" }}
+                animate={{ height: `${count > 0 ? heightPct : 4}%` }}
+                transition={{ delay: i * 0.05, duration: 0.5, ease: "easeOut" }}
               />
             </div>
             <span className={`weekly-chart-label${isToday ? " weekly-chart-label-today" : ""}`}>
