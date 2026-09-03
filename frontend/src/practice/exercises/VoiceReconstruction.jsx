@@ -2,7 +2,9 @@ import { useState, useRef } from "react";
 import { useRecorder } from "../../hooks/useRecorder";
 import { markPracticeToday } from "../../lib/streaks";
 import { getWaveformPeaks } from "../../lib/waveform";
+import { wordLevelDiff } from "../../lib/wordDiff";
 import { useBackendHealth } from "../../hooks/useBackendHealth";
+import { addSessionResult, getSetting, setSetting } from "../../lib/db";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import PlaybackWaveform from "../../components/PlaybackWaveform";
 
@@ -39,12 +41,25 @@ function postWithProgress(url, formData, onUploadProgress) {
   });
 }
 
+async function getOrCreatePatientId() {
+  const existing = await getSetting("localPatientId", null);
+  if (existing) return existing;
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let id = "";
+  for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
+  const generated = `SVR-${id}`;
+  await setSetting("localPatientId", generated);
+  return generated;
+}
+
 export default function VoiceReconstruction({ onBack }) {
   const recorder = useRecorder();
   const mediaStreamRef = useRef(null);
   const beforeAudioRef = useRef(null);
   const afterAudioRef = useRef(null);
   const { status: backendStatus } = useBackendHealth();
+
+  const [targetText, setTargetText] = useState("");
 
   // idle | uploading | whisper-processing | done | error
   const [phase, setPhase] = useState("idle");
@@ -53,6 +68,8 @@ export default function VoiceReconstruction({ onBack }) {
   const [reconstructedUrl, setReconstructedUrl] = useState(null);
   const [isStub, setIsStub] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
+  const [accuracyPct, setAccuracyPct] = useState(null); // null = no target set, not "0%" or fake 100%
+  const [taggedWords, setTaggedWords] = useState(null);
 
   const [beforePeaks, setBeforePeaks] = useState(null);
   const [afterPeaks, setAfterPeaks] = useState(null);
@@ -68,33 +85,58 @@ export default function VoiceReconstruction({ onBack }) {
     const originalBlob = recorder.blobRef.current;
     const form = new FormData();
     form.append("audio", originalBlob, "recording.webm");
+    if (targetText.trim()) form.append("promptText", targetText.trim());
 
     try {
       const originalPeaksPromise = getWaveformPeaks(originalBlob);
 
       const res = await postWithProgress(`${API_URL}/api/reconstruct`, form, (pct) => {
         setUploadPct(pct);
-        // Real upload finished, but the response hasn't arrived yet - the
-        // server is now actually running Whisper. This is a genuine state
-        // transition, not a timer guess.
         if (pct >= 1) setPhase("whisper-processing");
       });
 
       const rawText = res.getHeader("X-Recognized-Text") || "";
       const stubFlag = res.getHeader("X-Reconstruction-Status") === "stub";
+      const accHeader = res.getHeader("X-Accuracy-Pct");
       const audioBlob = res.blob;
+      const decodedText = decodeURIComponent(rawText);
+
       const [originalPeaks, reconstructedPeaks] = await Promise.all([
         originalPeaksPromise,
         getWaveformPeaks(audioBlob),
       ]);
 
-      setRecognizedText(decodeURIComponent(rawText));
+      let realAccuracy = null;
+      let diff = null;
+      if (accHeader !== null && accHeader !== undefined) {
+        // Real score, computed server-side by the same _char_level_diff
+        // used by /api/transcribe - one canonical scoring method.
+        realAccuracy = parseInt(accHeader, 10);
+        diff = wordLevelDiff(targetText.trim(), decodedText).taggedWords;
+      }
+
+      setRecognizedText(decodedText);
       setIsStub(stubFlag);
+      setAccuracyPct(realAccuracy);
+      setTaggedWords(diff);
       setReconstructedUrl(URL.createObjectURL(audioBlob));
       setBeforePeaks(originalPeaks);
       setAfterPeaks(reconstructedPeaks);
       setPhase("done");
       markPracticeToday();
+
+      // Fixes a real gap: Reconstruct sessions previously never appeared in
+      // Progress / Recent Recordings / accuracy trend at all.
+      const patientId = await getOrCreatePatientId();
+      addSessionResult({
+        patientId,
+        promptText: targetText.trim() || null,
+        targetText: targetText.trim() || null,
+        recognizedText: decodedText,
+        accuracyPct: realAccuracy, // null when no target was set - never fabricated
+        erroredSounds: [],
+        durationSec: recorder.elapsed,
+      }).catch(() => {});
     } catch (err) {
       console.error("Voice reconstruction failed:", err);
       setErrorMsg(
@@ -113,6 +155,8 @@ export default function VoiceReconstruction({ onBack }) {
     setBeforePeaks(null);
     setAfterPeaks(null);
     setErrorMsg(null);
+    setAccuracyPct(null);
+    setTaggedWords(null);
   };
 
   return (
@@ -125,6 +169,21 @@ export default function VoiceReconstruction({ onBack }) {
         Record a sentence in your own voice. It's transcribed with the cleft-adapted
         ASR model, then reconstructed as clean, non-nasal speech in your voice.
       </p>
+
+      {phase === "idle" && recorder.status === "idle" && (
+        <div className="target-text-block">
+          <label className="sentence-label" htmlFor="target-text-input">
+            What are you trying to say? (optional — enables a real accuracy score)
+          </label>
+          <input
+            id="target-text-input"
+            className="deck-input"
+            value={targetText}
+            onChange={(e) => setTargetText(e.target.value)}
+            placeholder="e.g. The sun is shining today"
+          />
+        </div>
+      )}
 
       {phase === "idle" && (
         <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} />
@@ -183,8 +242,30 @@ export default function VoiceReconstruction({ onBack }) {
 
           <div className="analysis-card">
             <span className="sentence-label">Transcribed text (cleft-adapted ASR)</span>
-            <p className="mono-text">{recognizedText}</p>
+            {taggedWords ? (
+              <p className="tagged-words-display">
+                {taggedWords.map((w, i) => (
+                  <span key={i} className={`tagged-word tagged-word-${w.status}`}>
+                    {w.word}
+                  </span>
+                ))}
+              </p>
+            ) : (
+              <p className="mono-text">{recognizedText}</p>
+            )}
           </div>
+
+          {accuracyPct !== null ? (
+            <div className="analysis-card">
+              <span className="sentence-label">Accuracy vs. your target</span>
+              <p className="reconstruct-score">{accuracyPct}%</p>
+            </div>
+          ) : (
+            <p className="exercise-sub">
+              No target text was set, so no accuracy score is shown — the transcription
+              above is still real.
+            </p>
+          )}
 
           <div className="before-after-row">
             <div className="before-after-col">
