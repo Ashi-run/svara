@@ -1932,3 +1932,26 @@ button:disabled {
   color: #3e6b64;
   margin-top: 4px;
 }
+
+/* ============================== Model info card ============================== */
+.model-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #e4efec;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 4px 0 14px;
+  color: #2c4e49;
+}
+.model-info-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.model-info-sub {
+  font-size: 11.5px;
+  color: #3e6b64;
+  margin-top: 1px;
+}
+.dark .model-info-card { background: #1e2e2a; color: #8fc9bb; }
+.dark .model-info-sub { color: #7bb8ac; }
