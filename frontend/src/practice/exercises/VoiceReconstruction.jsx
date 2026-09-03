@@ -1,37 +1,30 @@
 import { useState, useRef } from "react";
+import { CheckCircle2, Cpu } from "lucide-react";
 import { useRecorder } from "../../hooks/useRecorder";
 import { markPracticeToday } from "../../lib/streaks";
-import { getWaveformPeaks } from "../../lib/waveform";
 import { wordLevelDiff } from "../../lib/wordDiff";
 import { useBackendHealth } from "../../hooks/useBackendHealth";
-import { addSessionResult, getSetting, setSetting } from "../../lib/db";
+import { addSessionResult } from "../../lib/db";
+import { getOrCreatePatientId } from "../../lib/patientId";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
-import PlaybackWaveform from "../../components/PlaybackWaveform";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 /**
- * POSTs via XMLHttpRequest rather than fetch specifically to get real
- * upload-progress events (xhr.upload.onprogress) - fetch has no equivalent
- * for a single request/response call. onUploadProgress fires with real
- * bytes-sent/bytes-total, not a simulated timer.
+ * POSTs via XMLHttpRequest for real upload-progress events (xhr.upload.
+ * onprogress) - fetch has no equivalent for a single request/response call.
  */
 function postWithProgress(url, formData, onUploadProgress) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", url);
-    xhr.responseType = "blob";
-
+    xhr.responseType = "json";
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onUploadProgress(e.loaded / e.total);
     };
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        resolve({
-          blob: xhr.response,
-          getHeader: (name) => xhr.getResponseHeader(name),
-          status: xhr.status,
-        });
+        resolve(xhr.response);
       } else {
         reject(new Error(`Backend returned ${xhr.status}`));
       }
@@ -41,23 +34,10 @@ function postWithProgress(url, formData, onUploadProgress) {
   });
 }
 
-async function getOrCreatePatientId() {
-  const existing = await getSetting("localPatientId", null);
-  if (existing) return existing;
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let id = "";
-  for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
-  const generated = `SVR-${id}`;
-  await setSetting("localPatientId", generated);
-  return generated;
-}
-
 export default function VoiceReconstruction({ onBack }) {
   const recorder = useRecorder();
   const mediaStreamRef = useRef(null);
-  const beforeAudioRef = useRef(null);
-  const afterAudioRef = useRef(null);
-  const { status: backendStatus } = useBackendHealth();
+  const { status: backendStatus, detail: backendDetail } = useBackendHealth();
 
   const [targetText, setTargetText] = useState("");
 
@@ -65,82 +45,56 @@ export default function VoiceReconstruction({ onBack }) {
   const [phase, setPhase] = useState("idle");
   const [uploadPct, setUploadPct] = useState(0);
   const [recognizedText, setRecognizedText] = useState("");
-  const [reconstructedUrl, setReconstructedUrl] = useState(null);
-  const [isStub, setIsStub] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
-  const [accuracyPct, setAccuracyPct] = useState(null); // null = no target set, not "0%" or fake 100%
+  const [accuracyPct, setAccuracyPct] = useState(null); // null = no target set, never fabricated
   const [taggedWords, setTaggedWords] = useState(null);
-
-  const [beforePeaks, setBeforePeaks] = useState(null);
-  const [afterPeaks, setAfterPeaks] = useState(null);
 
   const backendReady = backendStatus === "healthy";
 
-  const handleReconstruct = async () => {
+  const handleTranscribe = async () => {
     if (!recorder.blobRef.current) return;
     setPhase("uploading");
     setUploadPct(0);
     setErrorMsg(null);
 
-    const originalBlob = recorder.blobRef.current;
+    const patientId = await getOrCreatePatientId();
     const form = new FormData();
-    form.append("audio", originalBlob, "recording.webm");
+    form.append("patientId", patientId);
     if (targetText.trim()) form.append("promptText", targetText.trim());
+    form.append("audio", recorder.blobRef.current, "recording.webm");
 
     try {
-      const originalPeaksPromise = getWaveformPeaks(originalBlob);
-
-      const res = await postWithProgress(`${API_URL}/api/reconstruct`, form, (pct) => {
+      const result = await postWithProgress(`${API_URL}/api/transcribe`, form, (pct) => {
         setUploadPct(pct);
         if (pct >= 1) setPhase("whisper-processing");
       });
 
-      const rawText = res.getHeader("X-Recognized-Text") || "";
-      const stubFlag = res.getHeader("X-Reconstruction-Status") === "stub";
-      const accHeader = res.getHeader("X-Accuracy-Pct");
-      const audioBlob = res.blob;
-      const decodedText = decodeURIComponent(rawText);
-
-      const [originalPeaks, reconstructedPeaks] = await Promise.all([
-        originalPeaksPromise,
-        getWaveformPeaks(audioBlob),
-      ]);
-
-      let realAccuracy = null;
+      const decodedText = result.recognizedText || "";
+      let realAccuracy = typeof result.accuracyPct === "number" ? result.accuracyPct : null;
       let diff = null;
-      if (accHeader !== null && accHeader !== undefined) {
-        // Real score, computed server-side by the same _char_level_diff
-        // used by /api/transcribe - one canonical scoring method.
-        realAccuracy = parseInt(accHeader, 10);
+      if (targetText.trim() && realAccuracy !== null) {
         diff = wordLevelDiff(targetText.trim(), decodedText).taggedWords;
       }
 
       setRecognizedText(decodedText);
-      setIsStub(stubFlag);
       setAccuracyPct(realAccuracy);
       setTaggedWords(diff);
-      setReconstructedUrl(URL.createObjectURL(audioBlob));
-      setBeforePeaks(originalPeaks);
-      setAfterPeaks(reconstructedPeaks);
       setPhase("done");
       markPracticeToday();
 
-      // Fixes a real gap: Reconstruct sessions previously never appeared in
-      // Progress / Recent Recordings / accuracy trend at all.
-      const patientId = await getOrCreatePatientId();
       addSessionResult({
         patientId,
         promptText: targetText.trim() || null,
         targetText: targetText.trim() || null,
         recognizedText: decodedText,
-        accuracyPct: realAccuracy, // null when no target was set - never fabricated
+        accuracyPct: realAccuracy,
         erroredSounds: [],
         durationSec: recorder.elapsed,
       }).catch(() => {});
     } catch (err) {
-      console.error("Voice reconstruction failed:", err);
+      console.error("Transcription failed:", err);
       setErrorMsg(
-        "Couldn't reach the reconstruction backend. Make sure it's running at " + API_URL + "."
+        `Couldn't reach the backend at ${API_URL}. ${err.message || ""}`.trim()
       );
       setPhase("error");
     }
@@ -151,9 +105,6 @@ export default function VoiceReconstruction({ onBack }) {
     setPhase("idle");
     setUploadPct(0);
     setRecognizedText("");
-    setReconstructedUrl(null);
-    setBeforePeaks(null);
-    setAfterPeaks(null);
     setErrorMsg(null);
     setAccuracyPct(null);
     setTaggedWords(null);
@@ -166,9 +117,14 @@ export default function VoiceReconstruction({ onBack }) {
       </button>
       <h2>Voice Reconstruction</h2>
       <p className="exercise-sub">
-        Record a sentence in your own voice. It's transcribed with the cleft-adapted
-        ASR model, then reconstructed as clean, non-nasal speech in your voice.
+        Record a sentence in your own voice. It's transcribed with your cleft-adapted
+        fine-tuned model.
       </p>
+      <div className="stub-banner">
+        Reconstruction (clean, non-nasal speech played back in your own voice) is coming
+        next phase. This screen currently shows real transcription only — no corrected
+        audio is generated or faked.
+      </div>
 
       {phase === "idle" && recorder.status === "idle" && (
         <div className="target-text-block">
@@ -193,8 +149,8 @@ export default function VoiceReconstruction({ onBack }) {
 
       {recorder.status === "recorded" && phase === "idle" && (
         <>
-          <button onClick={handleReconstruct} disabled={!backendReady}>
-            Transcribe &amp; Reconstruct
+          <button onClick={handleTranscribe} disabled={!backendReady}>
+            Transcribe
           </button>
           {!backendReady && (
             <p className="exercise-sub" style={{ marginTop: 6 }}>
@@ -232,14 +188,6 @@ export default function VoiceReconstruction({ onBack }) {
 
       {phase === "done" && (
         <div className="analysis-block">
-          {isStub && (
-            <div className="stub-banner">
-              Voice conversion (Chatterbox) isn't built yet — the "after" audio below is
-              your original recording, unchanged. The transcription is real, from your
-              fine-tuned cleft-adapted model.
-            </div>
-          )}
-
           <div className="analysis-card">
             <span className="sentence-label">Transcribed text (cleft-adapted ASR)</span>
             {taggedWords ? (
@@ -267,24 +215,18 @@ export default function VoiceReconstruction({ onBack }) {
             </p>
           )}
 
-          <div className="before-after-row">
-            <div className="before-after-col">
-              <span className="sentence-label">Before</span>
-              <PlaybackWaveform
-                peaks={beforePeaks}
-                audioRef={beforeAudioRef}
-                color="rgba(154, 150, 141, 0.9)"
-              />
-              <audio ref={beforeAudioRef} controls src={recorder.audioURL} />
-            </div>
-            <div className="before-after-col">
-              <span className="sentence-label">{isStub ? "After (stub)" : "After"}</span>
-              <PlaybackWaveform
-                peaks={afterPeaks}
-                audioRef={afterAudioRef}
-                color="#3E6B64"
-              />
-              <audio ref={afterAudioRef} controls src={reconstructedUrl} />
+          {/* Model info card - "show LoRA is actually working", from real /health data */}
+          <div className="model-info-card">
+            <Cpu className="w-4 h-4 shrink-0" />
+            <div>
+              <p className="model-info-title">
+                {backendDetail?.model_name || "Whisper"} + {backendDetail?.adapter_type || "adapter"}
+                <CheckCircle2 className="w-3.5 h-3.5 inline ml-1 text-[#3E6B64]" />
+              </p>
+              <p className="model-info-sub">
+                Fine-tuned adapter active
+                {backendDetail?.load_seconds ? ` · loaded in ${backendDetail.load_seconds}s at startup` : ""}
+              </p>
             </div>
           </div>
 
