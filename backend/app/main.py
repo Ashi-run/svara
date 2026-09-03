@@ -82,8 +82,10 @@ def health():
         "server": True,
         "model": model_loaded,
         "adapter": adapter_present,
+        "adapter_type": status["adapter_type"],
         "ready": model_loaded and adapter_present,
         "adapter_dir": model_module.ADAPTER_DIR,
+        "model_name": model_module.MODEL_NAME,
         "load_seconds": status["load_seconds"],
         "error": status["error"],
     }
@@ -142,7 +144,19 @@ def _load_audio_from_upload(raw_bytes: bytes) -> np.ndarray:
         return _decode_with_pyav(raw_bytes)
 
 
-def _char_level_diff(target_text: str, recognized_text: str):
+def _estimate_max_new_tokens(prompt_text: str | None) -> int | None:
+    """When a target sentence is known, size the generation budget to it
+    (~1.5 tokens/word + a safety buffer) instead of always requesting the
+    full MAX_NEW_TOKENS - a real latency win for short practice sentences,
+    since generate() stops early but still schedules up to the requested
+    budget's worth of step overhead. Returns None (use the default) when
+    there's no length signal to go on, since guessing blind on freeform
+    speech risks truncating a longer utterance."""
+    if not prompt_text:
+        return None
+    word_count = len(prompt_text.split())
+    estimate = int(word_count * 1.5) + 15
+    return max(24, min(estimate, 200))
     """
     Builds the same { char, status } shape the frontend's mock already
     produces, using a real diff against the ASR output instead of a
@@ -189,7 +203,7 @@ def _char_level_diff(target_text: str, recognized_text: str):
 @app.post("/api/transcribe")
 async def transcribe(
     patientId: str = Form(...),
-    promptText: str = Form(...),
+    promptText: str = Form(None),
     audio: UploadFile = File(...),
 ):
     _require_ready()
@@ -197,9 +211,12 @@ async def transcribe(
     audio_array = _load_audio_from_upload(raw_bytes)
 
     bundle = get_model_bundle()  # already loaded at startup - fast, no load cost here
-    recognized_text = bundle.transcribe(audio_array)
+    recognized_text = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
 
-    chars, accuracy_pct, errored_sounds = _char_level_diff(promptText, recognized_text)
+    if promptText:
+        chars, accuracy_pct, errored_sounds = _char_level_diff(promptText, recognized_text)
+    else:
+        chars, accuracy_pct, errored_sounds = [], None, []
 
     return {
         "targetText": promptText,
@@ -244,13 +261,18 @@ async def reconstruct(audio: UploadFile = File(...), promptText: str = Form(None
     testing. Swap the body below for a real Chatterbox call once that
     prototype exists; the request/response shape (audio in, audio + headers
     out) is designed to not need to change on the frontend when you do.
+
+    NOTE: the frontend's Voice Reconstruction screen calls /api/transcribe
+    directly instead of this endpoint, specifically so it never implies
+    real reconstruction exists yet. This endpoint is kept, correctly
+    implemented, for when Chatterbox is actually wired up.
     """
     _require_ready()
     raw_bytes = await audio.read()
     audio_array = _load_audio_from_upload(raw_bytes)
 
     bundle = get_model_bundle()
-    recognized_text = bundle.transcribe(audio_array)
+    recognized_text = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
 
     # PLACEHOLDER: real voice conversion/synthesis goes here. For now,
     # the original recording is returned unchanged as the "reconstructed"
