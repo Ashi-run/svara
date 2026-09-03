@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { useRecorder } from "../../hooks/useRecorder";
-import { analyzeRecording, wordLevelBreakdown } from "../../lib/speechMock";
+import { api } from "../../lib/api";
+import { wordLevelDiff } from "../../lib/wordDiff";
 import { markPracticeToday } from "../../lib/streaks";
+import { getOrCreatePatientId } from "../../lib/patientId";
 import sentences from "../../mock/sentences.json";
 
 export default function PhonemeReview({ onBack }) {
   const [index, setIndex] = useState(0);
   const [analysis, setAnalysis] = useState(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analyzeError, setAnalyzeError] = useState(null);
   const recorder = useRecorder();
   const target = sentences[index].text;
 
@@ -14,18 +18,38 @@ export default function PhonemeReview({ onBack }) {
     recorder.stop();
   };
 
-  const runAnalysis = () => {
-    setAnalysis(analyzeRecording(target, String(Date.now())));
-    markPracticeToday();
+  const runAnalysis = async () => {
+    setAnalyzing(true);
+    setAnalyzeError(null);
+    try {
+      const patientId = await getOrCreatePatientId();
+      const result = await api.analyzeRecording({
+        patientId,
+        promptText: target,
+        blob: recorder.blobRef.current,
+      });
+      setAnalysis(result);
+      markPracticeToday();
+    } catch (err) {
+      console.error("Phoneme review analysis failed:", err);
+      setAnalyzeError(
+        err.message?.includes("queued")
+          ? "Backend unreachable — this attempt was queued for sync once you're back online."
+          : "Couldn't reach the backend. Check the connection status in the top bar and try again."
+      );
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   const nextSentence = () => {
     recorder.reset();
     setAnalysis(null);
+    setAnalyzeError(null);
     setIndex((i) => (i + 1) % sentences.length);
   };
 
-  const words = analysis ? wordLevelBreakdown(target, "words") : [];
+  const words = analysis ? wordLevelDiff(target, analysis.recognizedText).taggedWords : [];
 
   return (
     <div className="app-shell">
@@ -41,6 +65,7 @@ export default function PhonemeReview({ onBack }) {
       </div>
 
       {recorder.micError && <p className="mic-error">{recorder.micError}</p>}
+      {analyzeError && <p className="mic-error">{analyzeError}</p>}
 
       {recorder.status === "idle" && <button onClick={recorder.start}>● Start recording</button>}
       {recorder.status === "recording" && (
@@ -49,7 +74,9 @@ export default function PhonemeReview({ onBack }) {
         </button>
       )}
       {recorder.status === "recorded" && !analysis && (
-        <button onClick={runAnalysis}>Analyze recording</button>
+        <button onClick={runAnalysis} disabled={analyzing}>
+          {analyzing ? "Analyzing…" : "Analyze recording"}
+        </button>
       )}
 
       {analysis && (
@@ -95,7 +122,7 @@ export default function PhonemeReview({ onBack }) {
             <span className="sentence-label">Word-level breakdown</span>
             <div className="word-row">
               {words.map((w, i) => (
-                <span key={i} className={`word-chip word-${w.tier}`}>
+                <span key={i} className={`word-chip word-${w.status === "match" ? "clear" : "error"}`}>
                   {w.word}
                 </span>
               ))}
