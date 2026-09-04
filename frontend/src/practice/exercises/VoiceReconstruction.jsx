@@ -215,6 +215,15 @@ export default function VoiceReconstruction({ onBack }) {
             </p>
           )}
 
+          <div className="analysis-card">
+            <span className="sentence-label">Prototype playback (your original recording)</span>
+            <p className="exercise-sub" style={{ margin: "4px 0 8px" }}>
+              This is your unmodified recording, not corrected audio — voice reconstruction
+              hasn't been built yet.
+            </p>
+            <audio src={recorder.audioURL} controls style={{ width: "100%" }} />
+          </div>
+
           {/* Model info card - "show LoRA is actually working", from real /health data */}
           <div className="model-info-card">
             <Cpu className="w-4 h-4 shrink-0" />
