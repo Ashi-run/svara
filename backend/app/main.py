@@ -157,6 +157,9 @@ def _estimate_max_new_tokens(prompt_text: str | None) -> int | None:
     word_count = len(prompt_text.split())
     estimate = int(word_count * 1.5) + 15
     return max(24, min(estimate, 200))
+
+
+def _char_level_diff(target_text: str, recognized_text: str):
     """
     Builds the same { char, status } shape the frontend's mock already
     produces, using a real diff against the ASR output instead of a
