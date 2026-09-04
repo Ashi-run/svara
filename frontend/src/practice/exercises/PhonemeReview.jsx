@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRecorder } from "../../hooks/useRecorder";
 import { api } from "../../lib/api";
 import { wordLevelDiff } from "../../lib/wordDiff";
 import { markPracticeToday } from "../../lib/streaks";
 import { getOrCreatePatientId } from "../../lib/patientId";
+import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import sentences from "../../mock/sentences.json";
 
 export default function PhonemeReview({ onBack }) {
@@ -12,11 +13,8 @@ export default function PhonemeReview({ onBack }) {
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState(null);
   const recorder = useRecorder();
+  const mediaStreamRef = useRef(null);
   const target = sentences[index].text;
-
-  const handleStop = () => {
-    recorder.stop();
-  };
 
   const runAnalysis = async () => {
     setAnalyzing(true);
@@ -64,14 +62,10 @@ export default function PhonemeReview({ onBack }) {
         <p className="sentence-text">{target}</p>
       </div>
 
-      {recorder.micError && <p className="mic-error">{recorder.micError}</p>}
       {analyzeError && <p className="mic-error">{analyzeError}</p>}
 
-      {recorder.status === "idle" && <button onClick={recorder.start}>● Start recording</button>}
-      {recorder.status === "recording" && (
-        <button className="stop-btn" onClick={handleStop}>
-          Stop
-        </button>
+      {!analysis && recorder.status !== "recorded" && (
+        <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} />
       )}
       {recorder.status === "recorded" && !analysis && (
         <button onClick={runAnalysis} disabled={analyzing}>
