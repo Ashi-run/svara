@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRecorder } from "../../hooks/useRecorder";
+import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import sentences from "../../mock/sentences.json";
 
 export default function SpeechMirror({ onBack }) {
@@ -8,6 +9,7 @@ export default function SpeechMirror({ onBack }) {
   const [camOn, setCamOn] = useState(false);
   const videoRef = useRef(null);
   const camStreamRef = useRef(null);
+  const micStreamRef = useRef(null);
   const recorder = useRecorder();
 
   const target = sentences[index].text;
@@ -17,14 +19,27 @@ export default function SpeechMirror({ onBack }) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: "user" },
+        audio: false,
       });
       camStreamRef.current = stream;
-      if (videoRef.current) videoRef.current.srcObject = stream;
       setCamOn(true);
     } catch (err) {
       setCamError("Couldn't access the camera. Check permissions and try again.");
     }
   };
+
+  // ROOT CAUSE FIX: srcObject must be assigned AFTER the <video> element
+  // actually exists in the DOM. It's conditionally rendered on camOn, and
+  // React state updates aren't synchronous - assigning srcObject directly
+  // inside startCamera() (before setCamOn(true) has caused a re-render)
+  // hits a videoRef that's still null, silently no-ops, and the video
+  // element mounts a moment later with no stream ever attached. This
+  // effect runs after the element is guaranteed to exist.
+  useEffect(() => {
+    if (camOn && videoRef.current && camStreamRef.current) {
+      videoRef.current.srcObject = camStreamRef.current;
+    }
+  }, [camOn]);
 
   const stopCamera = () => {
     if (camStreamRef.current) {
@@ -74,19 +89,7 @@ export default function SpeechMirror({ onBack }) {
         <p className="sentence-text">{target}</p>
       </div>
 
-      {recorder.micError && <p className="mic-error">{recorder.micError}</p>}
-
-      {recorder.status === "idle" && <button onClick={recorder.start}>● Start recording</button>}
-      {recorder.status === "recording" && (
-        <button className="stop-btn" onClick={recorder.stop}>
-          Stop
-        </button>
-      )}
-      {recorder.status === "recorded" && recorder.audioURL && (
-        <div className="recorded-preview">
-          <audio src={recorder.audioURL} controls />
-        </div>
-      )}
+      <ProfessionalRecorder recorder={recorder} mediaStreamRef={micStreamRef} />
 
       <button onClick={next}>Next word</button>
     </div>
