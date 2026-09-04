@@ -73,7 +73,13 @@ class ModelBundle:
             audio_array, sampling_rate=16000, return_tensors="pt"
         ).input_features.to(self.device)
         with torch.no_grad():
-            ids = self.model.generate(inputs, max_new_tokens=max_new_tokens or MAX_NEW_TOKENS)
+            ids = self.model.generate(
+                inputs,
+                max_new_tokens=max_new_tokens or MAX_NEW_TOKENS,
+                num_beams=5,  # beam search instead of greedy (num_beams=1) - the old default
+                language="en",
+                task="transcribe",
+            )
         return self.processor.tokenizer.decode(ids[0], skip_special_tokens=True)
 
 
@@ -159,11 +165,18 @@ def load_model_bundle() -> None:
         print(f"[startup] Loading {MODEL_NAME} on {device}...")
 
         processor = _load_with_local_files_only_fallback(
-            WhisperProcessor.from_pretrained, MODEL_NAME, language="English", task="transcribe"
+            WhisperProcessor.from_pretrained, MODEL_NAME, language="en", task="transcribe"
         )
         base = _load_with_local_files_only_fallback(
             WhisperForConditionalGeneration.from_pretrained, MODEL_NAME
         )
+        # Explicitly force English-transcribe mode on the generation config
+        # itself (the modern, correct mechanism) - forced_decoder_ids=None
+        # is correct ALONGSIDE this, not instead of it. Without setting
+        # language/task here, nothing actually constrains decoding mode at
+        # generation time regardless of what the processor was built with.
+        base.generation_config.language = "en"
+        base.generation_config.task = "transcribe"
         base.generation_config.forced_decoder_ids = None
         base.generation_config.suppress_tokens = []
 
