@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 
 /**
  * Real-time audio analysis via the Web Audio API's AnalyserNode.
@@ -32,6 +32,14 @@ export interface AudioAnalysisState {
   stopAnalysis: () => void;
   /** True while actively analysing. */
   isAnalyzing: boolean;
+  /**
+   * Raw AnalyserNode ref - for a consumer that wants to run its own stable
+   * requestAnimationFrame loop (e.g. driving a <canvas>) reading data
+   * directly every frame, rather than depending on this hook's React state
+   * updates (and therefore a full component re-render) for every single
+   * frame. `.current` is null until startAnalysis() has been called.
+   */
+  analyserRef: React.MutableRefObject<AnalyserNode | null>;
 }
 
 const FFT_SIZE = 2048;
@@ -123,5 +131,5 @@ export function useRealtimeAudioAnalysis(): AudioAnalysisState {
     setVolume(0);
   }, []);
 
-  return { waveformData, frequencyData, volume, startAnalysis, stopAnalysis, isAnalyzing };
+  return { waveformData, frequencyData, volume, startAnalysis, stopAnalysis, isAnalyzing, analyserRef };
 }

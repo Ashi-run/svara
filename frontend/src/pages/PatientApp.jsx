@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -20,8 +20,7 @@ import {
 } from "recharts";
 
 import { useRecorder } from "../hooks/useRecorder";
-import RecordButton from "../components/RecordButton";
-import WaveformMeter from "../components/WaveformMeter";
+import ProfessionalRecorder from "../components/ProfessionalRecorder";
 import { api } from "../lib/api";
 import { addSessionResult, getSessionHistory } from "../lib/db";
 
@@ -47,8 +46,9 @@ export default function PatientApp() {
   const [synthesizeError, setSynthesizeError] = useState(null);
   const [loggedThisResult, setLoggedThisResult] = useState(false);
 
-  const { status, elapsed, audioURL, levels, micError, blobRef, start, stop, reset } =
-    useRecorder();
+  const recorder = useRecorder();
+  const { status, elapsed, audioURL, levels, micError, blobRef, start, stop, reset } = recorder;
+  const mediaStreamRef = useRef(null);
 
   const resetAll = () => {
     reset();
@@ -268,33 +268,18 @@ function RecordScreen({
       )}
 
       <div className="flex-1 flex flex-col items-center justify-center gap-4 py-8">
-        <RecordButton status={status} onStart={start} onStop={stop} />
-        {status === "recording" && <WaveformMeter levels={levels} active />}
+        <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} />
         {status === "idle" && (
           <p className="text-sm text-[#6B6862] dark:text-[#A7A399]">Tap the mic to start</p>
-        )}
-        {status === "recording" && (
-          <p className="text-sm text-[#C1604A] font-medium tabular-nums">
-            {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
-          </p>
-        )}
-        {status === "recorded" && audioURL && (
-          <audio src={audioURL} controls className="w-full max-w-[320px] h-11 rounded-full" />
         )}
       </div>
 
       <div className="flex flex-col gap-3 pb-2">
         {status === "recorded" && (
-          <>
-            <button onClick={onContinue} className={primaryBtn}>
-              Continue to review
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <button onClick={reset} className={secondaryBtn}>
-              <RotateCcw className="w-5 h-5" />
-              Re-record
-            </button>
-          </>
+          <button onClick={onContinue} className={primaryBtn}>
+            Continue to review
+            <ArrowRight className="w-5 h-5" />
+          </button>
         )}
       </div>
     </main>

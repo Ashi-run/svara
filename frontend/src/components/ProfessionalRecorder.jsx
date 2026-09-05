@@ -5,18 +5,55 @@ import VoiceBloom from "./VoiceBloom";
 
 const HISTORY_LENGTH = 150; // ~5s of history at 30fps - scrolling waveform strip width
 
+/**
+ * Shares the SAME MediaStream that useRecorder() already acquires
+ * internally for MediaRecorder (via recorder.streamRef) - does NOT request
+ * a second, redundant getUserMedia stream. Two concurrent streams from the
+ * same device was a real source of fragility (double permission prompts,
+ * potential device-busy conflicts on some browsers/OSes).
+ *
+ * The canvas draw loop is ONE stable requestAnimationFrame chain (started
+ * once, empty effect deps) reading directly from the analyser's ref each
+ * frame - not a React effect keyed on state that changes every frame
+ * (which was cancelling and rescheduling the animation on nearly every
+ * render instead of running as a single continuous loop).
+ */
 export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
   const { status, elapsed, audioURL, micError, start, stop, pause, resume } = recorder;
-  const { waveformData, frequencyData, volume, startAnalysis, stopAnalysis } =
-    useRealtimeAudioAnalysis();
+  const { volume, startAnalysis, stopAnalysis, analyserRef } = useRealtimeAudioAnalysis();
 
   const waveCanvasRef = useRef(null);
   const specCanvasRef = useRef(null);
   const rafRef = useRef(null);
-  const waveHistoryRef = useRef([]); // rolling buffer of peak amplitudes, for the scrolling waveform
+  const waveHistoryRef = useRef([]);
   const specInitializedRef = useRef(false);
   const silenceStartRef = useRef(null);
   const [showSilenceHint, setShowSilenceHint] = useState(false);
+
+  // Mirror `status` into a ref so the stable draw loop can read the latest
+  // value without needing `status` in its effect's dependency array.
+  const statusRef = useRef(status);
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
+
+  // Once the recorder actually has a live stream (status flips to
+  // "recording"), attach analysis to THAT SAME stream - no separate
+  // getUserMedia call.
+  useEffect(() => {
+    if (status === "recording" && recorder.streamRef?.current) {
+      waveHistoryRef.current = [];
+      specInitializedRef.current = false;
+      silenceStartRef.current = null;
+      setShowSilenceHint(false);
+      startAnalysis(recorder.streamRef.current);
+      if (mediaStreamRef) mediaStreamRef.current = recorder.streamRef.current;
+    }
+    if (status === "recorded" || status === "idle") {
+      stopAnalysis();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
 
   // Keep canvas drawing-buffer resolution matched to actual CSS size.
   useEffect(() => {
@@ -30,7 +67,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         const height = Math.round(entry.contentRect.height * dpr);
         if (canvas.width !== width) {
           canvas.width = width;
-          specInitializedRef.current = false; // resized -> clear scrolling spectrogram state
+          specInitializedRef.current = false;
         }
         if (canvas.height !== height) {
           canvas.height = height;
@@ -42,33 +79,12 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
     return () => observer.disconnect();
   }, []);
 
-  const handleStart = async () => {
-    console.log("[debug] Mic clicked"); // TEMP - remove once confirmed fixed
-    waveHistoryRef.current = [];
-    specInitializedRef.current = false;
-    silenceStartRef.current = null;
-    setShowSilenceHint(false);
-    // recorder.start() (below) already flips status to "listening" immediately,
-    // before its own getUserMedia call resolves - see hooks/useRecorder.js.
-    const startPromise = start();
-    try {
-      console.log("[debug] Requesting microphone (analysis stream)"); // TEMP
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      console.log("[debug] Microphone granted (analysis stream)"); // TEMP
-      if (mediaStreamRef) mediaStreamRef.current = stream;
-      startAnalysis(stream);
-    } catch (err) {
-      console.error("[debug] Analysis stream getUserMedia failed:", err); // TEMP
-      // useRecorder's own start() surfaces its own micError if this fails too
-    }
-    await startPromise;
-  };
+  const handleStart = () => start();
 
   const handleStop = () => {
     stop();
     stopAnalysis();
     if (mediaStreamRef?.current) {
-      mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       mediaStreamRef.current = null;
     }
   };
@@ -76,14 +92,42 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
   const handlePause = () => pause();
   const handleResume = () => resume();
 
+  // ONE stable draw loop, started once, reading live data straight from the
+  // analyser (via ref) every frame - not gated by React re-renders.
   useEffect(() => {
+    const timeArr = new Uint8Array(2048);
+    const freqArr = new Uint8Array(1024);
+
     const drawFrame = () => {
+      const analyser = analyserRef.current;
+      const isRecording = statusRef.current === "recording";
       const waveCanvas = waveCanvasRef.current;
       const specCanvas = specCanvasRef.current;
 
-      if (status === "recording") {
+      if (analyser && isRecording) {
+        analyser.getByteTimeDomainData(timeArr);
+        analyser.getByteFrequencyData(freqArr);
+
+        let peak = 0;
+        for (let i = 0; i < timeArr.length; i++) {
+          const v = Math.abs(timeArr[i] / 128.0 - 1);
+          if (v > peak) peak = v;
+        }
+        waveHistoryRef.current.push(peak);
+        if (waveHistoryRef.current.length > HISTORY_LENGTH) {
+          waveHistoryRef.current.shift();
+        }
+
+        let sumSquares = 0;
+        for (let i = 0; i < timeArr.length; i++) {
+          const v = (timeArr[i] - 128) / 128;
+          sumSquares += v * v;
+        }
+        const rms = Math.sqrt(sumSquares / timeArr.length);
+        const currentVolume = Math.min(1, rms * 3.2);
+
         const SILENCE_THRESHOLD = 0.04;
-        if (volume < SILENCE_THRESHOLD) {
+        if (currentVolume < SILENCE_THRESHOLD) {
           if (silenceStartRef.current === null) silenceStartRef.current = performance.now();
           else if (performance.now() - silenceStartRef.current > 2500) setShowSilenceHint(true);
         } else {
@@ -92,23 +136,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         }
       }
 
-      // Compute this frame's peak amplitude (0-1) from the real time-domain data.
-      if (status === "recording") {
-        let peak = 0;
-        for (let i = 0; i < waveformData.length; i++) {
-          const v = Math.abs(waveformData[i] / 128.0 - 1);
-          if (v > peak) peak = v;
-        }
-        waveHistoryRef.current.push(peak);
-        if (waveHistoryRef.current.length > HISTORY_LENGTH) {
-          waveHistoryRef.current.shift();
-        }
-      }
-
-      // --- Scrolling waveform (Voice Memos-style): draws the real
-      // accumulated peak history as a left-to-right strip chart, most
-      // recent sample on the right. Real Web Audio API amplitude data,
-      // not a canned animation. ---
+      // --- Scrolling waveform (Voice Memos-style) ---
       if (waveCanvas) {
         const ctx = waveCanvas.getContext("2d");
         const { width, height } = waveCanvas;
@@ -133,14 +161,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
         }
       }
 
-      // --- Scrolling waterfall spectrogram: shifts the EXISTING CANVAS
-      // CONTENT one pixel left via a hardware-accelerated self-blit
-      // (ctx.drawImage), then draws the current real FFT column at the
-      // right edge. This replaces a getImageData/putImageData round-trip
-      // that ran every animation frame - a well-known, expensive CPU<->GPU
-      // pixel-array copy that was almost certainly the real cause of the
-      // "recording UI appears unresponsive" symptom. Same visual result,
-      // much cheaper. ---
+      // --- Scrolling waterfall spectrogram (hardware-accelerated self-blit) ---
       if (specCanvas) {
         const ctx = specCanvas.getContext("2d");
         const { width, height } = specCanvas;
@@ -151,13 +172,12 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
           specInitializedRef.current = true;
         }
 
-        if (status === "recording") {
+        if (analyser && isRecording) {
           ctx.drawImage(specCanvas, 1, 0, width - 1, height, 0, 0, width - 1, height);
-
-          const bins = frequencyData.length;
+          const bins = freqArr.length;
           for (let y = 0; y < height; y++) {
             const binIndex = Math.floor(((height - y) / height) * bins);
-            const intensity = frequencyData[Math.min(bins - 1, binIndex)] / 255;
+            const intensity = freqArr[Math.min(bins - 1, binIndex)] / 255;
             const hue = 165 - intensity * 45;
             const light = 92 - intensity * 55;
             ctx.fillStyle = `hsl(${hue}, 40%, ${light}%)`;
@@ -173,7 +193,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [waveformData, frequencyData, status, volume]);
+  }, [analyserRef]);
 
   return (
     <div className="professional-recorder">
