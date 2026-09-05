@@ -77,6 +77,8 @@ class ModelBundle:
                 inputs,
                 max_new_tokens=max_new_tokens or MAX_NEW_TOKENS,
                 num_beams=5,  # beam search instead of greedy (num_beams=1) - the old default
+                do_sample=False,  # deterministic decoding, explicit rather than relying on num_beams>1's implicit default
+                repetition_penalty=1.3,  # discourages the repetition-loop hallucination pattern
                 language="en",
                 task="transcribe",
             )
