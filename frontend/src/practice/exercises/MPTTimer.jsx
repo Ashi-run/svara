@@ -50,7 +50,20 @@ export default function MPTTimer({ onBack }) {
     setElapsedMs(0);
   };
 
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(rafRef.current);
+      // Previously only cancelled the animation frame - if the component
+      // unmounted mid-recording (navigating away while holding "Ahhh"), the
+      // microphone stream was never released and kept recording silently
+      // in the background.
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
+      }
+    },
+    []
+  );
 
   const seconds = (elapsedMs / 1000).toFixed(1);
   const bestSeconds = bestMs !== null ? (bestMs / 1000).toFixed(1) : null;
