@@ -96,12 +96,14 @@ export default function PatientApp() {
     if (step === "playback" && analysis && !loggedThisResult) {
       addSessionResult({
         patientId,
+        exercise: "Patient View",
         promptText,
         targetText: analysis.targetText,
         recognizedText: analysis.recognizedText,
         accuracyPct: analysis.accuracyPct,
         erroredSounds: analysis.erroredSounds,
         durationSec: elapsed,
+        audioBlob: blobRef.current || null,
       }).catch(() => {});
       setLoggedThisResult(true);
     }
