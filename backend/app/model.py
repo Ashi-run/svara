@@ -46,6 +46,10 @@ def _autodetect_adapter_dir() -> str:
     candidates = [
         os.path.join(_REPO_ROOT, "results", "Lora", "whisper_cleft_kaggle", "lora_run", "final_adapter"),
         os.path.join(_REPO_ROOT, "results", "Dora", "whisper_cleft_kaggle", "dora_run", "final_adapter"),
+        # Local UltraSuite LoRA run - matches the adapter this report's
+        # results (70.85% WER) actually came from, when trained/saved
+        # locally rather than pulled back from Kaggle.
+        os.path.join(_REPO_ROOT, "results", "adapters", "ultrasuite_lora"),
         os.path.join(_REPO_ROOT, "results", "adapters", "personal_lora_v3"),
         os.path.join(_REPO_ROOT, "results", "personal", "personal_dora_adapter"),
     ]
