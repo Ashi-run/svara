@@ -2,7 +2,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Sparkles,
-  Activity,
   ClipboardList,
   FileText,
   Timer,
@@ -14,7 +13,6 @@ import {
 import PhonemeReview from "./exercises/PhonemeReview";
 import MPTTimer from "./exercises/MPTTimer";
 import PhonemeFocusPractice from "./exercises/PhonemeFocusPractice";
-import WaveformCompare from "./exercises/WaveformCompare";
 import HypernasalityMeter from "./exercises/HypernasalityMeter";
 import AvatarGame from "./exercises/AvatarGame";
 import DeckBuilder from "./exercises/DeckBuilder";
@@ -35,13 +33,6 @@ const GROUPS = [
         description: "Color-coded breakdown of sounds needing work.",
         icon: Sparkles,
         accent: "qa-teal",
-      },
-      {
-        id: "waveform-compare",
-        title: "Waveform Comparison",
-        description: "Overlay your attempt against a reference recording.",
-        icon: Activity,
-        accent: "qa-coral",
       },
       {
         id: "deck-builder",
@@ -110,7 +101,6 @@ const EXERCISE_COMPONENTS = {
   "phoneme-review": PhonemeReview,
   "mpt-timer": MPTTimer,
   "phoneme-focus": PhonemeFocusPractice,
-  "waveform-compare": WaveformCompare,
   hypernasality: HypernasalityMeter,
   "avatar-game": AvatarGame,
   "deck-builder": DeckBuilder,
