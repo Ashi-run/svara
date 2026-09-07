@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import sentences from "../../mock/sentences.json";
 import { useRecorder } from "../../hooks/useRecorder";
+import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 
 const CATEGORIES = [
   {
@@ -85,24 +86,9 @@ export default function PhonemeFocusPractice({ onBack }) {
         <p className="sentence-text">{current?.text}</p>
       </div>
 
-      {recorder.micError && <p className="mic-error">{recorder.micError}</p>}
+      <ProfessionalRecorder recorder={recorder} />
 
-      {recorder.status === "idle" && <button onClick={recorder.start}>● Start recording</button>}
-      {recorder.status === "recording" && (
-        <button className="stop-btn" onClick={recorder.stop}>
-          Stop
-        </button>
-      )}
-      {recorder.status === "recorded" && recorder.audioURL && (
-        <div className="recorded-preview">
-          <audio src={recorder.audioURL} controls />
-          <button className="rerecord-btn" onClick={recorder.reset}>
-            Re-record
-          </button>
-        </div>
-      )}
-
-      <button onClick={next} disabled={filtered.length <= 1}>
+      <button className="recorder-btn" style={{ marginTop: 8 }} onClick={next} disabled={filtered.length <= 1}>
         Next item
       </button>
     </div>
