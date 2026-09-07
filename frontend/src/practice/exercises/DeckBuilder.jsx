@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getDeck, addWord, removeWord } from "../../lib/customDeck";
 import { useRecorder } from "../../hooks/useRecorder";
+import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import { markPracticeToday } from "../../lib/streaks";
 import practiceDecks from "../../data/practiceDecks.json";
 
@@ -54,19 +55,12 @@ export default function DeckBuilder({ onBack }) {
           <p className="sentence-text">{practicing.text}</p>
         </div>
 
-        {recorder.micError && <p className="mic-error">{recorder.micError}</p>}
+        <ProfessionalRecorder recorder={recorder} />
 
-        {recorder.status === "idle" && <button onClick={recorder.start}>● Start recording</button>}
-        {recorder.status === "recording" && (
-          <button className="stop-btn" onClick={recorder.stop}>
-            Stop
-          </button>
-        )}
         {recorder.status === "recorded" && recorder.audioURL && (
-          <div className="recorded-preview">
-            <audio src={recorder.audioURL} controls />
-            <button onClick={finishPracticing}>Done</button>
-          </div>
+          <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 8 }} onClick={finishPracticing}>
+            Done
+          </button>
         )}
       </div>
     );
