@@ -22,7 +22,17 @@ function readState() {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return { currentStreak: 0, longestStreak: 0, lastDate: null, badges: [] };
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    // Defensive: if a stale/corrupted write from an older schema is missing
+    // `badges`, every consumer that does `state.badges.length` or
+    // `[...state.badges]` throws uncaught (this fed directly into two of
+    // the reported crash paths: the PDF report button and streak badges).
+    return {
+      currentStreak: typeof parsed?.currentStreak === "number" ? parsed.currentStreak : 0,
+      longestStreak: typeof parsed?.longestStreak === "number" ? parsed.longestStreak : 0,
+      lastDate: parsed?.lastDate ?? null,
+      badges: Array.isArray(parsed?.badges) ? parsed.badges : [],
+    };
   } catch {
     return { currentStreak: 0, longestStreak: 0, lastDate: null, badges: [] };
   }
