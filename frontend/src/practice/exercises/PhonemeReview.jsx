@@ -4,6 +4,7 @@ import { api } from "../../lib/api";
 import { wordLevelDiff } from "../../lib/wordDiff";
 import { markPracticeToday } from "../../lib/streaks";
 import { getOrCreatePatientId } from "../../lib/patientId";
+import { addSessionResult } from "../../lib/db";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import sentences from "../../mock/sentences.json";
 
@@ -28,6 +29,21 @@ export default function PhonemeReview({ onBack }) {
       });
       setAnalysis(result);
       markPracticeToday();
+      // PhonemeReview previously never persisted results, so this exercise's
+      // attempts never showed up in Progress or the word-comparison feature -
+      // it silently vanished after each session. Now it saves like every
+      // other exercise.
+      addSessionResult({
+        patientId,
+        exercise: "Phoneme Error Breakdown",
+        promptText: target,
+        targetText: target,
+        recognizedText: result.recognizedText,
+        accuracyPct: result.accuracyPct,
+        erroredSounds: result.erroredSounds || [],
+        durationSec: recorder.elapsed,
+        audioBlob: recorder.blobRef.current || null,
+      }).catch(() => {});
     } catch (err) {
       console.error("Phoneme review analysis failed:", err);
       setAnalyzeError(
