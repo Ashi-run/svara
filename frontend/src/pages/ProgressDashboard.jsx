@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import AccuracyTrendChart from "../components/AccuracyTrendChart";
 import MonthCalendar from "../components/MonthCalendar";
 import WeeklyPracticeChart from "../components/WeeklyPracticeChart";
+import RecordingComparison from "../components/RecordingComparison";
 import { getStreakState } from "../lib/streaks";
 import { getAllSessionHistory } from "../lib/db";
 import PatientApp from "./PatientApp";
@@ -112,13 +113,17 @@ export default function ProgressDashboard() {
         </div>
       </motion.div>
 
+      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}>
+        <RecordingComparison />
+      </motion.div>
+
       {recentHistory.length > 0 && (
         <motion.div
           className="analysis-card"
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={3}
+          custom={4}
           style={{ marginBottom: 12 }}
         >
           <span className="sentence-label">Recording history</span>
