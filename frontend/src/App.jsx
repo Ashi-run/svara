@@ -6,6 +6,7 @@ import TopNav from "./components/TopNav";
 import BottomNav from "./components/BottomNav";
 import OfflineBanner from "./components/OfflineBanner";
 import BackendStatusBanner from "./components/BackendStatusBanner";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import DataCollection from "./pages/DataCollection";
@@ -122,7 +123,12 @@ export default function App() {
           </button>
         </div>
       )}
-      {renderPage()}
+      {/* Keyed on `path`: a crash on one screen no longer leaves the whole
+          app blank - navigating anywhere (Back, bottom nav, this boundary's
+          own "Go home") mounts a fresh boundary for the new screen. */}
+      <ErrorBoundary key={path} onGoHome={() => navigate("/home")}>
+        {renderPage()}
+      </ErrorBoundary>
       <BottomNav active={path} onNavigate={navigate} />
     </div>
   );
