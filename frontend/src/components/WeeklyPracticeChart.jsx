@@ -3,6 +3,11 @@ import { motion } from "framer-motion";
 const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function dayKey(d) {
+  // Same crash class fixed in MonthCalendar.jsx: an invalid Date throws a
+  // RangeError on .toISOString() instead of failing gracefully. This chart
+  // renders on the Progress page too, so it was an equally real source of
+  // the "Progress page crashes" report.
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
   return d.toISOString().slice(0, 10);
 }
 
@@ -18,6 +23,7 @@ export default function WeeklyPracticeChart({ sessionDates }) {
   const countByDay = {};
   sessionDates.forEach((d) => {
     const key = dayKey(new Date(d));
+    if (!key) return;
     countByDay[key] = (countByDay[key] || 0) + 1;
   });
 
