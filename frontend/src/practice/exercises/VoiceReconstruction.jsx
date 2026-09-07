@@ -84,12 +84,14 @@ export default function VoiceReconstruction({ onBack }) {
 
       addSessionResult({
         patientId,
+        exercise: "Voice Reconstruction",
         promptText: targetText.trim() || null,
         targetText: targetText.trim() || null,
         recognizedText: decodedText,
         accuracyPct: realAccuracy,
         erroredSounds: [],
         durationSec: recorder.elapsed,
+        audioBlob: recorder.blobRef.current || null,
       }).catch(() => {});
     } catch (err) {
       console.error("Transcription failed:", err);
@@ -142,7 +144,7 @@ export default function VoiceReconstruction({ onBack }) {
       )}
 
       {phase === "idle" && (
-        <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} />
+        <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} showSpectrogram />
       )}
 
       {errorMsg && <p className="mic-error">{errorMsg}</p>}
