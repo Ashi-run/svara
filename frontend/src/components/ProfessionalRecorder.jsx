@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Pause, Play, Square, RotateCcw, AlertCircle, Loader2 } from "lucide-react";
+import { Mic, Square, RotateCcw, AlertCircle, Loader2 } from "lucide-react";
 import { useRealtimeAudioAnalysis } from "../hooks/useRealtimeAudioAnalysis";
 import VoiceBloom from "./VoiceBloom";
 
@@ -18,8 +18,13 @@ const HISTORY_LENGTH = 150; // ~5s of history at 30fps - scrolling waveform stri
  * (which was cancelling and rescheduling the animation on nearly every
  * render instead of running as a single continuous loop).
  */
-export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
-  const { status, elapsed, audioURL, micError, start, stop, pause, resume } = recorder;
+export default function ProfessionalRecorder({
+  recorder,
+  mediaStreamRef,
+  showSpectrogram = false,
+  mediaKind = "audio",
+}) {
+  const { status, elapsed, audioURL, micError, start, stop } = recorder;
   const { volume, startAnalysis, stopAnalysis, analyserRef } = useRealtimeAudioAnalysis();
 
   const waveCanvasRef = useRef(null);
@@ -79,8 +84,6 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
     return () => observer.disconnect();
   }, []);
 
-  const handleStart = () => start();
-
   const handleStop = () => {
     stop();
     stopAnalysis();
@@ -89,8 +92,13 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
     }
   };
 
-  const handlePause = () => pause();
-  const handleResume = () => resume();
+  // Single toggle - tap to start, tap again to stop. No separate
+  // pause/resume buttons in the UI (Voice Memos-style), per the recorder
+  // spec: one mic button, two states, nothing else to think about.
+  const handleToggle = () => {
+    if (status === "recording") handleStop();
+    else if (status === "idle") start();
+  };
 
   // ONE stable draw loop, started once, reading live data straight from the
   // analyser (via ref) every frame - not gated by React re-renders.
@@ -206,7 +214,7 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
 
       <div className="recorder-canvases">
         <canvas ref={waveCanvasRef} className="recorder-canvas" />
-        <canvas ref={specCanvasRef} className="recorder-canvas" />
+        {showSpectrogram && <canvas ref={specCanvasRef} className="recorder-canvas" />}
       </div>
 
       <div className="recorder-status-row">
@@ -234,55 +242,36 @@ export default function ProfessionalRecorder({ recorder, mediaStreamRef }) {
       )}
 
       <div className="recorder-controls">
-        {status === "idle" && (
+        {(status === "idle" || status === "listening" || status === "recording") && (
           <div className="voice-bloom-wrap">
-            <VoiceBloom volume={0} active={false} />
-            <button className="recorder-btn recorder-btn-glow-mic" onClick={handleStart}>
-              <Mic className="w-5 h-5" />
-            </button>
-          </div>
-        )}
-        {status === "listening" && (
-          <div className="voice-bloom-wrap">
-            <VoiceBloom volume={0} active={false} />
-            <span className="recorder-btn recorder-btn-glow-mic recorder-btn-glow-mic-active">
-              <Loader2 className="w-5 h-5 animate-spin" />
-            </span>
-          </div>
-        )}
-        {status === "recording" && (
-          <>
-            <div className="voice-bloom-wrap">
-              <VoiceBloom volume={volume} active />
-              <span className="recorder-btn recorder-btn-glow-mic recorder-btn-glow-mic-active">
+            <VoiceBloom volume={status === "recording" ? volume : 0} active={status === "recording"} />
+            <button
+              className={`recorder-btn recorder-btn-glow-mic${
+                status !== "idle" ? " recorder-btn-glow-mic-active" : ""
+              }${status === "recording" ? " recorder-btn-glow-mic-recording" : ""}`}
+              onClick={handleToggle}
+              disabled={status === "listening"}
+              aria-label={status === "recording" ? "Stop recording" : "Start recording"}
+            >
+              {status === "listening" ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : status === "recording" ? (
+                <Square className="w-5 h-5" />
+              ) : (
                 <Mic className="w-5 h-5" />
-              </span>
-            </div>
-            <div className="recorder-controls-row">
-              <button className="recorder-btn" onClick={handlePause}>
-                <Pause className="w-4 h-4" /> Pause
-              </button>
-              <button className="recorder-btn recorder-btn-stop" onClick={handleStop}>
-                <Square className="w-4 h-4" /> Stop
-              </button>
-            </div>
-          </>
-        )}
-        {status === "paused" && (
-          <>
-            <button className="recorder-btn recorder-btn-primary" onClick={handleResume}>
-              <Play className="w-4 h-4" /> Resume
+              )}
             </button>
-            <button className="recorder-btn recorder-btn-stop" onClick={handleStop}>
-              <Square className="w-4 h-4" /> Stop
-            </button>
-          </>
+          </div>
         )}
         {status === "recorded" && audioURL && (
           <>
-            <audio src={audioURL} controls className="recorder-replay" />
+            {mediaKind === "video" ? (
+              <video src={audioURL} controls playsInline className="recorder-replay-video" />
+            ) : (
+              <audio src={audioURL} controls className="recorder-replay" />
+            )}
             <button className="recorder-btn" onClick={recorder.reset}>
-              <RotateCcw className="w-4 h-4" /> Re-record
+              <RotateCcw className="w-4 h-4" /> Retake
             </button>
           </>
         )}
