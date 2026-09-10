@@ -73,6 +73,7 @@ header h1 {
 
 /* sentence card */
 .sentence-card {
+  color: #262624;
   background: #fff;
   border: 1px solid #e3dfd6;
   border-radius: 16px;
@@ -297,6 +298,7 @@ button:disabled {
   gap: 10px;
 }
 .exercise-icon-card {
+  color: #262624;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -335,6 +337,7 @@ button:disabled {
 }
 
 .exercise-card {
+  color: #262624;
   text-align: left;
   background: white;
   border: 1px solid #e3dfd6;
@@ -384,6 +387,7 @@ button:disabled {
 }
 
 .analysis-card {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -429,6 +433,7 @@ button:disabled {
   padding: 12px 14px 14px;
 }
 .attempt-card {
+  color: #262624;
   background: #fff;
   border: 1px solid #eee9df;
   border-radius: 12px;
@@ -530,6 +535,7 @@ button:disabled {
 }
 
 .word-breakdown {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -608,6 +614,7 @@ button:disabled {
 }
 
 .waveform-section {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -619,6 +626,7 @@ button:disabled {
 }
 
 .waveform-display {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -713,6 +721,7 @@ button:disabled {
 }
 
 .streak-widget {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -759,6 +768,7 @@ button:disabled {
 }
 
 .self-eval-widget {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -860,6 +870,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 .mirror-video {
@@ -872,6 +883,43 @@ button:disabled {
 .mirror-placeholder {
   color: #9a968d;
   font-size: 14px;
+}
+
+.mirror-live-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #c1604a;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px 3px 6px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mirror-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+.mirror-word-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .offline-banner {
@@ -910,6 +958,7 @@ button:disabled {
 
 /* ============================== ProfessionalRecorder ============================== */
 .professional-recorder {
+  color: #262624;
   background: white;
   border: 1px solid #e3dfd6;
   border-radius: 14px;
@@ -998,6 +1047,7 @@ button:disabled {
 }
 
 .recorder-btn {
+  color: #262624;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1326,6 +1376,7 @@ button:disabled {
 
 /* ============================== Splash screen ============================== */
 .splash-screen {
+  color: #262624;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -1333,6 +1384,10 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.dark .splash-screen {
+  background: #1c1b18;
+  color: #edeae2;
 }
 .splash-video {
   max-width: 60vw;
@@ -1819,6 +1874,7 @@ button:disabled {
   margin-bottom: 18px;
 }
 .stats-cell {
+  color: #262624;
   flex: 1;
   background: white;
   border: 1px solid #e3dfd6;
@@ -2072,3 +2128,342 @@ button:disabled {
 }
 .dark .model-info-card { background: #1e2e2a; color: #8fc9bb; }
 .dark .model-info-sub { color: #7bb8ac; }
+
+/* ===================== Daily Session Runner (Batch 2) ===================== */
+.session-progress {
+  margin-bottom: 18px;
+}
+.session-progress-bar {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.session-progress-segment {
+  height: 4px;
+  flex: 1;
+  background: #e3dfd6;
+  border-radius: 2px;
+}
+.session-progress-segment-filled {
+  background: #3e6b64;
+}
+.session-progress-step-label {
+  font-size: 12px;
+  color: #9a968d;
+  margin: 0 0 2px;
+}
+.session-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #9a968d;
+}
+.session-progress-labels span {
+  flex: 1;
+  text-align: center;
+}
+.session-progress-labels span:first-child { text-align: left; }
+.session-progress-labels span:last-child { text-align: right; }
+.session-progress-label-active {
+  color: #262624;
+  font-weight: 600;
+}
+.dark .session-progress-segment { background: #3a382f; }
+.dark .session-progress-label-active { color: #edeae2; }
+
+.session-feedback {
+  background: #eaf3ee;
+  color: #2f6b4f;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+}
+.dark .session-feedback {
+  background: #1a2b22;
+  color: #8fd6ac;
+}
+
+.session-summary-stat {
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.dark .session-summary-stat {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #edeae2;
+}
+
+/* ===================== Comparison row list (Batch 3) ===================== */
+.comparison-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.comparison-row-word {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  text-transform: capitalize;
+}
+.comparison-row-count {
+  font-size: 12px;
+  color: #9a968d;
+  margin: 2px 0 0;
+}
+.comparison-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dark .comparison-row {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #edeae2;
+}
+
+/* ===================== Home redesign (Batch 3) ===================== */
+.home-primary-card {
+  background: #3e6b64;
+  color: white;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 14px;
+}
+.home-primary-card-label {
+  font-size: 12px;
+  opacity: 0.8;
+  margin: 0;
+}
+.home-primary-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+.home-stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.home-stat-card {
+  background: white;
+  color: #262624;
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  padding: 12px;
+}
+.home-stat-value {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.home-stat-label {
+  font-size: 12px;
+  color: #9a968d;
+  margin: 0;
+}
+.home-challenge-card {
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  background: white;
+  color: #262624;
+}
+.home-teaser-card {
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  background: white;
+  color: #262624;
+  width: 100%;
+  text-align: left;
+}
+.dark .home-stat-card,
+.dark .home-challenge-card,
+.dark .home-teaser-card {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #edeae2;
+}
+
+/* ===================== Voice Reconstruction model card (Batch 5) ===================== */
+.model-card-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid #eee9df;
+  font-size: 13px;
+}
+.model-card-row:last-child {
+  border-bottom: none;
+}
+.model-card-key {
+  color: #9a968d;
+}
+.model-card-value {
+  color: #262624;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dark .model-card-row {
+  border-bottom-color: #3a382f;
+}
+.dark .model-card-value {
+  color: #edeae2;
+}
+
+/* ===================== Hypernasality gauge (Batch 4) ===================== */
+.meter-gauge {
+  width: 100%;
+  max-width: 260px;
+  height: 140px;
+  display: block;
+  margin: 8px auto 0;
+  color: #262624;
+}
+.dark .meter-gauge {
+  color: #edeae2;
+}
+
+/* ===================== Recommended pack card (Batch 7) ===================== */
+.recommended-pack-card {
+  width: 100%;
+  margin-top: 12px;
+  border: 2px solid #3e6b64;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: white;
+  color: #262624;
+  cursor: pointer;
+  text-align: left;
+}
+.recommended-pack-badge {
+  display: inline-block;
+  background: #eaf3ee;
+  color: #2f6b4f;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 7px;
+}
+.dark .recommended-pack-card {
+  background: #22201c;
+  color: #edeae2;
+}
+.dark .recommended-pack-badge {
+  background: #1a2b22;
+  color: #8fd6ac;
+}
+
+/* ===================== Fun Practice games (Batch 8 addition) ===================== */
+.minimal-pair-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 14px 0 4px;
+}
+.minimal-pair-word {
+  flex: 1;
+  max-width: 140px;
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 14px;
+  border: 2px solid #e3dfd6;
+  background: white;
+  color: #9a968d;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.minimal-pair-word-target {
+  border-color: #3e6b64;
+  color: #262624;
+  background: #eaf3ee;
+}
+.dark .minimal-pair-word {
+  background: #22201c;
+  border-color: #3a382f;
+  color: #6b675e;
+}
+.dark .minimal-pair-word-target {
+  background: #1a2b22;
+  border-color: #3e6b64;
+  color: #edeae2;
+}
+
+.session-feedback-retry {
+  background: #fbeeea;
+  color: #8a3e2a;
+}
+.dark .session-feedback-retry {
+  background: #2b1d17;
+  color: #e4a389;
+}
+
+.speed-timer-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #3e6b64;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto 14px;
+}
+.speed-timer-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #262624;
+}
+.speed-timer-urgent {
+  color: #c1604a;
+}
+.dark .speed-timer-value {
+  color: #edeae2;
+}
+
+/* ===================== Qualitative score status (ChatGPT redesign pass) ===================== */
+.score-status {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.score-status-good { color: #2f6b4f; }
+.score-status-neutral { color: #6b6862; }
+.score-status-retry { color: #8a3e2a; }
+.dark .score-status-good { color: #8fd6ac; }
+.dark .score-status-neutral { color: #a7a399; }
+.dark .score-status-retry { color: #e4a389; }
+
+.score-status-inline {
+  font-size: 12px;
+  font-weight: 600;
+}
