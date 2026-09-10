@@ -11,10 +11,11 @@ import {
 } from "recharts";
 
 import { getAllSessionHistory } from "../lib/db";
+import ClinicianAssignPanel from "./ClinicianAssignPanel";
 
 const fraunces = { fontFamily: "'Fraunces', serif", fontWeight: 500 };
 
-export default function ClinicianView() {
+export default function ClinicianView({ navigate }) {
   const [rows, setRows] = useState(null);
 
   useEffect(() => {
@@ -82,6 +83,8 @@ export default function ClinicianView() {
           </p>
         </div>
       </div>
+
+      <ClinicianAssignPanel navigate={navigate} />
 
       {rows === null ? (
         <p className="text-sm text-[#6B6862] dark:text-[#A7A399]">Loading…</p>
