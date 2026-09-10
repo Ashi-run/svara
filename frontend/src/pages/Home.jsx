@@ -1,22 +1,17 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Mic2, Dumbbell, TrendingUp, UserRound, ClipboardList, ArrowRight } from "lucide-react";
-import ProgressRing from "../components/ProgressRing";
+import { Flame, TrendingUp, ClipboardList, PlayCircle, ChevronRight } from "lucide-react";
 import { getStreakState } from "../lib/streaks";
-import { getAllSessionHistory, getSetting } from "../lib/db";
+import { getAllSessionHistory } from "../lib/db";
+import { getHomework, hasHomework } from "../lib/clinicianHomework";
+import { groupHistoryByWord, getBestImprovement } from "../lib/wordGroups";
+import { getResumeState } from "../lib/sessionResume";
 
 function greetingForHour(hour) {
   if (hour < 12) return "Good morning";
   if (hour < 18) return "Good afternoon";
   return "Good evening";
 }
-
-const QUICK_ACTIONS = [
-  { path: "/reconstruct", label: "Reconstruct", icon: Mic2, accent: "qa-teal" },
-  { path: "/practice", label: "Practice", icon: Dumbbell, accent: "qa-amber" },
-  { path: "/progress", label: "Progress", icon: TrendingUp, accent: "qa-coral" },
-  { path: "/profile", label: "Profile", icon: UserRound, accent: "qa-purple" },
-];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -27,142 +22,151 @@ const fadeUp = {
   }),
 };
 
+/** Real week-over-week accuracy delta, or null if there isn't enough data
+ *  in both windows to say anything honest about a trend. */
+function computeWeeklyTrend(history) {
+  const now = Date.now();
+  const DAY = 86400000;
+  const inWindow = (r, startDaysAgo, endDaysAgo) => {
+    const age = now - new Date(r.date).getTime();
+    return age >= endDaysAgo * DAY && age < startDaysAgo * DAY && typeof r.accuracyPct === "number";
+  };
+  const thisWeek = history.filter((r) => inWindow(r, 7, 0));
+  const lastWeek = history.filter((r) => inWindow(r, 14, 7));
+  if (thisWeek.length === 0 || lastWeek.length === 0) return null;
+  const avg = (arr) => arr.reduce((s, r) => s + r.accuracyPct, 0) / arr.length;
+  return Math.round(avg(thisWeek) - avg(lastWeek));
+}
+
+/**
+ * Redesigned per the Phase 3 wireframe: one primary action, a 2-up stat
+ * row, a clinician-challenge card, and a single "hear your improvement"
+ * teaser - replacing the old quick-actions grid (fully redundant with the
+ * bottom nav) and the flat recent-recordings list (superseded by the
+ * teaser + the richer Progress/WordDetailPage view).
+ */
 export default function Home({ navigate }) {
   const [streak, setStreak] = useState(null);
-  const [recent, setRecent] = useState([]);
-  const [avgAccuracy, setAvgAccuracy] = useState(null);
-  // Homework assignment isn't a built feature yet - no clinician-side UI
-  // writes this setting. Reads honestly and shows an empty state rather
-  // than fabricating an assignment.
+  const [weeklyTrend, setWeeklyTrend] = useState(null);
   const [homework, setHomework] = useState(null);
+  const [improvement, setImprovement] = useState(null);
+  const [loaded, setLoaded] = useState(false);
+  const [resume, setResume] = useState(null);
 
   useEffect(() => {
     setStreak(getStreakState());
     getAllSessionHistory()
       .then((rows) => {
-        const sorted = [...rows].sort((a, b) => new Date(b.date) - new Date(a.date));
-        setRecent(sorted.slice(0, 4));
-        if (sorted.length > 0) {
-          const avg = sorted.reduce((s, r) => s + (r.accuracyPct || 0), 0) / sorted.length;
-          setAvgAccuracy(avg);
-        }
+        setWeeklyTrend(computeWeeklyTrend(rows));
+        const groups = groupHistoryByWord(rows);
+        setImprovement(getBestImprovement(groups));
       })
-      .catch(() => {});
-    getSetting("clinicianHomework", null).then(setHomework).catch(() => {});
+      .catch(() => {})
+      .finally(() => setLoaded(true));
+    // Homework is written by ClinicianAssignPanel (Batch 6) - reads
+    // honestly and shows an empty state rather than fabricating one.
+    getHomework().then(setHomework).catch(() => {});
+    getResumeState().then(setResume).catch(() => {});
   }, []);
 
   const hour = new Date().getHours();
 
   return (
     <div className="app-shell home-shell">
-      {/* Hero banner - replaces the standalone CTA capsule with a proper
-          banner section: greeting + logo mark + a CTA integrated into it,
-          not floating on its own as an oversized pill. */}
-      <motion.div
-        className="hero-banner"
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-      >
-        <div className="hero-banner-top">
-          <div>
-            <p className="home-eyebrow">{greetingForHour(hour)}</p>
-            <h1 className="home-hero-greeting">Ready to practice?</h1>
-          </div>
-        </div>
-        <button className="hero-banner-cta" onClick={() => navigate("/reconstruct")}>
-          <span>Start Voice Reconstruction</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+        <p className="home-eyebrow">{greetingForHour(hour)}</p>
+        <h1 className="home-hero-greeting" style={{ marginBottom: 16 }}>
+          Ready for today's practice?
+        </h1>
       </motion.div>
 
-      <motion.div
-        className="home-quick-actions"
+      <motion.button
+        className="home-primary-card"
         variants={fadeUp}
         initial="hidden"
         animate="show"
         custom={1}
+        onClick={() => navigate("/practice")}
       >
-        {QUICK_ACTIONS.map((action) => {
-          const Icon = action.icon;
-          return (
-            <button
-              key={action.path}
-              className={`home-quick-action ${action.accent}`}
-              onClick={() => navigate(action.path)}
-            >
-              <Icon className="w-5 h-5" />
-              <span>{action.label}</span>
-            </button>
-          );
-        })}
+        <div>
+          <p className="home-primary-card-label">Today's session</p>
+          <p className="home-primary-card-title">
+            {resume ? `Continue practice · step ${resume.stepIndex + 1} of 5` : "Start today's practice"}
+          </p>
+        </div>
+        <PlayCircle className="w-7 h-7" />
+      </motion.button>
+
+      <motion.div className="home-stat-row" variants={fadeUp} initial="hidden" animate="show" custom={2}>
+        <div className="home-stat-card">
+          <Flame className="w-4 h-4" style={{ color: "#c1793a" }} />
+          <p className="home-stat-value">{streak?.currentStreak ?? 0}</p>
+          <p className="home-stat-label">day streak</p>
+        </div>
+        <div className="home-stat-card">
+          <TrendingUp className="w-4 h-4" style={{ color: "#3e6b64" }} />
+          <p className="home-stat-value">
+            {weeklyTrend === null ? "—" : `${weeklyTrend > 0 ? "+" : ""}${weeklyTrend}%`}
+          </p>
+          <p className="home-stat-label">{weeklyTrend === null ? "not enough data yet" : "this week"}</p>
+        </div>
       </motion.div>
 
-      <div className="dashboard-cards-row">
-        <motion.div
-          className="dashboard-card"
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={2}
-        >
-          <span className="sentence-label">Streak</span>
-          <div className="dashboard-streak-inline">
-            <span className="streak-flame">🔥</span>
-            <span className="streak-number">{streak?.currentStreak ?? 0}</span>
-            <span className="streak-label">days</span>
-          </div>
-        </motion.div>
-
-        {avgAccuracy !== null && (
-          <motion.div
-            className="dashboard-card"
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-          >
-            <span className="sentence-label">Recent accuracy</span>
-            <ProgressRing pct={avgAccuracy} />
-          </motion.div>
-        )}
-      </div>
-
-      <motion.div
-        className="analysis-card home-homework-card"
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        custom={4}
-      >
+      <motion.div className="home-challenge-card" variants={fadeUp} initial="hidden" animate="show" custom={3}>
         <span className="sentence-label">
           <ClipboardList className="w-3.5 h-3.5 inline mr-1" />
-          Clinician homework
+          Today's challenge (set by your SLP)
         </span>
-        {homework ? (
-          <p className="dashboard-exercise-title">{homework}</p>
+        {hasHomework(homework) ? (
+          <div style={{ margin: "6px 0 0" }}>
+            {(homework.sounds?.length > 0 || homework.words?.length > 0) && (
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: homework.note ? 6 : 0 }}>
+                {homework.sounds.map((s) => (
+                  <span key={s} className="deck-bank-word-added" style={{ cursor: "default" }}>
+                    /{s}/
+                  </span>
+                ))}
+                {homework.words.map((w) => (
+                  <span key={w} className="deck-bank-word" style={{ cursor: "default" }}>
+                    {w}
+                  </span>
+                ))}
+              </div>
+            )}
+            {homework.note && (
+              <p className="dashboard-exercise-title" style={{ margin: 0 }}>
+                {homework.note}
+              </p>
+            )}
+          </div>
         ) : (
           <p className="exercise-sub" style={{ margin: "6px 0 0" }}>
-            No homework assigned yet — your clinician can add practice targets from the
-            Clinician Dashboard.
+            No homework assigned yet — your clinician can add practice targets from the Clinician
+            Dashboard.
           </p>
         )}
       </motion.div>
 
-      {recent.length > 0 && (
-        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={5}>
-          <span className="sentence-label">Recent recordings</span>
-          <div className="dashboard-recent-list">
-            {recent.map((r, i) => (
-              <div key={r.id || i} className="dashboard-recent-item">
-                <span className="dashboard-recent-text">{r.targetText || r.promptText}</span>
-                <span className="dashboard-recent-accuracy">
-                  {typeof r.accuracyPct === "number" ? `${Math.round(r.accuracyPct)}%` : "—"}
-                </span>
-              </div>
-            ))}
+      {loaded && improvement && (
+        <motion.button
+          className="home-teaser-card"
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={4}
+          onClick={() => navigate(`/progress/word/${encodeURIComponent(improvement.group.label)}`)}
+        >
+          <div>
+            <p className="exercise-sub" style={{ margin: "0 0 4px" }}>
+              Hear yourself improve
+            </p>
+            <p className="dashboard-exercise-title" style={{ margin: 0, textTransform: "capitalize" }}>
+              "{improvement.group.label}": {Math.round(improvement.first.accuracyPct)}% →{" "}
+              {Math.round(improvement.latest.accuracyPct)}%
+            </p>
           </div>
-        </motion.div>
+          <ChevronRight className="w-5 h-5" style={{ color: "#9a968d" }} />
+        </motion.button>
       )}
     </div>
   );
