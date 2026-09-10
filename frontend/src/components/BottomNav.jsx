@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
-import { Home, Mic2, Dumbbell, TrendingUp, UserRound } from "lucide-react";
+import { Home, Dumbbell, TrendingUp, HelpCircle } from "lucide-react";
 
+// Reduced from 5 tabs to the 4 the redesign doc recommends: patients
+// shouldn't have a permanent nav slot for "Reconstruct" (renamed and moved
+// into Practice - see App.jsx/PracticeHub) or for clinician-facing surfaces.
 const TABS = [
-  { path: "/home", label: "Home", icon: Home },
-  { path: "/reconstruct", label: "Reconstruct", icon: Mic2 },
+  { path: "/home", label: "Today", icon: Home },
   { path: "/practice", label: "Practice", icon: Dumbbell },
   { path: "/progress", label: "Progress", icon: TrendingUp },
-  { path: "/profile", label: "Profile", icon: UserRound },
+  { path: "/profile", label: "Help", icon: HelpCircle },
 ];
 
 export default function BottomNav({ active, onNavigate }) {

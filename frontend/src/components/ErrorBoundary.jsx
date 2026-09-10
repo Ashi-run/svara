@@ -26,7 +26,11 @@ export default class ErrorBoundary extends React.Component {
   componentDidCatch(error, info) {
     // Surfaced to the console for debugging; intentionally not sent anywhere
     // over the network (no telemetry backend exists for this project yet).
-    console.error("SVARA crashed inside a screen:", error, info?.componentStack);
+    // `label` (optional) tags which nested boundary caught it, so a report
+    // like "Progress is blank" can be narrowed down to the actual section
+    // that failed just by checking the browser console.
+    const tag = this.props.label ? `[${this.props.label}] ` : "";
+    console.error(`SVARA crashed inside a screen: ${tag}`, error, info?.componentStack);
   }
 
   handleRetry = () => {
@@ -35,6 +39,21 @@ export default class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      // Compact mode: for a boundary nested around one section of a larger
+      // page (e.g. one card on Progress), fail just that section instead of
+      // replacing the whole screen with the full-page error state.
+      if (this.props.compact) {
+        return (
+          <div className="analysis-card" style={{ marginBottom: 12, textAlign: "center" }}>
+            <p className="exercise-sub" style={{ margin: "4px 0 8px" }}>
+              {this.props.compactMessage || "This section couldn't load."}
+            </p>
+            <button className="recorder-btn" onClick={this.handleRetry}>
+              <RotateCcw className="w-4 h-4" /> Try again
+            </button>
+          </div>
+        );
+      }
       return (
         <div className="app-shell" style={{ alignItems: "center", justifyContent: "center", textAlign: "center", gap: 12 }}>
           <AlertTriangle className="w-8 h-8" style={{ color: "#b5674a" }} />
