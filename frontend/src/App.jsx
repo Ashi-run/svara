@@ -8,13 +8,17 @@ import OfflineBanner from "./components/OfflineBanner";
 import BackendStatusBanner from "./components/BackendStatusBanner";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
+import ParentView from "./pages/ParentView";
 import Profile from "./pages/Profile";
 import DataCollection from "./pages/DataCollection";
 import ProgressDashboard from "./pages/ProgressDashboard";
+import WordDetailPage from "./pages/WordDetailPage";
 import ClinicianView from "./pages/ClinicianView";
 import PracticeHub from "./practice/PracticeHub";
+import DailySessionRunner from "./practice/DailySessionRunner";
 import VoiceReconstruction from "./practice/exercises/VoiceReconstruction";
 import { useDarkMode } from "./hooks/useDarkMode";
+import { useViewMode } from "./hooks/useViewMode";
 import { useRoute } from "./lib/router";
 import { getSetting, setSetting } from "./lib/db";
 
@@ -26,6 +30,7 @@ export default function App() {
   const [onboardingDone, setOnboardingDone] = useState(false);
 
   const { dark, toggle } = useDarkMode();
+  const { viewMode, setViewMode } = useViewMode();
   const { path, navigate } = useRoute("/home");
 
   React.useEffect(() => {
@@ -77,30 +82,58 @@ export default function App() {
   }
 
   // 4. Main app, router-driven
-  const practiceExerciseId = path.startsWith("/practice/") ? path.slice("/practice/".length) : null;
+  // "/practice/more" is the demoted flat tool grid (old PracticeHub default);
+  // any other "/practice/:id" still resolves an individual exercise from it.
+  const practiceExerciseId =
+    path.startsWith("/practice/") && path !== "/practice/more" ? path.slice("/practice/".length) : null;
 
   const renderPage = () => {
-    if (path === "/practice" || path.startsWith("/practice/")) {
+    if (path === "/practice") {
       return (
-        <PracticeHub
-          activeExercise={practiceExerciseId}
-          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice")}
+        <DailySessionRunner
+          onGoToMoreTools={() => navigate("/practice/more")}
+          onGoHome={() => navigate("/home")}
+          onGoToProgress={() => navigate("/progress")}
         />
       );
     }
+    if (path === "/practice/more" || path.startsWith("/practice/")) {
+      return (
+        <PracticeHub
+          activeExercise={practiceExerciseId}
+          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice/more")}
+        />
+      );
+    }
+    if (path.startsWith("/progress/word/")) {
+      const word = decodeURIComponent(path.slice("/progress/word/".length));
+      return <WordDetailPage word={word} onBack={() => navigate("/progress")} />;
+    }
     switch (path) {
       case "/home":
-        return <Home navigate={navigate} />;
+        return viewMode === "parent" ? (
+          <ParentView navigate={navigate} />
+        ) : (
+          <Home navigate={navigate} />
+        );
       case "/reconstruct":
         return <VoiceReconstruction onBack={() => navigate("/home")} />;
       case "/progress":
-        return <ProgressDashboard />;
+        return <ProgressDashboard navigate={navigate} />;
       case "/profile":
-        return <Profile navigate={navigate} dark={dark} toggleDark={toggle} />;
+        return (
+          <Profile
+            navigate={navigate}
+            dark={dark}
+            toggleDark={toggle}
+            viewMode={viewMode}
+            setViewMode={setViewMode}
+          />
+        );
       case "/data-collection":
         return <DataCollection />;
       case "/clinician":
-        return <ClinicianView />;
+        return <ClinicianView navigate={navigate} />;
       default:
         return <Home navigate={navigate} />;
     }

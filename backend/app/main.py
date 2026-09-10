@@ -24,6 +24,7 @@ Run locally with:
 
 import difflib
 import io
+import time
 import av
 import librosa
 import os
@@ -88,6 +89,11 @@ def health():
         "model_name": model_module.MODEL_NAME,
         "load_seconds": status["load_seconds"],
         "error": status["error"],
+        # Static, verified server config (see model.py's WhisperProcessor
+        # setup) - not a per-request measurement, just what's actually
+        # configured, for the Voice Reconstruction model card.
+        "language": "en",
+        "task": "transcribe",
     }
 
 
@@ -214,7 +220,14 @@ async def transcribe(
     audio_array = _load_audio_from_upload(raw_bytes)
 
     bundle = get_model_bundle()  # already loaded at startup - fast, no load cost here
+    # Real wall-clock measurement of this request's inference call - not a
+    # fabricated or hardcoded figure. Excludes model load time (paid once at
+    # startup, tracked separately in /health's load_seconds) and audio
+    # decode time, since those aren't what "processing" means to the patient
+    # watching a spinner on this specific recording.
+    inference_started = time.perf_counter()
     recognized_text = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
+    processing_seconds = round(time.perf_counter() - inference_started, 2)
 
     if promptText:
         chars, accuracy_pct, errored_sounds = _char_level_diff(promptText, recognized_text)
@@ -227,6 +240,7 @@ async def transcribe(
         "chars": chars,
         "accuracyPct": accuracy_pct,
         "erroredSounds": errored_sounds,
+        "processingSeconds": processing_seconds,
     }
 
 

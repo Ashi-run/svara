@@ -69,6 +69,16 @@ export const api = {
     return await res.blob();
   },
 
+  /* ------------------------------ backend status ------------------------------ */
+  // GETs /health - used by Voice Reconstruction's model card (adapter
+  // loaded, language, model name). No mock fallback: if this fails, the
+  // caller shows an honest "unavailable" state, never invented values.
+  async getHealth() {
+    const res = await fetch(`${API_URL}/health`);
+    if (!res.ok) throw new Error(`Backend returned ${res.status}`);
+    return await res.json();
+  },
+
   /* ------------------------------ offline sync ------------------------------ */
   async getPendingCount() {
     const items = await getPendingSync();
