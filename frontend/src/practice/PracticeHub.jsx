@@ -6,9 +6,10 @@ import {
   FileText,
   Timer,
   Target,
-  Gauge,
   Video,
   Smile,
+  Shuffle,
+  Zap,
 } from "lucide-react";
 import PhonemeReview from "./exercises/PhonemeReview";
 import MPTTimer from "./exercises/MPTTimer";
@@ -16,28 +17,35 @@ import PhonemeFocusPractice from "./exercises/PhonemeFocusPractice";
 import HypernasalityMeter from "./exercises/HypernasalityMeter";
 import AvatarGame from "./exercises/AvatarGame";
 import DeckBuilder from "./exercises/DeckBuilder";
+import QuickPracticePacks from "./QuickPracticePacks";
 import SpeechMirror from "./exercises/SpeechMirror";
 import ReportExport from "./exercises/ReportExport";
+import MinimalPairTrainer from "./exercises/MinimalPairTrainer";
+import SpeedChallenge from "./exercises/SpeedChallenge";
+import VoiceReconstruction from "./exercises/VoiceReconstruction";
 import StreakWidget from "../components/StreakWidget";
 import SelfEvalWidget from "../components/SelfEvalWidget";
 
-// Voice Reconstruction moved to its own primary route (/reconstruct) - not
-// listed here, see App.jsx and pages/Home.jsx.
+// Per the product redesign pass: technical/diagnostic tools (Phoneme Error
+// Breakdown, Hypernasality) are no longer surfaced as patient-facing tiles
+// here - they're still registered in EXERCISE_COMPONENTS below (so
+// ClinicianView's direct links still resolve them via /practice/:id), just
+// not something a patient browsing Practice will stumble into.
 const GROUPS = [
   {
     name: "Featured",
     items: [
       {
-        id: "phoneme-review",
-        title: "Phoneme Error Breakdown",
-        description: "Color-coded breakdown of sounds needing work.",
+        id: "recording-analysis",
+        title: "Recording Analysis",
+        description: "See how the app understood your last recording.",
         icon: Sparkles,
         accent: "qa-teal",
       },
       {
-        id: "deck-builder",
-        title: "Custom Practice Deck",
-        description: "Add and practice your own words.",
+        id: "quick-packs",
+        title: "Quick Practice Packs",
+        description: "Tap a category and start practicing immediately.",
         icon: ClipboardList,
         accent: "qa-purple",
       },
@@ -68,13 +76,6 @@ const GROUPS = [
         accent: "qa-coral",
       },
       {
-        id: "hypernasality",
-        title: "Hypernasality Indicator",
-        description: "Live estimated nasal resonance meter (not diagnostic).",
-        icon: Gauge,
-        accent: "qa-teal",
-      },
-      {
         id: "speech-mirror",
         title: "Speech Mirror",
         description: "Watch lip/jaw placement while practicing.",
@@ -93,6 +94,20 @@ const GROUPS = [
         icon: Smile,
         accent: "qa-amber",
       },
+      {
+        id: "minimal-pairs",
+        title: "Minimal Pair Trainer",
+        description: "Practice sound pairs CLP speech often blurs, like pig/big.",
+        icon: Shuffle,
+        accent: "qa-purple",
+      },
+      {
+        id: "speed-challenge",
+        title: "Speed Challenge",
+        description: "Say 5 words correctly before the timer runs out.",
+        icon: Zap,
+        accent: "qa-coral",
+      },
     ],
   },
 ];
@@ -102,10 +117,14 @@ const EXERCISE_COMPONENTS = {
   "mpt-timer": MPTTimer,
   "phoneme-focus": PhonemeFocusPractice,
   hypernasality: HypernasalityMeter,
+  "recording-analysis": VoiceReconstruction,
   "avatar-game": AvatarGame,
   "deck-builder": DeckBuilder,
+  "quick-packs": QuickPracticePacks,
   "speech-mirror": SpeechMirror,
   "report-export": ReportExport,
+  "minimal-pairs": MinimalPairTrainer,
+  "speed-challenge": SpeedChallenge,
 };
 
 export default function PracticeHub({ activeExercise: activeExerciseProp, onExerciseChange }) {
@@ -117,14 +136,21 @@ export default function PracticeHub({ activeExercise: activeExerciseProp, onExer
   if (activeExercise) {
     const ActiveComponent = EXERCISE_COMPONENTS[activeExercise];
     if (ActiveComponent) {
-      return <ActiveComponent onBack={() => setActiveExercise(null)} />;
+      // Quick Practice Packs gets one extra prop: a secondary link into the
+      // legacy custom-word-list flow (DeckBuilder), which otherwise has no
+      // button anywhere pointing at it since Batch 1 - kept as the
+      // optional, non-primary path the original spec asked for, not dead
+      // code with no way in.
+      const extraProps =
+        activeExercise === "quick-packs" ? { onOpenCustomDeck: () => setActiveExercise("deck-builder") } : {};
+      return <ActiveComponent onBack={() => setActiveExercise(null)} {...extraProps} />;
     }
   }
 
   return (
     <div className="app-shell">
       <header>
-        <h1>Practice</h1>
+        <h1>More Practice Tools</h1>
       </header>
       <StreakWidget />
       <SelfEvalWidget />

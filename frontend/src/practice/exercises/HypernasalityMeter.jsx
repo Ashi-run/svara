@@ -42,43 +42,76 @@ export default function HypernasalityMeter({ onBack }) {
 
   useEffect(() => () => stop(), []);
 
-  const color =
-    level < 33 ? "#3e6b64" : level < 66 ? "#e0a94a" : "#c1604a";
+  // Deliberately NOT color-coded by level (no green/yellow/yellow/red) - the
+  // redesign doc specifically warns that traffic-light colors on a
+  // medical-adjacent reading look authoritative even with a disclaimer.
+  // One neutral color throughout; only the wording changes, and the
+  // wording never claims a diagnostic interpretation.
+  const NEUTRAL_COLOR = "#6b6862";
+  const statusMessage =
+    level < 33
+      ? "Signal pattern currently low — insufficient confidence to say more than that."
+      : level < 66
+        ? "Signal pattern is mixed — not intended for diagnosis."
+        : "Signal pattern currently high — requires professional interpretation, not a diagnosis.";
+
+  // Semicircular gauge: a fixed background arc and a foreground arc that
+  // fills via stroke-dasharray as `level` changes, plus a dot marking the
+  // current position - same neutral color regardless of reading.
+  const R = 80;
+  const ARC_LENGTH = Math.PI * R;
+  const pct = Math.max(0, Math.min(100, level));
+  const dashOffset = ARC_LENGTH * (1 - pct / 100);
+  const angleRad = ((180 - (pct / 100) * 180) * Math.PI) / 180;
+  const dotX = 100 + R * Math.cos(angleRad);
+  const dotY = 100 - R * Math.sin(angleRad);
 
   return (
     <div className="app-shell">
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Hypernasality Indicator</h2>
+      <h2>Nasal Resonance Indicator</h2>
 
       <div className="disclaimer-box">
-        <strong>Not a diagnostic measurement.</strong> A single microphone can't reliably
-        separate nasal from oral sound the way a clinical nasometer can. This is a rough,
-        indicative estimate only — use it as a practice cue, not a clinical result.
+        <strong>Not intended for diagnosis.</strong> A single phone microphone can't reliably
+        separate nasal from oral sound the way a clinical nasometer can. This is a rough
+        signal pattern only, meant for a clinician's professional interpretation — it is not
+        a clinical judgment on its own.
       </div>
 
       <p className="exercise-sub">
         Try saying words with p, b, t, or d sounds ("puppy", "teddy bear") and watch how the
-        meter responds.
+        signal responds.
       </p>
 
-      <div className="meter-wrap">
-        <div className="meter-track">
-          <div
-            className="meter-fill"
-            style={{ width: `${level}%`, background: color }}
-          />
-        </div>
-        <span className="meter-value" style={{ color }}>
-          {level}
-        </span>
-      </div>
+      <svg viewBox="0 0 200 110" className="meter-gauge" role="img" aria-label={`Signal reading: ${Math.round(level)}`}>
+        <path d="M20,100 A80,80 0 0,1 180,100" fill="none" stroke="#e3dfd6" strokeWidth="14" strokeLinecap="round" />
+        <path
+          d="M20,100 A80,80 0 0,1 180,100"
+          fill="none"
+          stroke={NEUTRAL_COLOR}
+          strokeWidth="14"
+          strokeLinecap="round"
+          strokeDasharray={ARC_LENGTH}
+          strokeDashoffset={dashOffset}
+          style={{ transition: "stroke-dashoffset 0.15s linear" }}
+        />
+        <circle cx={dotX} cy={dotY} r="7" fill={NEUTRAL_COLOR} />
+        <text x="100" y="95" textAnchor="middle" fontSize="22" fontWeight="600" fill="currentColor">
+          {Math.round(level)}
+        </text>
+      </svg>
+      {running && (
+        <p className="exercise-sub" style={{ textAlign: "center", marginTop: -4 }}>
+          {statusMessage}
+        </p>
+      )}
 
       {micError && <p className="mic-error">{micError}</p>}
 
       {!running ? (
-        <button onClick={start}>Start live indicator</button>
+        <button onClick={start}>Start live signal</button>
       ) : (
         <button className="stop-btn" onClick={stop}>
           Stop

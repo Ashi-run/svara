@@ -1,11 +1,12 @@
 import { useState, useRef } from "react";
-import { CheckCircle2, Cpu } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useRecorder } from "../../hooks/useRecorder";
 import { markPracticeToday } from "../../lib/streaks";
 import { wordLevelDiff } from "../../lib/wordDiff";
 import { useBackendHealth } from "../../hooks/useBackendHealth";
 import { addSessionResult } from "../../lib/db";
 import { getOrCreatePatientId } from "../../lib/patientId";
+import { getScoreStatus } from "../../lib/scoreLanguage";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
@@ -48,6 +49,7 @@ export default function VoiceReconstruction({ onBack }) {
   const [errorMsg, setErrorMsg] = useState(null);
   const [accuracyPct, setAccuracyPct] = useState(null); // null = no target set, never fabricated
   const [taggedWords, setTaggedWords] = useState(null);
+  const [processingSeconds, setProcessingSeconds] = useState(null); // real, measured server-side per request
 
   const backendReady = backendStatus === "healthy";
 
@@ -79,6 +81,7 @@ export default function VoiceReconstruction({ onBack }) {
       setRecognizedText(decodedText);
       setAccuracyPct(realAccuracy);
       setTaggedWords(diff);
+      setProcessingSeconds(typeof result.processingSeconds === "number" ? result.processingSeconds : null);
       setPhase("done");
       markPracticeToday();
 
@@ -110,6 +113,7 @@ export default function VoiceReconstruction({ onBack }) {
     setErrorMsg(null);
     setAccuracyPct(null);
     setTaggedWords(null);
+    setProcessingSeconds(null);
   };
 
   return (
@@ -117,15 +121,15 @@ export default function VoiceReconstruction({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Voice Reconstruction</h2>
+      <h2>Recording Analysis</h2>
       <p className="exercise-sub">
-        Record a sentence in your own voice. It's transcribed with your cleft-adapted
-        fine-tuned model.
+        Record a sentence in your own voice and see how the app heard it, using your
+        cleft-adapted speech model.
       </p>
       <div className="stub-banner">
-        Reconstruction (clean, non-nasal speech played back in your own voice) is coming
-        next phase. This screen currently shows real transcription only — no corrected
-        audio is generated or faked.
+        This screen shows real speech recognition only — it does not generate or fake
+        corrected audio. Voice reconstruction (hearing a clearer version in your own voice)
+        isn't built yet, so it isn't shown here as if it were.
       </div>
 
       {phase === "idle" && recorder.status === "idle" && (
@@ -157,10 +161,10 @@ export default function VoiceReconstruction({ onBack }) {
           {!backendReady && (
             <p className="exercise-sub" style={{ marginTop: 6 }}>
               {backendStatus === "checking"
-                ? "Checking backend connection…"
+                ? "Checking connection…"
                 : backendStatus === "adapter-missing"
-                ? "Backend is up, but no trained adapter is loaded yet — see the status indicator in the top bar."
-                : "Backend isn't reachable — see the status indicator in the top bar."}
+                ? "The analysis service isn't ready yet — try again in a moment."
+                : "Can't reach the analysis service right now — check your connection and try again."}
             </p>
           )}
         </>
@@ -180,18 +184,17 @@ export default function VoiceReconstruction({ onBack }) {
       )}
       {phase === "whisper-processing" && (
         <div className="processing-indicator-v2">
-          <p className="processing-heading">Analyzing speech…</p>
+          <p className="processing-heading">Checking your recording…</p>
           <div className="processing-bar-track">
             <div className="processing-bar-fill" />
           </div>
-          <p className="processing-model-label">Whisper Processing</p>
         </div>
       )}
 
       {phase === "done" && (
         <div className="analysis-block">
           <div className="analysis-card">
-            <span className="sentence-label">Transcribed text (cleft-adapted ASR)</span>
+            <span className="sentence-label">How the app heard you</span>
             {taggedWords ? (
               <p className="tagged-words-display">
                 {taggedWords.map((w, i) => (
@@ -205,41 +208,81 @@ export default function VoiceReconstruction({ onBack }) {
             )}
           </div>
 
-          {accuracyPct !== null ? (
-            <div className="analysis-card">
-              <span className="sentence-label">Accuracy vs. your target</span>
-              <p className="reconstruct-score">{accuracyPct}%</p>
-            </div>
-          ) : (
-            <p className="exercise-sub">
-              No target text was set, so no accuracy score is shown — the transcription
-              above is still real.
-            </p>
-          )}
+          {(() => {
+            const status = getScoreStatus({
+              accuracyPct,
+              recognizedText,
+              durationSec: recorder.elapsed,
+            });
+            return (
+              <div className="analysis-card">
+                <span className="sentence-label">Result</span>
+                <p className={`score-status score-status-${status.tone}`}>{status.label}</p>
+                {accuracyPct !== null && (
+                  <p className="exercise-sub" style={{ margin: "4px 0 0" }}>
+                    Practice score: {accuracyPct}% match to your target — a rough guide, not a
+                    clinical measurement.
+                  </p>
+                )}
+                {accuracyPct === null && (
+                  <p className="exercise-sub" style={{ margin: "4px 0 0" }}>
+                    No target text was set, so there's nothing to compare it against — the
+                    transcription above is still real.
+                  </p>
+                )}
+              </div>
+            );
+          })()}
 
           <div className="analysis-card">
-            <span className="sentence-label">Prototype playback (your original recording)</span>
+            <span className="sentence-label">Your recording</span>
             <p className="exercise-sub" style={{ margin: "4px 0 8px" }}>
-              This is your unmodified recording, not corrected audio — voice reconstruction
-              hasn't been built yet.
+              This is your unmodified recording, not corrected audio.
             </p>
             <audio src={recorder.audioURL} controls style={{ width: "100%" }} />
           </div>
 
-          {/* Model info card - "show LoRA is actually working", from real /health data */}
-          <div className="model-info-card">
-            <Cpu className="w-4 h-4 shrink-0" />
-            <div>
-              <p className="model-info-title">
-                {backendDetail?.model_name || "Whisper"} + {backendDetail?.adapter_type || "adapter"}
-                <CheckCircle2 className="w-3.5 h-3.5 inline ml-1 text-[#3E6B64]" />
-              </p>
-              <p className="model-info-sub">
-                Fine-tuned adapter active
-                {backendDetail?.load_seconds ? ` · loaded in ${backendDetail.load_seconds}s at startup` : ""}
-              </p>
+          {/* Collapsed by default - patients shouldn't need to see model
+              internals to understand their own practice result. Real data
+              only ("unavailable" rather than a guess), just not the
+              headline of the screen anymore. */}
+          <details className="analysis-card">
+            <summary className="sentence-label" style={{ cursor: "pointer" }}>
+              Technical details
+            </summary>
+            <div className="model-card-row">
+              <span className="model-card-key">Model</span>
+              <span className="model-card-value">
+                {backendDetail?.model_name
+                  ? `${backendDetail.model_name}${backendDetail.adapter_type ? ` + ${backendDetail.adapter_type}` : ""}`
+                  : "unavailable"}
+              </span>
             </div>
-          </div>
+            <div className="model-card-row">
+              <span className="model-card-key">Language</span>
+              <span className="model-card-value">
+                {backendDetail?.language === "en" ? "English" : backendDetail?.language || "unavailable"}
+              </span>
+            </div>
+            <div className="model-card-row">
+              <span className="model-card-key">Processing</span>
+              <span className="model-card-value">
+                {typeof processingSeconds === "number" ? `${processingSeconds}s` : "unavailable"}
+              </span>
+            </div>
+            <div className="model-card-row">
+              <span className="model-card-key">Adapter</span>
+              <span className="model-card-value">
+                {backendDetail?.adapter ? (
+                  <>
+                    Loaded <CheckCircle2 className="w-3.5 h-3.5 inline" style={{ color: "#3e6b64" }} />
+                  </>
+                ) : (
+                  "Not loaded"
+                )}
+              </span>
+            </div>
+          </details>
 
           <button onClick={reset}>Try another recording</button>
         </div>

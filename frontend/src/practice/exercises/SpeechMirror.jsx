@@ -75,7 +75,15 @@ export default function SpeechMirror({ onBack }) {
       <div className="mirror-frame">
         {recorder.status !== "recorded" ? (
           recorder.streamReady ? (
-            <video ref={videoPreviewRef} autoPlay playsInline muted className="mirror-video" />
+            <>
+              <video ref={videoPreviewRef} autoPlay playsInline muted className="mirror-video" />
+              {recorder.status === "recording" && (
+                <span className="mirror-live-badge">
+                  <span className="mirror-live-dot" /> Live
+                </span>
+              )}
+              <span className="mirror-word-overlay">Say: "{target}"</span>
+            </>
           ) : (
             <div className="mirror-placeholder">
               {recorder.micError ? recorder.micError : "Starting camera…"}
@@ -86,11 +94,6 @@ export default function SpeechMirror({ onBack }) {
             Take saved — review it below
           </div>
         )}
-      </div>
-
-      <div className="sentence-card" style={{ marginTop: 16 }}>
-        <span className="sentence-label">Say this out loud</span>
-        <p className="sentence-text">{target}</p>
       </div>
 
       <ProfessionalRecorder recorder={recorder} showSpectrogram={false} mediaKind="video" />

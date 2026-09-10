@@ -4,7 +4,7 @@ import { createVolumeAnalyser } from "../../lib/volumeMeter";
 const POP_THRESHOLD = 0.9;
 const TARGET_SIZE = 0.75;
 
-export default function AvatarGame({ onBack }) {
+export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   const [size, setSize] = useState(0.15);
   const [running, setRunning] = useState(false);
   const [popped, setPopped] = useState(false);
@@ -60,6 +60,48 @@ export default function AvatarGame({ onBack }) {
   useEffect(() => () => stop(), []);
 
   const radius = 20 + size * 90;
+
+  if (embedded) {
+    return (
+      <>
+        <h2>Voice Balloon</h2>
+        <p className="exercise-sub">
+          Say "Ahhh" with steady volume to inflate the balloon. Reach the target line without
+          popping it!
+        </p>
+
+        {micError && <p className="mic-error">{micError}</p>}
+
+        <div className="balloon-stage">
+          <div className="target-line" style={{ bottom: `${20 + TARGET_SIZE * 90}px` }} />
+          <div
+            className="balloon"
+            style={{
+              width: radius * 2,
+              height: radius * 2 * 1.15,
+              background: popped ? "#c1604a" : "#3e6b64",
+            }}
+          />
+          {popped && <p className="balloon-msg pop">Pop! Try a steadier breath next time.</p>}
+          {reached && !popped && <p className="balloon-msg win">Target reached! 🎈</p>}
+        </div>
+
+        {!running ? (
+          <button onClick={start}>Start</button>
+        ) : (
+          <button className="stop-btn" onClick={stop}>
+            Stop
+          </button>
+        )}
+
+        {reached && !running && onContinue && (
+          <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 10 }} onClick={onContinue}>
+            Continue
+          </button>
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="app-shell">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getDeck, addWord, removeWord } from "../../lib/customDeck";
 import { useRecorder } from "../../hooks/useRecorder";
-import ProfessionalRecorder from "../../components/ProfessionalRecorder";
+import WordPracticeCore from "../session/WordPracticeCore";
 import { markPracticeToday } from "../../lib/streaks";
 import practiceDecks from "../../data/practiceDecks.json";
 
@@ -44,25 +44,14 @@ export default function DeckBuilder({ onBack }) {
 
   if (practicing) {
     return (
-      <div className="app-shell">
-        <button className="back-btn" onClick={() => setPracticing(null)}>
-          ← Back to deck
-        </button>
-        <h2>Custom Word Practice</h2>
-
-        <div className="sentence-card">
-          <span className="sentence-label">Say this out loud</span>
-          <p className="sentence-text">{practicing.text}</p>
-        </div>
-
-        <ProfessionalRecorder recorder={recorder} />
-
-        {recorder.status === "recorded" && recorder.audioURL && (
-          <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 8 }} onClick={finishPracticing}>
-            Done
-          </button>
-        )}
-      </div>
+      <WordPracticeCore
+        target={practicing}
+        title="Custom Word Practice"
+        backLabel="Back to deck"
+        onBack={() => setPracticing(null)}
+        recorder={recorder}
+        onDone={finishPracticing}
+      />
     );
   }
 
