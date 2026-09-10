@@ -4,6 +4,7 @@ import AccuracyTrendChart from "../components/AccuracyTrendChart";
 import MonthCalendar from "../components/MonthCalendar";
 import WeeklyPracticeChart from "../components/WeeklyPracticeChart";
 import RecordingComparison from "../components/RecordingComparison";
+import ErrorBoundary from "../components/ErrorBoundary";
 import { getStreakState } from "../lib/streaks";
 import { getAllSessionHistory } from "../lib/db";
 import PatientApp from "./PatientApp";
@@ -28,7 +29,7 @@ function timeAgo(dateStr) {
   return `${days}d ago`;
 }
 
-export default function ProgressDashboard() {
+export default function ProgressDashboard({ navigate }) {
   const [streak, setStreak] = useState(null);
   const [history, setHistory] = useState([]);
 
@@ -56,12 +57,20 @@ export default function ProgressDashboard() {
         <h1>Progress</h1>
       </header>
 
+      {/* Hero, per Phase 3's wireframe: the word-improvement story is the
+          first thing on Progress, not buried under the streak/trend cards. */}
+      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
+        <ErrorBoundary compact label="RecordingComparison" compactMessage="Word comparison couldn't load.">
+          <RecordingComparison onOpenWord={(word) => navigate?.(`/progress/word/${encodeURIComponent(word)}`)} />
+        </ErrorBoundary>
+      </motion.div>
+
       <motion.div
         className="stats-row"
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        custom={0}
+        custom={1}
       >
         <div className="stats-cell">
           <span className="stats-value">{history.length}</span>
@@ -78,7 +87,7 @@ export default function ProgressDashboard() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        custom={1}
+        custom={2}
         style={{ marginBottom: 12 }}
       >
         <span className="sentence-label">Accuracy trend — last {accuracyPoints.length || 0} sessions</span>
@@ -90,7 +99,7 @@ export default function ProgressDashboard() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        custom={1}
+        custom={2}
         style={{ marginBottom: 12 }}
       >
         <span className="sentence-label">This week</span>
@@ -102,7 +111,7 @@ export default function ProgressDashboard() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        custom={2}
+        custom={3}
         style={{ marginBottom: 12 }}
       >
         <MonthCalendar sessionDates={sessionDates} />
@@ -111,10 +120,6 @@ export default function ProgressDashboard() {
           <span className="streak-number">{streak?.currentStreak ?? 0}</span>
           <span className="streak-label">day streak</span>
         </div>
-      </motion.div>
-
-      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}>
-        <RecordingComparison />
       </motion.div>
 
       {recentHistory.length > 0 && (
@@ -150,8 +155,13 @@ export default function ProgressDashboard() {
         </span>
       </motion.div>
 
-      {/* Existing Patient View functionality - unchanged, fully preserved. */}
-      <PatientApp />
+      {/* Existing Patient View functionality - unchanged, fully preserved.
+          Nested in its own boundary: a crash in the record/review/playback
+          flow should not take down the calendar, streak, and word-comparison
+          cards above it - those are independently useful even if this isn't. */}
+      <ErrorBoundary compact label="PatientApp-in-Progress" compactMessage="The record & review panel couldn't load.">
+        <PatientApp />
+      </ErrorBoundary>
     </div>
   );
 }

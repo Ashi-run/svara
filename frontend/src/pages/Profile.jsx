@@ -9,6 +9,7 @@ import {
   ChevronDown,
   UserRound,
   ShieldCheck,
+  Heart,
 } from "lucide-react";
 import { getSetting, getAllSessionHistory } from "../lib/db";
 import { getStreakState } from "../lib/streaks";
@@ -25,7 +26,7 @@ function speechLevelFrom(avgAccuracy) {
   return "Building foundations";
 }
 
-export default function Profile({ navigate, dark, toggleDark }) {
+export default function Profile({ navigate, dark, toggleDark, viewMode, setViewMode }) {
   const [consentAccepted, setConsentAccepted] = useState(null);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [patientId, setPatientId] = useState(null);
@@ -142,6 +143,26 @@ export default function Profile({ navigate, dark, toggleDark }) {
           <span className="profile-toggle-state">{dark ? "On" : "Off"}</span>
         </button>
       </div>
+
+      {viewMode && setViewMode && (
+        <div className="analysis-card" style={{ marginBottom: 12 }}>
+          <span className="sentence-label">Home screen</span>
+          <button
+            className="profile-row-btn"
+            onClick={() => setViewMode(viewMode === "parent" ? "patient" : "parent")}
+          >
+            <span className="profile-row-left">
+              <Heart className="w-4 h-4" />
+              Parent view
+            </span>
+            <span className="profile-toggle-state">{viewMode === "parent" ? "On" : "Off"}</span>
+          </button>
+          <p className="exercise-sub" style={{ margin: "8px 0 0" }}>
+            A plain-language home screen for a parent or caregiver — streak and practice
+            frequency, no clinical scores. Full Progress details are always available separately.
+          </p>
+        </div>
+      )}
 
       <div className="analysis-card" style={{ marginBottom: 12 }}>
         <span className="sentence-label">
