@@ -35,5 +35,13 @@ export default function SoundTargetStep({ onComplete }) {
 
   if (!ready) return null;
 
-  return <ItemCycleStep items={items} exerciseLabel="Target Sounds" title={title} onComplete={onComplete} />;
+  return (
+    <ItemCycleStep
+      items={items}
+      exerciseLabel="Target Sounds"
+      title={title}
+      zone="sounds"
+      onComplete={onComplete}
+    />
+  );
 }

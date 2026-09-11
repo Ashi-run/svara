@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
+import WordFeedbackCard from "../../components/WordFeedbackCard";
 import { api } from "../../lib/api";
-import { getEncouragement } from "../../lib/sessionFeedback";
 
 /**
  * The actual "record this word, hear it back" screen - extracted out of
@@ -20,6 +20,23 @@ import { getEncouragement } from "../../lib/sessionFeedback";
  * history itself - the caller decides that (see WordStep/SentenceStep/
  * SoundTargetStep, which call addSessionResult with the real analysis
  * result before advancing).
+ *
+ * Redesign additions (opt-in, default off - DeckBuilder's plain usage is
+ * unaffected):
+ *   - autoStart: starts listening on its own shortly after this item
+ *     appears - no tap required (Steps 2-4 of the guided session). Resets
+ *     per item (keyed off target.text).
+ *   - autoStop / autoStopSilenceMs: tap-once-or-auto-started, then
+ *     silence detection stops the mic itself (see ProfessionalRecorder).
+ *   - autoAdvanceMs: once feedback is showing, automatically calls onDone
+ *     after this many ms. The Next/Continue button still works
+ *     immediately if the patient doesn't want to wait.
+ *   - On an analysis error (backend unreachable, etc.) this retries
+ *     automatically ONCE per item before showing the honest error message
+ *     and asking the user to repeat manually - "never stuck," but also
+ *     never silently pretends a repeated real failure isn't happening.
+ *   - zone: which color zone this belongs to (drives the card + feedback
+ *     accent color via the `data-zone` CSS hook).
  */
 export default function WordPracticeCore({
   target,
@@ -33,10 +50,39 @@ export default function WordPracticeCore({
   analyze = false,
   patientId = null,
   bare = false,
+  autoStart = false,
+  autoStop = false,
+  autoStopSilenceMs = 1300,
+  autoAdvanceMs = null,
+  zone = null,
 }) {
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState(null);
+  const [autoRetrying, setAutoRetrying] = useState(false);
+  const advanceTimerRef = useRef(null);
+  const autoStartTimerRef = useRef(null);
+  const retryTimerRef = useRef(null);
+  const retryCountRef = useRef(0);
+
+  // Reset per-item retry bookkeeping whenever the target changes - each
+  // item gets its own single auto-retry allowance, not a global budget.
+  useEffect(() => {
+    retryCountRef.current = 0;
+    setAutoRetrying(false);
+  }, [target.text]);
+
+  // Auto-start listening for this item without requiring a tap (Steps
+  // 2-4 spec: "auto-start listening"). A short delay lets the new
+  // item's text render first so it doesn't feel like the mic beat the UI.
+  useEffect(() => {
+    if (!autoStart) return;
+    if (autoRetrying) return; // the retry-on-error path drives its own restart timer
+    if (recorder.status !== "idle") return;
+    autoStartTimerRef.current = setTimeout(() => recorder.start(), 500);
+    return () => clearTimeout(autoStartTimerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, autoRetrying, target.text, recorder.status]);
 
   useEffect(() => {
     if (!analyze) return;
@@ -46,23 +92,55 @@ export default function WordPracticeCore({
     setAnalyzeError(null);
     api
       .analyzeRecording({ patientId, promptText: target.text, blob: recorder.blobRef.current })
-      .then((result) => !cancelled && setAnalysis(result))
-      .catch((err) => !cancelled && setAnalyzeError(err.message || "Couldn't analyze that recording."))
-      .finally(() => !cancelled && setAnalyzing(false));
+      .then((result) => {
+        if (cancelled) return;
+        setAnalysis(result);
+        setAnalyzing(false);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (retryCountRef.current < 1) {
+          // Retry automatically once before asking the user to repeat.
+          retryCountRef.current += 1;
+          setAnalyzing(false);
+          setAutoRetrying(true);
+          recorder.reset();
+          retryTimerRef.current = setTimeout(() => {
+            setAutoRetrying(false);
+            recorder.start();
+          }, 500);
+          return;
+        }
+        setAnalyzing(false);
+        setAnalyzeError(err.message || "Couldn't analyze that recording.");
+      });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recorder.status]);
 
+  useEffect(() => () => clearTimeout(retryTimerRef.current), []);
+
   const handleDone = () => {
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
     setAnalysis(null);
     setAnalyzeError(null);
     onDone?.(analyze ? analysis : null);
   };
 
+  // Auto-advance once feedback (or an honest error) is showing - cleared
+  // on unmount / on manual Done so it never double-fires.
+  useEffect(() => {
+    const feedbackReady = recorder.status === "recorded" && !analyzing && (analysis || analyzeError || !analyze);
+    if (!autoAdvanceMs || !feedbackReady || !onDone) return;
+    advanceTimerRef.current = setTimeout(handleDone, autoAdvanceMs);
+    return () => clearTimeout(advanceTimerRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recorder.status, analyzing, analysis, analyzeError, autoAdvanceMs]);
+
   const body = (
-    <>
+    <div data-zone={zone}>
       {onBack && (
         <button className="back-btn" onClick={onBack}>
           ← {backLabel}
@@ -70,33 +148,36 @@ export default function WordPracticeCore({
       )}
       <h2>{title}</h2>
 
-      <div className="sentence-card">
+      <div className="sentence-card zone-card">
         <span className="sentence-label">{subtitle}</span>
         <p className="sentence-text">{target.text}</p>
       </div>
 
-      <ProfessionalRecorder recorder={recorder} />
+      <ProfessionalRecorder recorder={recorder} autoStop={autoStop} autoStopSilenceMs={autoStopSilenceMs} />
 
-      {analyze && analyzing && (
+      {analyze && autoRetrying && (
+        <p className="exercise-sub" style={{ textAlign: "center" }}>
+          That didn't come through — trying once more…
+        </p>
+      )}
+      {analyze && analyzing && !autoRetrying && (
         <p className="exercise-sub" style={{ textAlign: "center" }}>
           Listening…
         </p>
       )}
-      {analyze && analysis && !analyzing && (
-        <div className="session-feedback">{getEncouragement(analysis.accuracyPct)}</div>
-      )}
-      {analyze && analyzeError && !analyzing && (
+      {analyze && analysis && !analyzing && <WordFeedbackCard target={target.text} analysis={analysis} />}
+      {analyze && analyzeError && !analyzing && !autoRetrying && (
         <p className="exercise-sub" style={{ textAlign: "center" }}>
           {analyzeError} You can still continue.
         </p>
       )}
 
-      {recorder.status === "recorded" && recorder.audioURL && onDone && !analyzing && (
+      {recorder.status === "recorded" && recorder.audioURL && onDone && !analyzing && !autoRetrying && (
         <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 8 }} onClick={handleDone}>
           {doneLabel}
         </button>
       )}
-    </>
+    </div>
   );
 
   return bare ? body : <div className="app-shell">{body}</div>;

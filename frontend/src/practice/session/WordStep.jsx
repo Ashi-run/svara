@@ -6,5 +6,7 @@ const category =
 const items = category.words.slice(0, 3);
 
 export default function WordStep({ onComplete }) {
-  return <ItemCycleStep items={items} exerciseLabel="Word Practice" title="Words" onComplete={onComplete} />;
+  return (
+    <ItemCycleStep items={items} exerciseLabel="Word Practice" title="Words" zone="words" onComplete={onComplete} />
+  );
 }
