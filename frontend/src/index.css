@@ -4,7 +4,172 @@
 :root {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
+
+  /* ===== SVARA v2 palette (redesign phase 1) =====
+     Each therapy "zone" gets its own accent color, used consistently for
+     that zone's cards, progress segments, and illustration tint - so the
+     app reads as a set of distinct, colorful journeys instead of the old
+     white+green-only surface. */
+  --svara-emerald: #2f6f63;
+  --svara-emerald-soft: #e4efec;
+  --svara-coral: #e76f51;
+  --svara-coral-soft: #fbe8e2;
+  --svara-sky: #5dade2;
+  --svara-sky-soft: #e7f3fb;
+  --svara-lavender: #b39ddb;
+  --svara-lavender-soft: #f1ecf9;
+  --svara-yellow: #ef9a44;
+  --svara-yellow-soft: #fdf6e0;
+  --svara-mint: #a8e6cf;
+  --svara-mint-soft: #eefbf5;
+  --svara-peach: #ffd6a5;
+  --svara-peach-soft: #fff3e4;
+
+  /* Zone assignments (redesign doc: Warm-up=Yellow, Sounds=Blue,
+     Words=Mint, Sentences=Lavender, Celebration=Coral) */
+  --zone-warmup: var(--svara-yellow);
+  --zone-warmup-soft: var(--svara-yellow-soft);
+  --zone-sounds: var(--svara-sky);
+  --zone-sounds-soft: var(--svara-sky-soft);
+  --zone-words: #4fae8e;
+  --zone-words-soft: var(--svara-mint-soft);
+  --zone-sentences: var(--svara-lavender);
+  --zone-sentences-soft: var(--svara-lavender-soft);
+  --zone-celebration: var(--svara-coral);
+  --zone-celebration-soft: var(--svara-coral-soft);
 }
+
+.dark {
+  --svara-emerald-soft: #1c2e29;
+  --zone-warmup-soft: #3a331a;
+  --zone-sounds-soft: #1c2c36;
+  --zone-words-soft: #1a2e28;
+  --zone-sentences-soft: #2a2436;
+  --zone-celebration-soft: #362320;
+}
+
+/* Generic zone-accent utilities - applied per session step / category card.
+   Using data attributes keeps this to one selector set instead of five
+   near-duplicate card classes. */
+[data-zone] {
+  --zone-color: var(--svara-emerald);
+  --zone-color-soft: var(--svara-emerald-soft);
+}
+[data-zone="warmup"] { --zone-color: var(--zone-warmup); --zone-color-soft: var(--zone-warmup-soft); }
+[data-zone="sounds"] { --zone-color: var(--zone-sounds); --zone-color-soft: var(--zone-sounds-soft); }
+[data-zone="words"] { --zone-color: var(--zone-words); --zone-color-soft: var(--zone-words-soft); }
+[data-zone="sentences"] { --zone-color: var(--zone-sentences); --zone-color-soft: var(--zone-sentences-soft); }
+[data-zone="celebration"] { --zone-color: var(--zone-celebration); --zone-color-soft: var(--zone-celebration-soft); }
+
+.zone-card {
+  background: var(--zone-color-soft);
+  border: 1px solid color-mix(in srgb, var(--zone-color) 35%, transparent);
+  border-radius: 20px;
+  padding: 20px;
+}
+/* Compound selector so zone tinting always wins over an existing
+   single-class rule (e.g. .sentence-card's white background) regardless
+   of which comes later in the cascade - specificity, not source order. */
+.sentence-card.zone-card {
+  background: var(--zone-color-soft);
+  border-color: color-mix(in srgb, var(--zone-color) 35%, transparent);
+}
+.zone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--zone-color);
+  color: #1c1b18;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.zone-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--zone-color); }
+
+/* ===== Illustration placeholders (redesign: every major screen gets an
+   illustration; real art drops into src/assets/illustrations/<name>.png
+   later - until then this renders a soft colorful blob + icon so screens
+   never look "empty" or broken). ===== */
+.illustration-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: var(--zone-color-soft, var(--svara-emerald-soft));
+  overflow: hidden;
+  position: relative;
+}
+.illustration-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.illustration-placeholder-icon {
+  color: var(--zone-color, var(--svara-emerald));
+  opacity: 0.85;
+}
+
+/* ===== Confetti (Celebration step) ===== */
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  animation: confetti-fall linear forwards;
+  border-radius: 2px;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(220px) rotate(360deg); opacity: 0; }
+}
+
+/* ===== Auto-record "listening for a pause" state (replaces manual Stop
+   button inside guided exercises - see ProfessionalRecorder autoStop). ===== */
+.auto-record-hint {
+  font-size: 12px;
+  color: #6b6862;
+  text-align: center;
+  margin: 6px 0 0;
+}
+.dark .auto-record-hint { color: #a8a49a; }
+
+/* ===== Word-level feedback card (replaces flat getEncouragement text) ===== */
+.feedback-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  background: var(--zone-color-soft, #eaf3ee);
+  border: 1px solid color-mix(in srgb, var(--zone-color, #2f6f63) 30%, transparent);
+}
+.feedback-heard {
+  font-size: 13px;
+  color: #6b6862;
+  margin: 0 0 4px;
+}
+.dark .feedback-heard { color: #a8a49a; }
+.feedback-word {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.feedback-letter-match { color: inherit; }
+.feedback-letter-error {
+  color: var(--svara-coral);
+  text-decoration: underline;
+  text-decoration-color: var(--svara-coral);
+  text-decoration-thickness: 2px;
+}
+.feedback-tip {
+  font-size: 13px;
+  color: #262624;
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.dark .feedback-tip { color: #edeae2; }
 
 html, body {
   margin: 0;
@@ -700,7 +865,7 @@ button:disabled {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 2px dashed #9a968d;
+  border-top: 2px dashed #e8ba4e;
 }
 
 .balloon-msg {
@@ -2139,14 +2304,21 @@ button:disabled {
   margin-bottom: 8px;
 }
 .session-progress-segment {
-  height: 4px;
+  height: 5px;
   flex: 1;
   background: #e3dfd6;
   border-radius: 2px;
 }
 .session-progress-segment-filled {
-  background: #3e6b64;
+  background: var(--seg-color, #3e6b64);
 }
+/* Each step's filled color matches its zone - Warm-up yellow, Sounds sky
+   blue, Words mint/emerald, Sentence lavender, Done coral. */
+.session-progress-segment[data-seg="0"].session-progress-segment-filled { background: var(--zone-warmup); }
+.session-progress-segment[data-seg="1"].session-progress-segment-filled { background: var(--zone-sounds); }
+.session-progress-segment[data-seg="2"].session-progress-segment-filled { background: var(--zone-words); }
+.session-progress-segment[data-seg="3"].session-progress-segment-filled { background: var(--zone-sentences); }
+.session-progress-segment[data-seg="4"].session-progress-segment-filled { background: var(--zone-celebration); }
 .session-progress-step-label {
   font-size: 12px;
   color: #9a968d;
