@@ -10,8 +10,14 @@ import WordPracticeCore from "./WordPracticeCore";
  * onComplete once the list is exhausted. SoundTargetStep, WordStep, and
  * SentenceStep are all this component with a different word list and
  * exercise label - kept as one implementation rather than three copies.
+ *
+ * Redesign phase 2: guided-session items now record automatically (tap
+ * once, silence stops it) and auto-advance to the next item once feedback
+ * has shown for a moment - "Recording behavior" + "Guided Daily Session"
+ * sections of the redesign doc. `zone` colors the card/feedback to match
+ * which part of the journey this is (sounds/words/sentences).
  */
-export default function ItemCycleStep({ items, exerciseLabel, title, onComplete }) {
+export default function ItemCycleStep({ items, exerciseLabel, title, zone, onComplete }) {
   const [index, setIndex] = useState(0);
   const [patientId, setPatientId] = useState(null);
   const recorder = useRecorder();
@@ -55,6 +61,11 @@ export default function ItemCycleStep({ items, exerciseLabel, title, onComplete 
       recorder={recorder}
       analyze
       bare
+      autoStart
+      autoStop
+      autoStopSilenceMs={2000}
+      autoAdvanceMs={2200}
+      zone={zone}
       patientId={patientId}
       onDone={handleDone}
       doneLabel={index + 1 < items.length ? "Next" : "Continue"}
