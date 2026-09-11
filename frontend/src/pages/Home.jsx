@@ -93,6 +93,9 @@ export default function Home({ navigate }) {
           <p className="home-primary-card-title">
             {resume ? `Continue practice · step ${resume.stepIndex + 1} of 5` : "Start today's practice"}
           </p>
+          {!resume && (
+            <p style={{ margin: "4px 0 0", fontSize: 13, opacity: 0.85 }}>Estimated time: 8 minutes</p>
+          )}
         </div>
         <PlayCircle className="w-7 h-7" />
       </motion.button>
