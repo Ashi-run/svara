@@ -23,6 +23,14 @@ export default function ProfessionalRecorder({
   mediaStreamRef,
   showSpectrogram = false,
   mediaKind = "audio",
+  // Automatic recording mode (redesign: "Recording behavior" section).
+  // Every guided exercise uses this; Recording Analysis / Speech
+  // transcription keep the manual controlled mode (autoStop = false,
+  // the original toggle-to-stop behavior, unchanged).
+  autoStop = false,
+  autoStopSilenceMs = 1300,
+  autoStopMinSpeechMs = 250,
+  autoStopMaxMs = 8000,
 }) {
   const { status, elapsed, audioURL, micError, start, stop } = recorder;
   const { volume, startAnalysis, stopAnalysis, analyserRef } = useRealtimeAudioAnalysis();
@@ -34,6 +42,20 @@ export default function ProfessionalRecorder({
   const specInitializedRef = useRef(false);
   const silenceStartRef = useRef(null);
   const [showSilenceHint, setShowSilenceHint] = useState(false);
+  // Auto-stop bookkeeping - separate from the "you're too quiet" hint
+  // above, which is about detecting NO speech at all. This tracks speech
+  // that WAS detected, then stopped, to auto-stop instead of waiting on a
+  // manual tap. Refs (not state) because the draw loop needs the latest
+  // value every frame without re-subscribing.
+  const hasSpokenRef = useRef(false);
+  const speechSinceRef = useRef(null);
+  const autoSilenceStartRef = useRef(null);
+  const autoStoppedRef = useRef(false);
+  const recordingStartedAtRef = useRef(null);
+  const autoStopMaxMsRef = useRef(autoStopMaxMs);
+  useEffect(() => {
+    autoStopMaxMsRef.current = autoStopMaxMs;
+  }, [autoStopMaxMs]);
 
   // Mirror `status` into a ref so the stable draw loop can read the latest
   // value without needing `status` in its effect's dependency array.
@@ -41,6 +63,19 @@ export default function ProfessionalRecorder({
   useEffect(() => {
     statusRef.current = status;
   }, [status]);
+
+  // Mirror autoStop settings + the latest handleStop into refs so the
+  // stable draw loop (effect deps: [analyserRef], runs once) always reads
+  // current values instead of closing over the first render's.
+  const autoStopRef = useRef(autoStop);
+  const autoStopSilenceMsRef = useRef(autoStopSilenceMs);
+  const autoStopMinSpeechMsRef = useRef(autoStopMinSpeechMs);
+  const handleStopRef = useRef(() => {});
+  useEffect(() => {
+    autoStopRef.current = autoStop;
+    autoStopSilenceMsRef.current = autoStopSilenceMs;
+    autoStopMinSpeechMsRef.current = autoStopMinSpeechMs;
+  }, [autoStop, autoStopSilenceMs, autoStopMinSpeechMs]);
 
   // Once the recorder actually has a live stream (status flips to
   // "recording"), attach analysis to THAT SAME stream - no separate
@@ -51,6 +86,11 @@ export default function ProfessionalRecorder({
       specInitializedRef.current = false;
       silenceStartRef.current = null;
       setShowSilenceHint(false);
+      hasSpokenRef.current = false;
+      speechSinceRef.current = null;
+      autoSilenceStartRef.current = null;
+      autoStoppedRef.current = false;
+      recordingStartedAtRef.current = performance.now();
       startAnalysis(recorder.streamRef.current);
       if (mediaStreamRef) mediaStreamRef.current = recorder.streamRef.current;
     }
@@ -91,13 +131,23 @@ export default function ProfessionalRecorder({
       mediaStreamRef.current = null;
     }
   };
+  useEffect(() => {
+    handleStopRef.current = handleStop;
+  });
 
   // Single toggle - tap to start, tap again to stop. No separate
   // pause/resume buttons in the UI (Voice Memos-style), per the recorder
   // spec: one mic button, two states, nothing else to think about.
   const handleToggle = () => {
-    if (status === "recording") handleStop();
-    else if (status === "idle") start();
+    // In autoStop mode there is deliberately no manual stop tap - the mic
+    // stops itself on a detected pause (or the max-duration safety net
+    // above). Tapping again while recording does nothing, rather than
+    // exposing a de-facto stop button the redesign asks to remove.
+    if (status === "recording") {
+      if (!autoStop) handleStop();
+      return;
+    }
+    if (status === "idle") start();
   };
 
   // ONE stable draw loop, started once, reading live data straight from the
@@ -137,10 +187,54 @@ export default function ProfessionalRecorder({
         const SILENCE_THRESHOLD = 0.04;
         if (currentVolume < SILENCE_THRESHOLD) {
           if (silenceStartRef.current === null) silenceStartRef.current = performance.now();
-          else if (performance.now() - silenceStartRef.current > 2500) setShowSilenceHint(true);
+          else if (performance.now() - silenceStartRef.current > 2500 && !autoStopRef.current) {
+            setShowSilenceHint(true);
+          }
         } else {
           silenceStartRef.current = null;
           setShowSilenceHint(false);
+        }
+
+        // --- Auto-stop: "tap once, it detects silence, it stops itself" ---
+        // A separate, higher threshold marks genuine speech (not just
+        // room noise), tracked cumulatively via speechSinceRef so a brief
+        // dip mid-word doesn't reset progress toward the minimum. Only
+        // once real speech has been heard for autoStopMinSpeechMs do we
+        // start counting trailing silence toward the auto-stop - this
+        // stops the mic auto-cutting itself before the patient has said
+        // anything (e.g. during the initial "listening" beat).
+        const SPEECH_THRESHOLD = 0.08;
+        if (autoStopRef.current) {
+          const now = performance.now();
+          // Hard safety net: if silence detection never fires (noisy
+          // room, quiet speaker), force-stop after autoStopMaxMs rather
+          // than recording forever with no stop button visible.
+          if (
+            recordingStartedAtRef.current !== null &&
+            now - recordingStartedAtRef.current > autoStopMaxMsRef.current &&
+            !autoStoppedRef.current
+          ) {
+            autoStoppedRef.current = true;
+            handleStopRef.current();
+          } else if (currentVolume > SPEECH_THRESHOLD) {
+            if (speechSinceRef.current === null) speechSinceRef.current = now;
+            if (!hasSpokenRef.current && now - speechSinceRef.current > autoStopMinSpeechMsRef.current) {
+              hasSpokenRef.current = true;
+            }
+            autoSilenceStartRef.current = null;
+          } else {
+            speechSinceRef.current = null;
+            if (hasSpokenRef.current) {
+              if (autoSilenceStartRef.current === null) autoSilenceStartRef.current = now;
+              else if (
+                now - autoSilenceStartRef.current > autoStopSilenceMsRef.current &&
+                !autoStoppedRef.current
+              ) {
+                autoStoppedRef.current = true;
+                handleStopRef.current();
+              }
+            }
+          }
         }
       }
 
@@ -227,7 +321,7 @@ export default function ProfessionalRecorder({
               Listening…
             </>
           )}
-          {status === "recording" && "Recording"}
+          {status === "recording" && (autoStop ? "Recording — go ahead" : "Recording")}
           {status === "paused" && "Paused"}
           {status === "recorded" && "Recorded"}
         </span>
@@ -240,6 +334,12 @@ export default function ProfessionalRecorder({
       {showSilenceHint && status === "recording" && (
         <p className="silence-hint">Not picking up much sound — try speaking a little louder.</p>
       )}
+      {autoStop && status === "recording" && (
+        <p className="auto-record-hint">It'll stop automatically once you pause.</p>
+      )}
+      {autoStop && status === "idle" && (
+        <p className="auto-record-hint">Tap once, then just speak — no need to press stop.</p>
+      )}
 
       <div className="recorder-controls">
         {(status === "idle" || status === "listening" || status === "recording") && (
@@ -250,13 +350,15 @@ export default function ProfessionalRecorder({
                 status !== "idle" ? " recorder-btn-glow-mic-active" : ""
               }${status === "recording" ? " recorder-btn-glow-mic-recording" : ""}`}
               onClick={handleToggle}
-              disabled={status === "listening"}
-              aria-label={status === "recording" ? "Stop recording" : "Start recording"}
+              disabled={status === "listening" || (autoStop && status === "recording")}
+              aria-label={
+                status === "recording" ? (autoStop ? "Recording" : "Stop recording") : "Start recording"
+              }
             >
               {status === "listening" ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : status === "recording" ? (
-                <Square className="w-5 h-5" />
+                autoStop ? <Mic className="w-5 h-5" /> : <Square className="w-5 h-5" />
               ) : (
                 <Mic className="w-5 h-5" />
               )}
