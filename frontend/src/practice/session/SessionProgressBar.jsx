@@ -12,6 +12,7 @@ export default function SessionProgressBar({ stepIndex }) {
         {STEP_LABELS.map((_, i) => (
           <div
             key={i}
+            data-seg={i}
             className={`session-progress-segment${i <= stepIndex ? " session-progress-segment-filled" : ""}`}
           />
         ))}
