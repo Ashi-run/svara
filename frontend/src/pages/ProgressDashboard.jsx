@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Trophy } from "lucide-react";
 import AccuracyTrendChart from "../components/AccuracyTrendChart";
 import MonthCalendar from "../components/MonthCalendar";
 import WeeklyPracticeChart from "../components/WeeklyPracticeChart";
@@ -54,8 +55,22 @@ export default function ProgressDashboard({ navigate }) {
   return (
     <div className="app-shell">
       <header>
-        <h1>Progress</h1>
+        <h1 className="display-heading" style={{ fontSize: 22 }}>Progress</h1>
       </header>
+
+      {streak?.badges?.length > 0 && (
+        <motion.div className="milestone-card-v2" variants={fadeUp} initial="hidden" animate="show" custom={0} style={{ marginBottom: 14 }}>
+          <div className="icon-circle icon-circle-lg">
+            <Trophy className="w-6 h-6" />
+          </div>
+          <div>
+            <p className="eyebrow-label" style={{ color: "rgba(255,255,255,0.7)" }}>Milestone reached</p>
+            <p style={{ margin: "2px 0 0", fontWeight: 700 }}>
+              {streak.badges[streak.badges.length - 1]}-day streak unlocked
+            </p>
+          </div>
+        </motion.div>
+      )}
 
       {/* Hero, per Phase 3's wireframe: the word-improvement story is the
           first thing on Progress, not buried under the streak/trend cards. */}
@@ -66,19 +81,19 @@ export default function ProgressDashboard({ navigate }) {
       </motion.div>
 
       <motion.div
-        className="stats-row"
+        style={{ display: "flex", gap: 10, marginTop: 12 }}
         variants={fadeUp}
         initial="hidden"
         animate="show"
         custom={1}
       >
-        <div className="stats-cell">
-          <span className="stats-value">{history.length}</span>
-          <span className="stats-label">Recordings</span>
+        <div className="stat-card-v2">
+          <p className="stat-card-v2-value">{history.length}</p>
+          <p className="stat-card-v2-label">Recordings</p>
         </div>
-        <div className="stats-cell">
-          <span className="stats-value">{streak?.longestStreak ?? 0}</span>
-          <span className="stats-label">Longest streak</span>
+        <div className="stat-card-v2">
+          <p className="stat-card-v2-value">{streak?.longestStreak ?? 0}</p>
+          <p className="stat-card-v2-label">Longest streak</p>
         </div>
       </motion.div>
 
