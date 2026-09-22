@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, PlayCircle, Info } from "lucide-react";
 import { createVolumeAnalyser } from "../../lib/volumeMeter";
 import Illustration from "../../components/Illustration";
 import ConfettiBurst from "../../components/ConfettiBurst";
@@ -148,10 +148,12 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   if (embedded) {
     return (
       <div data-zone="warmup">
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
-          <Illustration name="breathing" zone="warmup" size={56} />
+        <div className="zone-card" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+          <div className="icon-circle icon-circle-lg" style={{ background: "white" }}>
+            <Illustration name="breathing" zone="warmup" size={40} />
+          </div>
           <div>
-            <h2 style={{ margin: 0 }}>Breathe</h2>
+            <h2 className="display-heading" style={{ margin: 0, fontSize: 17 }}>Deep Breathing</h2>
             <p className="exercise-sub" style={{ margin: "2px 0 0" }}>
               Say "Ahhh" with steady volume to inflate the balloon.
             </p>
@@ -160,12 +162,31 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
 
         {micError && <p className="mic-error">{micError}</p>}
 
-        {stage}
+        <div className="illustration-frame" data-zone="warmup" style={{ width: "100%", height: 220, marginBottom: 14 }}>
+          {stage}
+        </div>
 
         {phase === "idle" && (
-          <button className="recorder-btn recorder-btn-primary" onClick={start}>
-            Start
-          </button>
+          <div style={{ textAlign: "center" }}>
+            <button
+              onClick={start}
+              aria-label="Start breathing exercise"
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: "50%",
+                background: "var(--zone-warmup)",
+                border: "3px solid #1c1b18",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                cursor: "pointer",
+              }}
+            >
+              <PlayCircle className="w-7 h-7" style={{ color: "#1c1b18" }} />
+            </button>
+            <p className="eyebrow-label" style={{ marginTop: 8 }}>Tap to start</p>
+          </div>
         )}
         {running && (
           <p className="auto-record-hint">Keep going — it stops itself when you reach the line.</p>
@@ -175,6 +196,18 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
             {success ? "Moving to the next step…" : willRetryPop ? "Starting again…" : "Moving to the next step…"}
           </p>
         )}
+
+        <div className="pro-tip-card" style={{ marginTop: 16 }}>
+          <div className="icon-circle" style={{ background: "var(--svara-yellow-soft)", flexShrink: 0 }}>
+            <Info className="w-4 h-4" style={{ color: "#a9800f" }} />
+          </div>
+          <div>
+            <p className="eyebrow-label" style={{ marginBottom: 2 }}>Practice tip</p>
+            <p style={{ margin: 0, fontSize: 13, color: "#57544b" }}>
+              Try sitting upright — it lets your diaphragm expand fully for a steadier breath.
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
