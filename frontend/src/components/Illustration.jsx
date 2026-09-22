@@ -55,7 +55,7 @@ const FALLBACK_ICONS = {
  * "sentences" | "celebration") to tint the placeholder consistently with
  * the surrounding card.
  */
-export default function Illustration({ name, zone, size = 96, className = "", alt }) {
+export default function Illustration({ name, zone, size = 96, className = "", alt, fill = false }) {
   const url = resolveUrl(`${name}.png`) || resolveUrl(`${name}.svg`) || resolveUrl(`${name}.jpg`);
   const Icon = FALLBACK_ICONS[name] || Sparkles;
 
@@ -63,7 +63,7 @@ export default function Illustration({ name, zone, size = 96, className = "", al
     <div
       className={`illustration-frame ${className}`}
       data-zone={zone}
-      style={{ width: size, height: size }}
+      style={fill ? { width: "100%", height: "100%" } : { width: size, height: size }}
     >
       {url ? (
         <img src={url} alt={alt || name} />
