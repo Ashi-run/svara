@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import SessionProgressBar from "./session/SessionProgressBar";
 import WarmUpStep from "./session/WarmUpStep";
 import SoundTargetStep from "./session/SoundTargetStep";
@@ -52,16 +53,16 @@ export default function DailySessionRunner({ onGoToMoreTools, onGoHome, onGoToPr
     <div className="app-shell">
       {!isSummary && (
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-          <h1 style={{ margin: 0 }}>Today's session</h1>
-          <button className="back-btn" style={{ margin: 0 }} onClick={onGoToMoreTools}>
-            More tools
+          <h1 className="display-heading" style={{ margin: 0, fontSize: 20 }}>Today's session</h1>
+          <button className="back-btn" style={{ margin: 0, display: "flex", alignItems: "center", gap: 2 }} onClick={onGoToMoreTools}>
+            More tools <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
       <SessionProgressBar stepIndex={stepIndex} />
 
       {CurrentStep === SessionSummaryStep ? (
-        <SessionSummaryStep onGoHome={onGoHome} onGoToProgress={onGoToProgress} />
+        <SessionSummaryStep onGoHome={onGoHome} onGoToProgress={onGoToProgress} onGoToLibrary={onGoToMoreTools} />
       ) : (
         <CurrentStep onComplete={advance} />
       )}
