@@ -146,7 +146,7 @@ export default function WordPracticeCore({
           ← {backLabel}
         </button>
       )}
-      <h2>{title}</h2>
+      <h2 className="display-heading" style={{ fontSize: 18 }}>{title}</h2>
 
       <div className="sentence-card zone-card">
         <span className="sentence-label">{subtitle}</span>
