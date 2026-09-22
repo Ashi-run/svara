@@ -172,19 +172,34 @@ export default function VoiceReconstruction({ onBack }) {
 
       {phase === "uploading" && (
         <div className="processing-indicator-v2">
-          <p className="processing-heading">Uploading recording…</p>
+          <div className="analysis-spinner-frame">
+            <div className="analysis-spin-ring" />
+          </div>
+          <h3 className="display-heading" style={{ fontSize: 19, textAlign: "center" }}>Analyzing Your Session</h3>
+          <p className="exercise-sub" style={{ textAlign: "center", margin: "0 0 14px" }}>
+            Uploading your recording to the on-device model.
+          </p>
+          <p className="eyebrow-label" style={{ display: "flex", justifyContent: "space-between" }}>
+            <span>Uploading audio</span><span>{Math.round(uploadPct * 100)}%</span>
+          </p>
           <div className="processing-bar-track">
             <div
               className="processing-bar-fill processing-bar-fill-determinate"
               style={{ width: `${Math.round(uploadPct * 100)}%` }}
             />
           </div>
-          <p className="processing-model-label">{Math.round(uploadPct * 100)}%</p>
         </div>
       )}
       {phase === "whisper-processing" && (
         <div className="processing-indicator-v2">
-          <p className="processing-heading">Checking your recording…</p>
+          <div className="analysis-spinner-frame">
+            <div className="analysis-spin-ring" />
+          </div>
+          <h3 className="display-heading" style={{ fontSize: 19, textAlign: "center" }}>Analyzing Your Session</h3>
+          <p className="exercise-sub" style={{ textAlign: "center", margin: "0 0 14px" }}>
+            Checking your recording against the target - this doesn't have a fixed
+            duration, so there's no fake percentage here, just a moment's wait.
+          </p>
           <div className="processing-bar-track">
             <div className="processing-bar-fill" />
           </div>
