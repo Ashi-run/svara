@@ -8,7 +8,7 @@ const TABS = [
   { path: "/home", label: "Today", icon: Home },
   { path: "/practice", label: "Practice", icon: Dumbbell },
   { path: "/progress", label: "Progress", icon: TrendingUp },
-  { path: "/profile", label: "Help", icon: HelpCircle },
+  { path: "/help", label: "Help", icon: HelpCircle },
 ];
 
 export default function BottomNav({ active, onNavigate }) {
