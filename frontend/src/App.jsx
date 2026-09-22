@@ -16,6 +16,7 @@ import WordDetailPage from "./pages/WordDetailPage";
 import ClinicianView from "./pages/ClinicianView";
 import PracticeHub from "./practice/PracticeHub";
 import DailySessionRunner from "./practice/DailySessionRunner";
+import Help from "./pages/Help";
 import VoiceReconstruction from "./practice/exercises/VoiceReconstruction";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { useViewMode } from "./hooks/useViewMode";
@@ -82,26 +83,34 @@ export default function App() {
   }
 
   // 4. Main app, router-driven
-  // "/practice/more" is the demoted flat tool grid (old PracticeHub default);
-  // any other "/practice/:id" still resolves an individual exercise from it.
+  // Redesign: Practice tab now lands directly on the tools hub
+  // ("/practice"); the 5-step guided session lives at "/practice/session"
+  // and is reached via the "Today's session" link inside the hub - the
+  // mirror image of the old "More tools" link that used to sit inside the
+  // session runner. Any other "/practice/:id" still resolves an
+  // individual exercise from the hub. "/practice/more" is kept as a
+  // working alias (same hub) for any old links/bookmarks.
   const practiceExerciseId =
-    path.startsWith("/practice/") && path !== "/practice/more" ? path.slice("/practice/".length) : null;
+    path.startsWith("/practice/") && path !== "/practice/more" && path !== "/practice/session"
+      ? path.slice("/practice/".length)
+      : null;
 
   const renderPage = () => {
-    if (path === "/practice") {
+    if (path === "/practice/session") {
       return (
         <DailySessionRunner
-          onGoToMoreTools={() => navigate("/practice/more")}
+          onGoToMoreTools={() => navigate("/practice")}
           onGoHome={() => navigate("/home")}
           onGoToProgress={() => navigate("/progress")}
         />
       );
     }
-    if (path === "/practice/more" || path.startsWith("/practice/")) {
+    if (path === "/practice" || path === "/practice/more" || path.startsWith("/practice/")) {
       return (
         <PracticeHub
           activeExercise={practiceExerciseId}
-          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice/more")}
+          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice")}
+          onOpenTodaySession={() => navigate("/practice/session")}
         />
       );
     }
@@ -118,6 +127,8 @@ export default function App() {
         );
       case "/reconstruct":
         return <VoiceReconstruction onBack={() => navigate("/home")} />;
+      case "/help":
+        return <Help />;
       case "/progress":
         return <ProgressDashboard navigate={navigate} />;
       case "/profile":
