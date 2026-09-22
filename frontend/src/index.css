@@ -18,7 +18,7 @@
   --svara-sky-soft: #e7f3fb;
   --svara-lavender: #b39ddb;
   --svara-lavender-soft: #f1ecf9;
-  --svara-yellow: #ef9a44;
+  --svara-yellow: #f4d35e;
   --svara-yellow-soft: #fdf6e0;
   --svara-mint: #a8e6cf;
   --svara-mint-soft: #eefbf5;
@@ -170,6 +170,358 @@
   align-items: flex-start;
 }
 .dark .feedback-tip { color: #edeae2; }
+
+/* ============================================================================
+   Visual redesign pass 2 - matched to the Visily reference mockups.
+   Deep emerald + soft neutral palette, serif display headings, pill
+   buttons, icon-in-circle stat cards, and a tool-card grid for the
+   Practice Library. Kept as additive utility classes layered on top of
+   the existing zone system rather than replacing it - zone colors still
+   drive the guided-session steps underneath.
+   ============================================================================ */
+:root {
+  --ink-deep: #17352d;       /* deep emerald for headings/primary surfaces */
+  --ink-deep-soft: #22463c;
+  --surface-soft: #f4f2ee;   /* app background, matches mockups' off-white */
+  --serif-font: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+}
+.dark {
+  --ink-deep: #eef0ec;
+  --surface-soft: #1c1b18;
+}
+
+.display-heading {
+  font-family: var(--serif-font);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: -0.01em;
+}
+.eyebrow-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8778;
+}
+.dark .eyebrow-label { color: #a8a49a; }
+
+/* Pill buttons - primary (solid deep emerald) and secondary (outline) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+}
+.btn-pill-primary { background: var(--ink-deep); color: white; }
+.btn-pill-secondary {
+  background: transparent;
+  color: var(--ink-deep);
+  border: 1.5px solid #d8d4c8;
+}
+.dark .btn-pill-secondary { color: #eef0ec; border-color: #3a382f; }
+
+/* Icon-in-circle badges used on stat cards / milestone cards / help tiles */
+.icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-circle-lg { width: 52px; height: 52px; }
+
+/* Stat card (streak / accuracy avg on Home + Progress) */
+.stat-card-v2 {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dark .stat-card-v2 { background: #22201c; }
+.stat-card-v2-value { font-size: 26px; font-weight: 700; margin: 0; color: var(--ink-deep); }
+.dark .stat-card-v2-value { color: #eef0ec; }
+.stat-card-v2-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9a968d;
+  margin: 0;
+}
+.stat-card-v2-pill {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3f3e8;
+  color: #1f6b3d;
+}
+.dark .stat-card-v2-pill { background: #16301f; color: #7cd39a; }
+
+/* Milestone / Pro-tip cards */
+.milestone-card-v2 {
+  background: var(--ink-deep);
+  color: white;
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.milestone-card-v2 .icon-circle { background: rgba(255,255,255,0.15); }
+.pro-tip-card {
+  background: white;
+  border: 1px solid #eceae3;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.dark .pro-tip-card { background: #22201c; border-color: #33312a; }
+
+/* Horizontal scroll row (Home "Today's Focus") */
+.hscroll-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin: 8px -2px 0;
+}
+.hscroll-card {
+  flex: 0 0 auto;
+  width: 128px;
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.hscroll-card-illustration { width: 128px; height: 96px; border-radius: 16px; margin-bottom: 6px; }
+.hscroll-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #57544b;
+}
+.dark .hscroll-card-label { color: #cfccc2; }
+
+/* Floating action button */
+.fab-button {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ink-deep);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(23, 53, 45, 0.35);
+  z-index: 20;
+}
+
+/* Practice Library: search + filter chips + tool card grid */
+.library-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e3dfd6;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 10px 0;
+}
+.dark .library-search { background: #22201c; border-color: #33312a; }
+.library-search input {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 14px;
+  flex: 1;
+  color: inherit;
+}
+.filter-chip-row { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; }
+.filter-chip {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e3dfd6;
+  background: white;
+  color: #57544b;
+  cursor: pointer;
+}
+.filter-chip-active { background: var(--ink-deep); color: white; border-color: var(--ink-deep); }
+.dark .filter-chip { background: #22201c; border-color: #33312a; color: #cfccc2; }
+
+.tool-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tool-card {
+  text-align: left;
+  border: 1px solid #eceae3;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.dark .tool-card { background: #22201c; border-color: #33312a; }
+.tool-card-illustration { height: 84px; position: relative; }
+.tool-card-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  color: var(--ink-deep);
+}
+.tool-card-body { padding: 10px 12px 12px; }
+.tool-card-title { font-size: 14px; font-weight: 700; margin: 0 0 2px; color: var(--ink-deep); }
+.dark .tool-card-title { color: #eef0ec; }
+.tool-card-desc { font-size: 12px; color: #78756b; margin: 0 0 6px; line-height: 1.35; }
+.tool-card-duration { font-size: 11px; color: #9a968d; display: flex; align-items: center; gap: 4px; }
+
+.daily-pick-card {
+  background: var(--ink-deep);
+  color: white;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Help screen */
+.help-search-hero {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+.help-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #eceae3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+.dark .help-contact-row { background: #22201c; border-color: #33312a; }
+.help-faq-item { border-bottom: 1px solid #eceae3; padding: 12px 0; }
+.dark .help-faq-item { border-color: #33312a; }
+.help-faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+.help-resource-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+.help-resource-tile {
+  border: 1px solid #eceae3;
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  background: white;
+  cursor: pointer;
+}
+.dark .help-resource-tile { background: #22201c; border-color: #33312a; }
+
+/* Recording Analysis - honest indeterminate spinner (no fabricated %) */
+.analysis-spinner-frame {
+  width: 100%;
+  aspect-ratio: 1.3;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--svara-sky-soft), var(--svara-lavender-soft), var(--svara-peach-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.analysis-spin-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid rgba(47, 111, 99, 0.2);
+  border-top-color: var(--ink-deep);
+  animation: analysis-spin 1s linear infinite;
+}
+@keyframes analysis-spin { to { transform: rotate(360deg); } }
+
+/* Speech Mirror layout */
+.mirror-exercise-card {
+  background: white;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.dark .mirror-exercise-card { background: #22201c; }
+.mirror-aid-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 16px; }
+.mirror-aid-tile {
+  border-radius: 14px;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-deep);
+  border: none;
+  cursor: pointer;
+}
+
+.mini-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.mini-progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 999px;
+}
 
 html, body {
   margin: 0;
@@ -865,7 +1217,7 @@ button:disabled {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 2px dashed #e8ba4e;
+  border-top: 2px dashed #9a968d;
 }
 
 .balloon-msg {
@@ -2327,8 +2679,11 @@ button:disabled {
 .session-progress-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 10px;
   color: #9a968d;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
 }
 .session-progress-labels span {
   flex: 1;
@@ -2337,8 +2692,7 @@ button:disabled {
 .session-progress-labels span:first-child { text-align: left; }
 .session-progress-labels span:last-child { text-align: right; }
 .session-progress-label-active {
-  color: #262624;
-  font-weight: 600;
+  color: var(--ink-deep, #262624);
 }
 .dark .session-progress-segment { background: #3a382f; }
 .dark .session-progress-label-active { color: #edeae2; }
