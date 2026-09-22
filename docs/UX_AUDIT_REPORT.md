@@ -148,3 +148,59 @@ Warm-up success state, instead of two separate implementations.
 
 Verified again after this fix: `npm run build` — 0 errors; `oxlint src` —
 0 errors, same 36 pre-existing warnings as before this change.
+
+## 7. Navigation restructure — Practice tab now opens the library directly
+
+Per explicit request: the Practice bottom-nav tab now lands on the tools
+hub (renamed "Practice Library") by default at `/practice`, instead of
+dropping straight into the 5-step guided session. The guided session moved
+to `/practice/session`, reached via a prominent "Daily Pick" card inside
+the library (mirroring the library's own "More tools" link that used to
+sit inside the session screen). Home's big hero card still deep-links
+straight into the session, since that's a deliberate one-tap shortcut, not
+the tab's default landing. This also incidentally fixes the complaint
+about the 5-step session reappearing every time the Practice tab was
+tapped - it's simply no longer the default view.
+
+## 8. Visual re-skin — matched to the Visily reference mockups
+
+The person supplied 8 reference screens (Home, Guided Daily Session,
+Practice Library, Session Complete, Progress, Recording Analysis, Speech
+Mirror, Help) and asked for the app's visual language to match them:
+deep-emerald + soft-neutral palette, serif display headings, pill buttons,
+icon-in-circle stat cards, and (for the Library) a search bar + filter
+chips + tool-card grid.
+
+Three deliberate departures from the mockups, all in the direction of
+honesty over fidelity:
+- **No stock/AI photography.** The mockups use placeholder photos (a
+  yoga pose, a cartoon video-call app, confetti hands). These aren't real
+  SVARA content, so the layout/structure was matched but photos were
+  replaced with the existing tinted-icon illustration system.
+- **No fabricated progress telemetry.** Recording Analysis's mockup shows
+  a fake "85% refining audio" bar. The real upload step already had
+  genuine XHR upload-progress; the real "waiting for the model" step now
+  gets an honest indeterminate spinner instead of an invented percentage.
+- **No fabricated live-support or per-sound commentary.** Help's mockup
+  implies live chat/phone support this offline capstone app doesn't have
+  - replaced with a real mailto: contact and genuine FAQ content.
+  Celebration's mockup quotes a specific claim about "Ah sounds" with no
+  real basis - replaced with the actual computed session-accuracy number.
+
+New: `pages/Help.jsx` (the Help tab previously just opened Profile/
+Settings; Profile is still reachable via the top-bar profile icon). New
+`lib/proTips.js` (shared static tip rotation, Home + Library). Restyled:
+Home, Practice Library (formerly Practice Hub), the guided-session header
+and Warm-up step, the Celebration screen, Recording Analysis's
+loading state, Speech Mirror, and a lighter pass over Progress
+(milestone banner + stat cards; the existing charts/calendar/PatientApp
+panels were left alone rather than risking a rebuild of working code).
+
+Verified: `npm run build` - 0 errors; `oxlint src` - 0 errors, 37
+warnings (same pre-existing pattern as before, now also present in a
+few of the newly-restyled files).
+
+Still open for a follow-up pass: the 4 new arcade-style games (Bubble
+Pop, Rocket Launch, Treasure Hunt, Animal Voices), Sound Adventure/Sound
+Detective renames, and Speech Mirror's lip/jaw overlay guides - all
+deferred per the phased plan, now to be picked up next.
