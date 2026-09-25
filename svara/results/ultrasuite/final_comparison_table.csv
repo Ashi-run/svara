@@ -1,4 +1,0 @@
-Model,WER - CLP,WER - Overall,WER - BCLP,WER - CP,WER - UCLP
-Base Whisper (no fine-tuning),247.12,247.12,259.77,213.76,272.89
-LoRA fine-tuned,40.75,40.75,42.79,18.92,64.45
-DoRA fine-tuned,43.62,43.62,49.3,18.49,67.26
