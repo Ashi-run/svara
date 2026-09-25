@@ -8,3 +8,9 @@ soundfile>=0.12
 librosa>=0.10
 numpy>=1.26
 av>=13.0
+
+# Only needed if you set CT2_MODEL_DIR (see backend/app/model.py) to serve
+# a merged + CTranslate2 int8-quantized checkpoint instead of the
+# transformers+peft path. Safe to leave installed either way - it's only
+# imported at runtime if CT2_MODEL_DIR is actually set.
+faster-whisper>=1.0

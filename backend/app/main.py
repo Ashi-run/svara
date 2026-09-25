@@ -53,6 +53,17 @@ def _on_startup():
 
 # Frontend runs on Vite's default dev port; VITE_API_URL in frontend/.env.local
 # points at this server. Adjust origins if you deploy somewhere else.
+#
+# DEMO NOTE: the phone will load the frontend from an ngrok HTTPS URL
+# (something like https://random-word-1234.ngrok-free.app), not from
+# localhost. That origin is NOT in the hardcoded list above, so without the
+# regex below, CORS would silently block every request from the phone even
+# though the tunnel itself is working fine - it would look like "the app is
+# broken" with no obvious cause. allow_origin_regex covers ngrok's free-tier
+# and legacy domain patterns automatically. CORS_EXTRA_ORIGINS lets you add
+# anything else (a different tunnel provider, a LAN IP) without editing code.
+_extra_origins = [o.strip() for o in os.environ.get("CORS_EXTRA_ORIGINS", "").split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -62,9 +73,15 @@ app.add_middleware(
         "http://127.0.0.1:5174",
         "http://localhost:5175",
         "http://127.0.0.1:5175",
+        *_extra_origins,
     ],
+    # Matches any ngrok HTTPS tunnel URL (both the current *.ngrok-free.app
+    # and legacy *.ngrok.io domains). If you use a different tunnel provider
+    # for Saturday, add its pattern here or pass it via CORS_EXTRA_ORIGINS.
+    allow_origin_regex=r"https://.*\.ngrok-free\.app|https://.*\.ngrok\.io|https://.*\.ngrok\.app",
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_credentials=False,
 )
 
 # Consonant groups your frontend's mock already encodes as CLP-relevant -
@@ -94,6 +111,14 @@ def health():
         # configured, for the Voice Reconstruction model card.
         "language": "en",
         "task": "transcribe",
+        # Model routing ("Guided Session: Normal Whisper (fast) / Recording
+        # Analysis & Speech Mirror: Whisper + LoRA") - see model.py's
+        # ENABLE_MODEL_ROUTING. model_routing_enabled is false unless
+        # explicitly opted into; fast_model_loaded is only ever true if a
+        # second model actually loaded successfully, so the frontend can
+        # know routing genuinely applied rather than silently no-op'd.
+        "model_routing_enabled": status["model_routing_enabled"],
+        "fast_model_loaded": status["fast_model_loaded"],
     }
 
 
@@ -214,19 +239,25 @@ async def transcribe(
     patientId: str = Form(...),
     promptText: str = Form(None),
     audio: UploadFile = File(...),
+    # "Guided Session: Normal Whisper (fast)" - the frontend's ItemCycleStep
+    # (Words/Sounds/Sentences steps) sends mode="fast" for this; everything
+    # else (Recording Analysis, games) omits it and gets the normal
+    # adapter-merged model, unchanged from before. Ignored entirely unless
+    # the server was started with ENABLE_MODEL_ROUTING - see model.py.
+    mode: str = Form(None),
 ):
     _require_ready()
     raw_bytes = await audio.read()
     audio_array = _load_audio_from_upload(raw_bytes)
 
-    bundle = get_model_bundle()  # already loaded at startup - fast, no load cost here
+    bundle = get_model_bundle(fast=(mode == "fast"))  # already loaded at startup - fast, no load cost here
     # Real wall-clock measurement of this request's inference call - not a
     # fabricated or hardcoded figure. Excludes model load time (paid once at
     # startup, tracked separately in /health's load_seconds) and audio
     # decode time, since those aren't what "processing" means to the patient
     # watching a spinner on this specific recording.
     inference_started = time.perf_counter()
-    recognized_text = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
+    recognized_text, confidence_pct = bundle.transcribe_long(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
     processing_seconds = round(time.perf_counter() - inference_started, 2)
 
     if promptText:
@@ -241,6 +272,12 @@ async def transcribe(
         "accuracyPct": accuracy_pct,
         "erroredSounds": errored_sounds,
         "processingSeconds": processing_seconds,
+        "confidencePct": confidence_pct,
+        # Real, honest reporting of which model actually served this
+        # request - "fast" only if mode="fast" was requested AND a second
+        # model genuinely loaded (see get_model_bundle's fallback); never
+        # claims "fast" if it silently fell back to the adapter bundle.
+        "modelUsed": "fast" if (mode == "fast" and model_module.get_status()["fast_model_loaded"]) else "adapter",
     }
 
 
@@ -289,7 +326,7 @@ async def reconstruct(audio: UploadFile = File(...), promptText: str = Form(None
     audio_array = _load_audio_from_upload(raw_bytes)
 
     bundle = get_model_bundle()
-    recognized_text = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
+    recognized_text, _confidence_pct = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
 
     # PLACEHOLDER: real voice conversion/synthesis goes here. For now,
     # the original recording is returned unchanged as the "reconstructed"
