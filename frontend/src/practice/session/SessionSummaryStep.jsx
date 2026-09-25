@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Clock, Flame, Trophy, TrendingUp, Sparkles, ChevronRight, CheckCircle2 } from "lucide-react";
-import { markPracticeToday, getStreakState, getNextMilestone } from "../../lib/streaks";
+import { Trophy, Clock, Flame, TrendingUp, Sparkles, ArrowRight } from "lucide-react";
+import { markPracticeToday, getStreakState } from "../../lib/streaks";
 import { getAllSessionHistory } from "../../lib/db";
+import { hasRatedToday, saveRating } from "../../lib/selfEval";
 import ConfettiBurst from "../../components/ConfettiBurst";
+import MoodCheckSheet from "../../components/MoodCheckSheet";
 
 /**
  * markPracticeToday() is called exactly ONCE here, for the whole completed
@@ -13,14 +15,13 @@ import ConfettiBurst from "../../components/ConfettiBurst";
  * practice. Those exercises still call it themselves when used standalone
  * via /practice/more - only the session-step versions route through here.
  *
- * "Celebration" step: confetti + a real recap. The recap numbers (session
- * duration, items practiced today, average accuracy today, next streak
- * milestone) are computed from actual session-history/streak data saved
- * during this sitting - no invented XP/points economy or fabricated
- * per-sound commentary, per the "no fake percentages" requirement. The
- * Visily reference's quoted line ("Your 'Ah' sounds were significantly
- * steadier...") is a specific claim this app has no real data to back, so
- * it's replaced with the genuine accuracy number instead.
+ * "Celebration" step: confetti + a real recap. The recap numbers (items
+ * practiced today, average accuracy today, real elapsed session duration
+ * from `startedAt`) are computed from actual session-history rows saved
+ * during this sitting - no invented XP/points economy, no fabricated
+ * "vowel clarity expert" style quote, per the "no fake data" requirement.
+ * The "Milestone unlocked" card only appears when markPracticeToday()
+ * actually returns a new real streak badge (3/7/14/30 days).
  *
  * Never-stuck guarantee: this screen already saves the session the moment
  * it mounts (markPracticeToday, above), so the session is safe even if the
@@ -34,118 +35,156 @@ function startOfToday() {
   return d.getTime();
 }
 
-const AUTO_RETURN_MS = 8000;
+const AUTO_RETURN_MS = 6000; // matches ConfettiBurst's default 5.5s fall window, per "confetti visible for 5-6 seconds before returning to Today"
 
-export default function SessionSummaryStep({ onGoHome, onGoToProgress, onGoToLibrary }) {
+export default function SessionSummaryStep({ onGoHome, onGoToProgress, onGoToMoreTools, onGoToSpeechMirror, startedAt }) {
+  // Streak read directly at init - only markPracticeToday() (a genuine
+  // one-time side effect on an external store) belongs in the effect below.
   const [streak, setStreak] = useState(() => getStreakState());
+  const [newBadge, setNewBadge] = useState(null);
   const [recap, setRecap] = useState(null);
+  // "After practice, show a popup: 'How does your voice feel now?'" -
+  // checked synchronously (lib/selfEval.js is plain localStorage), and the
+  // auto-return timer waits for this to be answered/skipped before it
+  // starts counting, so it's never raced or skipped past.
+  const [showEveningMood, setShowEveningMood] = useState(() => !hasRatedToday("post"));
 
   useEffect(() => {
-    markPracticeToday();
+    const result = markPracticeToday();
     setStreak(getStreakState());
+    setNewBadge(result?.newBadge ?? null);
     getAllSessionHistory()
       .then((rows) => {
         const todayStart = startOfToday();
         const todayRows = rows.filter((r) => new Date(r.date).getTime() >= todayStart);
         const scored = todayRows.filter((r) => typeof r.accuracyPct === "number");
         const avg = scored.length ? Math.round(scored.reduce((s, r) => s + r.accuracyPct, 0) / scored.length) : null;
-        const totalDurationSec = todayRows.reduce((s, r) => s + (r.durationSec || 0), 0);
-        setRecap({ itemsPracticed: todayRows.length, avgAccuracy: avg, durationMin: Math.max(1, Math.round(totalDurationSec / 60)) });
+        setRecap({ itemsPracticed: todayRows.length, avgAccuracy: avg });
       })
       .catch(() => {});
   }, []);
 
   useEffect(() => {
+    if (showEveningMood) return;
     const t = setTimeout(() => onGoHome?.(), AUTO_RETURN_MS);
     return () => clearTimeout(t);
-  }, [onGoHome]);
+  }, [showEveningMood, onGoHome]);
 
-  const milestone = getNextMilestone(streak?.currentStreak ?? 0);
-  const justHitMilestone = milestone === null ? null : streak?.badges?.[streak.badges.length - 1];
+  const durationMin = startedAt ? Math.max(1, Math.round((Date.now() - startedAt) / 60000)) : null;
 
   return (
-    <div data-zone="celebration" style={{ textAlign: "center" }}>
-      <div className="illustration-frame" data-zone="celebration" style={{ width: "100%", height: 190, position: "relative", marginBottom: 14 }}>
-        <ConfettiBurst count={30} />
-        <Trophy className="w-12 h-12" style={{ color: "var(--zone-celebration)" }} />
+    <div data-zone="celebration" className="session-complete-shell">
+      <div className="session-complete-hero">
+        <ConfettiBurst count={26} />
+        {/* Deliberately NOT using the real trophy.png placeholder here: it's
+            a full labeled "card" (image + "Trophy / placeholder — replace
+            me" banner), designed for grid tiles, not an 84px circular
+            badge - dropping it in as a raw <img> here would clip the label
+            and look broken, undoing the explicitly reported/fixed
+            centering. Once real (transparent, icon-style) trophy art
+            replaces the placeholder, swap this for
+            <img src={getIllustrationUrl("trophy")} .../> the same way
+            SessionSummaryStep's sibling cards already do it. */}
+        <span className="session-complete-trophy">
+          <Trophy className="w-10 h-10" style={{ color: "#fff" }} />
+        </span>
       </div>
 
-      <h2 className="display-heading" style={{ fontSize: 24, margin: "0 0 6px" }}>Amazing Work!</h2>
-      <p className="exercise-sub" style={{ margin: "0 0 16px" }}>
-        You finished your daily practice. Every sound counts toward your progress.
+      <h1 className="session-complete-title">Amazing Work!</h1>
+      <p className="session-complete-sub">
+        You finished today's practice. Every sound counts toward your progress.
       </p>
 
-      <div style={{ display: "flex", gap: 10, marginBottom: 14 }}>
-        <div className="stat-card-v2" style={{ alignItems: "center" }}>
-          <div className="icon-circle" style={{ background: "var(--svara-sky-soft)" }}>
-            <Clock className="w-4 h-4" style={{ color: "#2f7bb0" }} />
-          </div>
-          <p className="stat-card-v2-label">Duration</p>
-          <p className="stat-card-v2-value">{recap ? `${recap.durationMin} min` : "—"}</p>
+      <div className="session-complete-stat-row">
+        <div className="session-complete-stat">
+          <span className="session-complete-stat-icon" style={{ background: "var(--svara-sky-soft)", color: "#2e7ab5" }}>
+            <Clock className="w-4 h-4" />
+          </span>
+          <p className="session-complete-stat-label">Duration</p>
+          <p className="session-complete-stat-value">{durationMin ? `${durationMin} min` : "—"}</p>
         </div>
-        <div className="stat-card-v2" style={{ alignItems: "center" }}>
-          <div className="icon-circle" style={{ background: "var(--svara-coral-soft)" }}>
-            <Flame className="w-4 h-4" style={{ color: "#c1502e" }} />
-          </div>
-          <p className="stat-card-v2-label">Streak</p>
-          <p className="stat-card-v2-value">{streak?.currentStreak ?? 1} days</p>
+        <div className="session-complete-stat">
+          <span className="session-complete-stat-icon" style={{ background: "var(--svara-coral-soft)", color: "#c1604a" }}>
+            <Flame className="w-4 h-4" />
+          </span>
+          <p className="session-complete-stat-label">Streak</p>
+          <p className="session-complete-stat-value">{streak?.currentStreak ?? 1} days</p>
         </div>
       </div>
 
-      <div className="zone-card" style={{ textAlign: "left", marginBottom: 14 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-          <div className="icon-circle" style={{ background: "var(--ink-deep)" }}>
-            <Trophy className="w-4 h-4" style={{ color: "white" }} />
-          </div>
+      <div className="session-complete-milestone-card">
+        <div className="session-complete-milestone-head">
+          <span className="session-complete-milestone-icon">
+            <Trophy className="w-4 h-4" />
+          </span>
           <div>
-            <p className="eyebrow-label" style={{ margin: 0 }}>
-              {justHitMilestone ? "Milestone unlocked" : "Next milestone"}
+            <p className="session-complete-milestone-eyebrow">
+              {newBadge ? "Milestone unlocked" : "Today's results"}
             </p>
-            <p style={{ margin: 0, fontWeight: 700 }}>
-              {justHitMilestone ? `${justHitMilestone}-Day Streak` : milestone ? `${milestone.target}-Day Streak` : "All streak badges earned"}
+            <p className="session-complete-milestone-title">
+              {newBadge ? `${newBadge}-Day Streak` : "Session recap"}
             </p>
           </div>
         </div>
-        {recap && recap.avgAccuracy !== null && (
+
+        {recap && recap.avgAccuracy !== null ? (
           <>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
+            <div className="session-complete-accuracy-row">
               <span>Session Accuracy</span>
               <strong>{recap.avgAccuracy}%</strong>
             </div>
-            <div className="mini-progress-track" style={{ background: "#e3dfd6" }}>
-              <div className="mini-progress-fill" style={{ background: "var(--ink-deep)", width: `${recap.avgAccuracy}%` }} />
+            <div className="home-v2-milestone-track">
+              <div className="home-v2-milestone-fill" style={{ width: `${recap.avgAccuracy}%` }} />
             </div>
           </>
+        ) : (
+          <p className="session-complete-quote">Recording saved — no scored items this session.</p>
         )}
+        <p className="session-complete-quote">
+          {recap ? `${recap.itemsPracticed} item${recap.itemsPracticed === 1 ? "" : "s"} practiced today.` : ""}
+        </p>
       </div>
 
-      <p className="eyebrow-label" style={{ textAlign: "left", margin: "0 0 8px" }}>What's next</p>
-      <button className="help-contact-row" onClick={onGoToProgress}>
-        <div className="icon-circle" style={{ background: "var(--svara-emerald-soft)" }}>
-          <TrendingUp className="w-4 h-4" style={{ color: "var(--ink-deep)" }} />
-        </div>
-        <div style={{ flex: 1 }}>
-          <p style={{ margin: 0, fontWeight: 600, fontSize: 14 }}>View Progress Report</p>
-          <p className="exercise-sub" style={{ margin: 0 }}>Check your weekly trends</p>
-        </div>
-        <ChevronRight className="w-4 h-4" style={{ color: "#9a968d" }} />
+      <p className="session-complete-next-label">What's next</p>
+      <button className="session-complete-next-row" onClick={onGoToProgress}>
+        <span className="session-complete-next-icon">
+          <TrendingUp className="w-4 h-4" />
+        </span>
+        <span style={{ flex: 1, textAlign: "left" }}>
+          <span className="session-complete-next-title">View Progress Report</span>
+          <span className="session-complete-next-sub">Check your weekly trends</span>
+        </span>
+        <ArrowRight className="w-4 h-4" style={{ color: "#9a968d" }} />
       </button>
-      {onGoToLibrary && (
-        <button className="help-contact-row" onClick={onGoToLibrary}>
-          <div className="icon-circle" style={{ background: "var(--svara-sky-soft)" }}>
-            <Sparkles className="w-4 h-4" style={{ color: "#2f7bb0" }} />
-          </div>
-          <div style={{ flex: 1 }}>
-            <p style={{ margin: 0, fontWeight: 600, fontSize: 14 }}>Explore Library</p>
-            <p className="exercise-sub" style={{ margin: 0 }}>More tools and games</p>
-          </div>
-          <ChevronRight className="w-4 h-4" style={{ color: "#9a968d" }} />
-        </button>
-      )}
+      <button
+        className="session-complete-next-row"
+        onClick={() => (onGoToSpeechMirror ? onGoToSpeechMirror() : onGoToMoreTools?.())}
+      >
+        <span className="session-complete-next-icon">
+          <Sparkles className="w-4 h-4" />
+        </span>
+        <span style={{ flex: 1, textAlign: "left" }}>
+          <span className="session-complete-next-title">Speech Mirror</span>
+          <span className="session-complete-next-sub">Practice visual placement</span>
+        </span>
+        <ArrowRight className="w-4 h-4" style={{ color: "#9a968d" }} />
+      </button>
 
-      <button className="btn-pill btn-pill-primary" style={{ marginTop: 14 }} onClick={onGoHome}>
-        <CheckCircle2 className="w-4 h-4" /> Done for today
+      <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 18 }} onClick={onGoHome}>
+        Done for today
       </button>
+      <button className="session-complete-explore" onClick={onGoToMoreTools}>
+        Explore Library <ArrowRight className="w-3.5 h-3.5" />
+      </button>
+
+      <MoodCheckSheet
+        open={showEveningMood}
+        when="evening"
+        onAnswer={(value) => {
+          setShowEveningMood(false);
+          saveRating("post", value);
+        }}
+      />
     </div>
   );
 }
