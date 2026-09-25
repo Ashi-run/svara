@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import WordFeedbackCard from "../../components/WordFeedbackCard";
+import AsrStatus from "../../components/AsrStatus";
 import { api } from "../../lib/api";
 
 /**
@@ -55,6 +56,7 @@ export default function WordPracticeCore({
   autoStopSilenceMs = 1300,
   autoAdvanceMs = null,
   zone = null,
+  fastModel = false,
 }) {
   const [analysis, setAnalysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
@@ -91,7 +93,12 @@ export default function WordPracticeCore({
     setAnalyzing(true);
     setAnalyzeError(null);
     api
-      .analyzeRecording({ patientId, promptText: target.text, blob: recorder.blobRef.current })
+      .analyzeRecording({
+        patientId,
+        promptText: target.text,
+        blob: recorder.blobRef.current,
+        mode: fastModel ? "fast" : undefined,
+      })
       .then((result) => {
         if (cancelled) return;
         setAnalysis(result);
@@ -100,7 +107,10 @@ export default function WordPracticeCore({
       .catch((err) => {
         if (cancelled) return;
         if (retryCountRef.current < 1) {
-          // Retry automatically once before asking the user to repeat.
+          // Retry automatically once before asking the user to repeat -
+          // this re-records rather than resending the same blob, since a
+          // failed request (dropped tunnel connection, timeout) can't
+          // usually be resent cheaply once the response has already errored.
           retryCountRef.current += 1;
           setAnalyzing(false);
           setAutoRetrying(true);
@@ -119,6 +129,17 @@ export default function WordPracticeCore({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recorder.status]);
+
+  // Manual retry after the one automatic retry has already been used up -
+  // this is the "friendly error/retry" the person taps themselves, for
+  // when the auto-retry also failed (e.g. the tunnel genuinely dropped).
+  // Re-recording (not resending the same blob) mirrors the auto-retry path.
+  const handleManualRetry = () => {
+    setAnalyzeError(null);
+    retryCountRef.current = 0;
+    recorder.reset();
+    setTimeout(() => recorder.start(), 300);
+  };
 
   useEffect(() => () => clearTimeout(retryTimerRef.current), []);
 
@@ -146,31 +167,30 @@ export default function WordPracticeCore({
           ← {backLabel}
         </button>
       )}
-      <h2 className="display-heading" style={{ fontSize: 18 }}>{title}</h2>
+      <h2 className="session-header-title" style={{ fontSize: 19, marginBottom: 14 }}>
+        {title}
+      </h2>
 
-      <div className="sentence-card zone-card">
-        <span className="sentence-label">{subtitle}</span>
-        <p className="sentence-text">{target.text}</p>
+      <div className="step-stage-card">
+        <div className="sentence-card zone-card" style={{ boxShadow: "none", margin: 0 }}>
+          <span className="sentence-label">{subtitle}</span>
+          <p className="sentence-text">{target.text}</p>
+        </div>
+
+        <ProfessionalRecorder recorder={recorder} autoStop={autoStop} autoStopSilenceMs={autoStopSilenceMs} />
+
+        {analyze && autoRetrying && (
+          <div className="asr-status-row">
+            <span className="asr-spinner" role="status" aria-label="Retrying" />
+            <p className="exercise-sub">That didn't come through — trying once more…</p>
+          </div>
+        )}
+        <AsrStatus analyzing={analyze && analyzing && !autoRetrying} label="Listening…" />
+        {analyze && analysis && !analyzing && <WordFeedbackCard target={target.text} analysis={analysis} />}
+        {analyze && analyzeError && !analyzing && !autoRetrying && (
+          <AsrStatus error={`${analyzeError} You can still continue, or try again.`} onRetry={handleManualRetry} />
+        )}
       </div>
-
-      <ProfessionalRecorder recorder={recorder} autoStop={autoStop} autoStopSilenceMs={autoStopSilenceMs} />
-
-      {analyze && autoRetrying && (
-        <p className="exercise-sub" style={{ textAlign: "center" }}>
-          That didn't come through — trying once more…
-        </p>
-      )}
-      {analyze && analyzing && !autoRetrying && (
-        <p className="exercise-sub" style={{ textAlign: "center" }}>
-          Listening…
-        </p>
-      )}
-      {analyze && analysis && !analyzing && <WordFeedbackCard target={target.text} analysis={analysis} />}
-      {analyze && analyzeError && !analyzing && !autoRetrying && (
-        <p className="exercise-sub" style={{ textAlign: "center" }}>
-          {analyzeError} You can still continue.
-        </p>
-      )}
 
       {recorder.status === "recorded" && recorder.audioURL && onDone && !analyzing && !autoRetrying && (
         <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 8 }} onClick={handleDone}>
