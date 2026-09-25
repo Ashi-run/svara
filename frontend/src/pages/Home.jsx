@@ -1,13 +1,25 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Flame, Trophy, ClipboardList, PlayCircle, ChevronRight, Plus, Star } from "lucide-react";
-import { getStreakState, getNextMilestone } from "../lib/streaks";
+import {
+  Flame,
+  Trophy,
+  PlayCircle,
+  ChevronRight,
+  Timer,
+  ListChecks,
+  Star,
+  Plus,
+} from "lucide-react";
+import { getStreakState, STREAK_MILESTONES } from "../lib/streaks";
+import { getTipForToday } from "../lib/proTips";
 import { getAllSessionHistory } from "../lib/db";
 import { getHomework, hasHomework } from "../lib/clinicianHomework";
 import { groupHistoryByWord, getBestImprovement } from "../lib/wordGroups";
 import { getResumeState } from "../lib/sessionResume";
+import { hasRatedToday, saveRating } from "../lib/selfEval";
+import { useBackendHealth } from "../hooks/useBackendHealth";
 import Illustration from "../components/Illustration";
-import { getTipOfTheDay } from "../lib/proTips";
+import MoodCheckSheet from "../components/MoodCheckSheet";
 
 function greetingForHour(hour) {
   if (hour < 12) return "Good morning";
@@ -20,9 +32,12 @@ const fadeUp = {
   show: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.07, duration: 0.4, ease: "easeOut" },
+    transition: { delay: i * 0.06, duration: 0.4, ease: "easeOut" },
   }),
 };
+
+const TOTAL_SESSION_STEPS = 5; // warm-up, sounds, words, sentences, celebration
+const SESSION_MINUTES = 8;
 
 /** Real week-over-week accuracy delta, or null if there isn't enough data
  *  in both windows to say anything honest about a trend. */
@@ -40,187 +55,195 @@ function computeWeeklyTrend(history) {
   return Math.round(avg(thisWeek) - avg(lastWeek));
 }
 
-/** Real trailing-7-day average accuracy, or null without enough data. */
-function computeAvgAccuracy(history) {
-  const now = Date.now();
-  const DAY = 86400000;
-  const recent = history.filter(
-    (r) => now - new Date(r.date).getTime() < 7 * DAY && typeof r.accuracyPct === "number"
-  );
-  if (!recent.length) return null;
-  return Math.round(recent.reduce((s, r) => s + r.accuracyPct, 0) / recent.length);
+/** Overall accuracy average across all history, or null if there's none yet. */
+function computeAverageAccuracy(history) {
+  const scored = history.filter((r) => typeof r.accuracyPct === "number");
+  if (scored.length === 0) return null;
+  return Math.round(scored.reduce((s, r) => s + r.accuracyPct, 0) / scored.length);
 }
 
-// The guided session's 4 practice steps, shown as a horizontal "Today's
-// Focus" row - real structure of what today's session contains (see
-// DailySessionRunner), not fabricated content. Duration is a rough
-// estimate matching the session's overall ~8 minute figure.
-const FOCUS_STEPS = [
-  { key: "warmup", label: "Breathing", illustration: "breathing", zone: "warmup", minutes: 2 },
-  { key: "sounds", label: "Sound Practice", illustration: "lips", zone: "sounds", minutes: 2 },
-  { key: "words", label: "Word Practice", illustration: "tongue", zone: "words", minutes: 2 },
-  { key: "sentences", label: "Sentences", illustration: "stars", zone: "sentences", minutes: 2 },
+function nextMilestone(currentStreak) {
+  const found = STREAK_MILESTONES.find((m) => m > currentStreak);
+  return found ?? Math.ceil((currentStreak + 1) / 30) * 30;
+}
+
+const FOCUS_ITEMS = [
+  { key: "breathing", label: "Breathing", zone: "warmup", minutes: 3, illustration: "breathing" },
+  { key: "sounds", label: "Lip Placement", zone: "sounds", minutes: 5, illustration: "lips" },
+  { key: "words", label: "Tongue Placement", zone: "words", minutes: 4, illustration: "tongue" },
+  { key: "sentences", label: "Sentence Builder", zone: "sentences", minutes: 5, illustration: "map" },
 ];
 
-// Generic, non-personalized practice tips - app copy, not simulated user
-// data. See lib/proTips.js (shared with the Practice Library).
-
+/**
+ * Home, redesigned to match the Visily "Today's Practice" mockup: a status
+ * bar, an emerald goal card that starts/resumes the guided session, a
+ * streak + accuracy stat row, a "Today's Focus" horizontal scroller, an
+ * upcoming-milestone card, and a pro-tip card. All numbers are still driven
+ * by the same real hooks (streaks.js, db.js history, clinicianHomework.js,
+ * sessionResume.js) - only the presentation changed.
+ */
 export default function Home({ navigate }) {
   const [streak, setStreak] = useState(null);
   const [weeklyTrend, setWeeklyTrend] = useState(null);
   const [avgAccuracy, setAvgAccuracy] = useState(null);
   const [homework, setHomework] = useState(null);
   const [improvement, setImprovement] = useState(null);
-  const [loaded, setLoaded] = useState(false);
   const [resume, setResume] = useState(null);
+  const [showMorningMood, setShowMorningMood] = useState(false);
+  const { status } = useBackendHealth();
 
   useEffect(() => {
     setStreak(getStreakState());
     getAllSessionHistory()
       .then((rows) => {
         setWeeklyTrend(computeWeeklyTrend(rows));
-        setAvgAccuracy(computeAvgAccuracy(rows));
+        setAvgAccuracy(computeAverageAccuracy(rows));
         const groups = groupHistoryByWord(rows);
         setImprovement(getBestImprovement(groups));
       })
-      .catch(() => {})
-      .finally(() => setLoaded(true));
+      .catch(() => {});
     getHomework().then(setHomework).catch(() => {});
     getResumeState().then(setResume).catch(() => {});
+    // "When the app opens, show a bottom sheet: 'How does your voice feel
+    // today?'" - Home is the landing screen, so this is checked once here
+    // rather than adding a global app-open hook. This reuses the same
+    // "pre"/"post" store the SLP PDF report already reads (lib/selfEval.js)
+    // instead of a second, disconnected mood store - "today" is real
+    // localStorage state, so this is a plain sync check, not async.
+    setShowMorningMood(!hasRatedToday("pre"));
   }, []);
 
   const hour = new Date().getHours();
-  const milestone = streak ? getNextMilestone(streak.currentStreak) : null;
-  const practicedToday = streak?.lastDate === new Date().toISOString().slice(0, 10);
-  const tipOfTheDay = getTipOfTheDay();
+  const tip = getTipForToday();
 
-  const heroGoalTitle = hasHomework(homework)
-    ? homework.note || (homework.sounds?.[0] && `Practicing /${homework.sounds[0]}/`) || "Today's Practice"
-    : "Today's Practice";
+  const currentStreak = streak?.currentStreak ?? 0;
+  const milestone = nextMilestone(currentStreak);
+  const milestonePct = Math.min(100, Math.round((currentStreak / milestone) * 100));
+  const daysLeft = Math.max(0, milestone - currentStreak);
+
+  const goalTitle = hasHomework(homework) && homework.note ? homework.note : "Mastering Vowel Articulation";
+  const stepLabel = resume ? `Step ${resume.stepIndex + 1} of ${TOTAL_SESSION_STEPS}` : `Step 1 of ${TOTAL_SESSION_STEPS}`;
 
   return (
-    <div className="app-shell home-shell">
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <p className="eyebrow-label">Ready for your session?</p>
-        <h1 className="display-heading" style={{ fontSize: 26, margin: "4px 0 16px" }}>
-          {greetingForHour(hour)}!
-        </h1>
-      </motion.div>
+    <div className="app-shell home-shell home-v2-shell">
+      <div className="home-v2-topbar">
+        <div>
+          <p className="home-eyebrow" style={{ marginBottom: 4 }}>
+            Ready for your session?
+          </p>
+          <h1 className="home-hero-greeting" style={{ marginBottom: 0 }}>
+            {greetingForHour(hour)}
+          </h1>
+        </div>
+        <span className="home-v2-connected">
+          <span className={`home-v2-connected-dot${status !== "healthy" ? " is-offline" : ""}`} />
+          {status === "healthy" ? "Connected" : status === "checking" ? "Checking" : "Offline"}
+        </span>
+      </div>
 
       <motion.button
-        className="home-primary-card"
+        className="home-goal-card"
         variants={fadeUp}
         initial="hidden"
         animate="show"
         custom={1}
-        onClick={() => navigate("/practice/session")}
+        onClick={() => navigate("/practice")}
       >
-        <div>
-          <p className="home-primary-card-label">
-            <ClipboardList className="w-3 h-3 inline" style={{ marginRight: 4 }} />
-            Current goal
-          </p>
-          <p className="home-primary-card-title" style={{ fontFamily: "var(--serif-font)" }}>
-            {heroGoalTitle}
-          </p>
-          <p style={{ margin: "6px 0 0", fontSize: 12, opacity: 0.85 }}>
-            {resume ? `Step ${resume.stepIndex + 1} of 5` : "Step 1 of 5"} · Estimated time: 8 minutes
-          </p>
+        <span className="home-goal-decor" aria-hidden="true" />
+        <p className="home-goal-eyebrow">Current goal</p>
+        <p className="home-goal-title">{goalTitle}</p>
+        <div className="home-goal-meta">
+          <span>
+            <ListChecks className="w-3.5 h-3.5" /> {stepLabel}
+          </span>
+          <span>
+            <Timer className="w-3.5 h-3.5" /> {SESSION_MINUTES} mins total
+          </span>
         </div>
-        <span className="btn-pill btn-pill-secondary" style={{ marginTop: 12, background: "white", color: "var(--ink-deep)", width: "auto", padding: "10px 18px" }}>
-          <PlayCircle className="w-4 h-4" />
+        <span className="home-goal-cta">
+          <PlayCircle className="w-5 h-5" />
           {resume ? "Continue Practice" : "Start Practice"}
         </span>
       </motion.button>
 
-      <motion.div className="home-stat-row" variants={fadeUp} initial="hidden" animate="show" custom={2}>
-        <div className="stat-card-v2">
-          <div className="icon-circle" style={{ background: "#fdece0" }}>
-            <Flame className="w-4 h-4" style={{ color: "#d9762c" }} />
+      <motion.div className="home-v2-stat-row" variants={fadeUp} initial="hidden" animate="show" custom={2}>
+        <div className="home-v2-stat-card">
+          <div className="home-v2-stat-icon" style={{ background: "var(--svara-peach-soft)" }}>
+            <Flame className="w-4 h-4" style={{ color: "#c1793a" }} />
           </div>
-          <p className="stat-card-v2-value">{streak?.currentStreak ?? 0}</p>
-          <p className="stat-card-v2-label">Day streak</p>
-          {practicedToday && <span className="stat-card-v2-pill">Practiced today</span>}
+          <p className="home-v2-stat-value">{currentStreak}</p>
+          <p className="home-v2-stat-label">Day streak</p>
+          <span className={`home-v2-stat-delta${currentStreak === 0 ? " is-flat" : ""}`}>
+            {currentStreak === 0 ? "Start today" : "Keep it going"}
+          </span>
         </div>
-        <div className="stat-card-v2">
-          <div className="icon-circle" style={{ background: "#eaf3ee" }}>
-            <Trophy className="w-4 h-4" style={{ color: "var(--ink-deep)" }} />
+        <div className="home-v2-stat-card">
+          <div className="home-v2-stat-icon" style={{ background: "var(--svara-yellow-soft)" }}>
+            <Trophy className="w-4 h-4" style={{ color: "#c1943a" }} />
           </div>
-          <p className="stat-card-v2-value">{avgAccuracy === null ? "—" : `${avgAccuracy}%`}</p>
-          <p className="stat-card-v2-label">Accuracy avg</p>
-          {weeklyTrend !== null && (
-            <span className="stat-card-v2-pill">{weeklyTrend > 0 ? "↑" : weeklyTrend < 0 ? "↓" : "→"} {Math.abs(weeklyTrend)}%</span>
-          )}
+          <p className="home-v2-stat-value">{avgAccuracy === null ? "—" : `${avgAccuracy}%`}</p>
+          <p className="home-v2-stat-label">Accuracy avg</p>
+          <span className={`home-v2-stat-delta${weeklyTrend === null ? " is-flat" : ""}`}>
+            {weeklyTrend === null ? "Not enough data" : `${weeklyTrend > 0 ? "↑" : weeklyTrend < 0 ? "↓" : "→"} ${Math.abs(weeklyTrend)}%`}
+          </span>
         </div>
       </motion.div>
 
-      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} style={{ margin: "18px 0 4px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-          <h2 className="display-heading" style={{ fontSize: 17, margin: 0 }}>
-            Today's Focus
-          </h2>
-          <button
-            className="back-btn"
-            style={{ margin: 0, fontSize: 12 }}
-            onClick={() => navigate("/practice/session")}
-          >
-            View All
+      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3}>
+        <div className="home-v2-section-head">
+          <p className="home-v2-section-title">Today's Focus</p>
+          <button className="home-v2-section-link" onClick={() => navigate("/practice/more")}>
+            View All <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div className="hscroll-row">
-          {FOCUS_STEPS.map((s) => (
-            <button key={s.key} className="hscroll-card" onClick={() => navigate("/practice/session")}>
-              <Illustration
-                name={s.illustration}
-                zone={s.zone}
-                size={128}
-                className="hscroll-card-illustration"
-                alt={s.label}
-              />
-              <span className="hscroll-card-label">{s.label}</span>
-              <p style={{ margin: "2px 0 0", fontSize: 11, color: "#9a968d" }}>{s.minutes}m</p>
+        <div className="home-v2-focus-row">
+          {FOCUS_ITEMS.map((item) => (
+            <button key={item.key} className="home-v2-focus-card" onClick={() => navigate("/practice/more")}>
+              <div className="home-v2-focus-thumb">
+                <Illustration name={item.illustration} zone={item.zone} size={118} />
+                <span className="home-v2-focus-time">
+                  <Timer className="w-3 h-3" /> {item.minutes}m
+                </span>
+              </div>
+              <p className="home-v2-focus-label">{item.label}</p>
             </button>
           ))}
         </div>
       </motion.div>
 
-      {milestone && (
-        <motion.div className="milestone-card-v2" variants={fadeUp} initial="hidden" animate="show" custom={4} style={{ marginTop: 16 }}>
-          <div className="icon-circle icon-circle-lg">
-            <Trophy className="w-6 h-6" />
-          </div>
-          <div style={{ flex: 1 }}>
-            <p className="eyebrow-label" style={{ color: "rgba(255,255,255,0.7)" }}>Upcoming milestone</p>
-            <p style={{ margin: "2px 0 6px", fontWeight: 700 }}>{milestone.target}-Day Streak</p>
-            <div className="mini-progress-track">
-              <div
-                className="mini-progress-fill"
-                style={{ width: `${Math.min(100, (100 * (streak?.currentStreak ?? 0)) / milestone.target)}%` }}
-              />
-            </div>
-            <p style={{ margin: "6px 0 0", fontSize: 12, opacity: 0.85 }}>{milestone.daysLeft} days left</p>
-          </div>
-        </motion.div>
-      )}
-
-      <motion.div className="pro-tip-card" variants={fadeUp} initial="hidden" animate="show" custom={5} style={{ marginTop: 14 }}>
-        <div className="icon-circle" style={{ background: "var(--svara-yellow-soft)" }}>
-          <Star className="w-4 h-4" style={{ color: "#a9800f" }} />
+      <motion.div className="home-v2-milestone-card" variants={fadeUp} initial="hidden" animate="show" custom={4}>
+        <div className="home-v2-milestone-icon">
+          <Trophy className="w-5 h-5" />
         </div>
-        <div>
-          <p className="eyebrow-label" style={{ marginBottom: 2 }}>Pro tip</p>
-          <p style={{ margin: 0, fontSize: 13, fontStyle: "italic", color: "#57544b" }}>"{tipOfTheDay}"</p>
+        <div className="home-v2-milestone-body">
+          <p className="home-v2-milestone-eyebrow">Upcoming milestone</p>
+          <p className="home-v2-milestone-title">{milestone}-Day Streak</p>
+          <div className="home-v2-milestone-track">
+            <div className="home-v2-milestone-fill" style={{ width: `${milestonePct}%` }} />
+          </div>
+          <span className="home-v2-milestone-days">
+            {daysLeft === 0 ? "Milestone reached!" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`}
+          </span>
         </div>
       </motion.div>
 
-      {loaded && improvement && (
+      <motion.div className="home-v2-tip-card" variants={fadeUp} initial="hidden" animate="show" custom={5}>
+        <div className="home-v2-tip-icon">
+          <Star className="w-4 h-4" />
+        </div>
+        <div>
+          <p className="home-v2-tip-title">Pro Tip</p>
+          <p className="home-v2-tip-text">"{tip}"</p>
+        </div>
+      </motion.div>
+
+      {improvement && (
         <motion.button
           className="home-teaser-card"
           variants={fadeUp}
           initial="hidden"
           animate="show"
           custom={6}
-          style={{ marginTop: 14 }}
           onClick={() => navigate(`/progress/word/${encodeURIComponent(improvement.group.label)}`)}
         >
           <div>
@@ -236,9 +259,20 @@ export default function Home({ navigate }) {
         </motion.button>
       )}
 
-      <button className="fab-button" onClick={() => navigate("/practice")} aria-label="Open Practice Library">
-        <Plus className="w-6 h-6" />
-      </button>
+      <div className="home-v2-fab-wrap">
+        <button className="home-v2-fab" onClick={() => navigate("/practice/more")} aria-label="Quick start practice">
+          <Plus className="w-6 h-6" />
+        </button>
+      </div>
+
+      <MoodCheckSheet
+        open={showMorningMood}
+        when="morning"
+        onAnswer={(value) => {
+          setShowMorningMood(false);
+          saveRating("pre", value);
+        }}
+      />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Stethoscope, Users, TrendingUp, AlertTriangle } from "lucide-react";
+import { Users, TrendingUp, AlertTriangle } from "lucide-react";
 import {
   BarChart,
   Bar,
@@ -12,6 +12,7 @@ import {
 
 import { getAllSessionHistory } from "../lib/db";
 import ClinicianAssignPanel from "./ClinicianAssignPanel";
+import Illustration from "../components/Illustration";
 
 const fraunces = { fontFamily: "'Fraunces', serif", fontWeight: 500 };
 
@@ -71,9 +72,7 @@ export default function ClinicianView({ navigate }) {
   return (
     <div className="w-full max-w-[720px] mx-auto px-5 py-6 sm:py-8 flex flex-col gap-6">
       <div className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-full bg-[#3E6B64]/10 flex items-center justify-center shrink-0">
-          <Stethoscope className="w-5 h-5 text-[#3E6B64]" />
-        </div>
+        <Illustration name="clinician" zone={null} accentColor="var(--svara-sky)" accentSoft="var(--svara-sky-soft)" size={44} />
         <div>
           <h1 className="text-xl" style={fraunces}>
             Clinician view

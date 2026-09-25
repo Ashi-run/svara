@@ -4,6 +4,7 @@ import { getStreakState } from "../lib/streaks";
 import { getAllSessionHistory } from "../lib/db";
 import { groupHistoryByWord, getBestImprovement } from "../lib/wordGroups";
 import WeeklyPracticeChart from "../components/WeeklyPracticeChart";
+import Illustration from "../components/Illustration";
 
 /**
  * Per the Phase 1 audit: a parent deciding whether practice happens today
@@ -36,8 +37,11 @@ export default function ParentView({ navigate }) {
 
   return (
     <div className="app-shell home-shell">
-      <p className="home-eyebrow">Parent view</p>
-      <h1 className="home-hero-greeting" style={{ marginBottom: 16 }}>
+      <div style={{ display: "flex", justifyContent: "center", marginBottom: 6 }}>
+        <Illustration name="parent" zone={null} accentColor="var(--svara-coral)" accentSoft="var(--svara-coral-soft)" size={72} />
+      </div>
+      <p className="home-eyebrow" style={{ textAlign: "center" }}>Parent view</p>
+      <h1 className="home-hero-greeting" style={{ marginBottom: 16, textAlign: "center" }}>
         Here's how practice is going
       </h1>
 

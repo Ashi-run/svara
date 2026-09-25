@@ -14,8 +14,7 @@ import {
 import { getSetting, getAllSessionHistory } from "../lib/db";
 import { getStreakState } from "../lib/streaks";
 import { getOrCreatePatientId } from "../lib/patientId";
-
-const APP_VERSION = "0.1.0"; // keep in sync with frontend/package.json
+import { APP_VERSION } from "../lib/appInfo";
 
 const BADGE_LABELS = { 3: "3-day streak", 7: "1-week streak", 14: "2-week streak", 30: "1-month streak" };
 

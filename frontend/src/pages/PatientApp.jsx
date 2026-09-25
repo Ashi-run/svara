@@ -9,18 +9,10 @@ import {
   TrendingUp,
   Info,
 } from "lucide-react";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  Tooltip as RTooltip,
-  ResponsiveContainer,
-  CartesianGrid,
-} from "recharts";
 
 import { useRecorder } from "../hooks/useRecorder";
 import ProfessionalRecorder from "../components/ProfessionalRecorder";
+import BarTrendChart from "../components/BarTrendChart";
 import { api } from "../lib/api";
 import { addSessionResult, getSessionHistory } from "../lib/db";
 
@@ -523,27 +515,18 @@ function ProgressScreen({ patientId, onBack, onRecordAnother }) {
             </div>
           )}
           <div className="h-56 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={history} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E3DFD6" />
-                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#9A968D" }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#9A968D" }} />
-                <RTooltip
-                  contentStyle={{
-                    borderRadius: 10,
-                    border: "1px solid #E3DFD6",
-                    fontSize: 12,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="accuracy"
-                  stroke="#3E6B64"
-                  strokeWidth={2.5}
-                  dot={{ r: 4, fill: "#3E6B64" }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            {/* Was a smoothed recharts LineChart (type="monotone") - the
+                same "curved graph implies continuous speech quality"
+                problem flagged elsewhere in the redesign doc, just a
+                second copy of it living inside this legacy sub-screen.
+                BarTrendChart (see components/BarTrendChart.jsx) is the
+                same real-points-only chart already used on the main
+                Progress tab and word detail pages. */}
+            <BarTrendChart
+              data={history.map((h) => ({ label: h.date, value: h.accuracy }))}
+              showAverage
+              height={220}
+            />
           </div>
         </div>
       )}

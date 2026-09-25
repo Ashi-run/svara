@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getAllSessionHistory } from "../lib/db";
 import AttemptCard from "../components/AttemptCard";
-import AccuracyTrendChart from "../components/AccuracyTrendChart";
+import BarTrendChart from "../components/BarTrendChart";
 
 function normalizeWord(text) {
   return (text || "").trim().toLowerCase();
@@ -52,7 +52,13 @@ export default function WordDetailPage({ word, onBack }) {
         <>
           {scored.length >= 2 && (
             <div style={{ margin: "8px 0 16px" }}>
-              <AccuracyTrendChart points={scored} />
+              <BarTrendChart
+                data={scored.map((v, i) => ({
+                  label: i === 0 ? "1st" : i === scored.length - 1 ? "Latest" : `${i + 1}`,
+                  value: v,
+                }))}
+                showAverage
+              />
             </div>
           )}
 
