@@ -22,7 +22,11 @@ export default function SessionProgressBar({ stepIndex }) {
       </p>
       <div className="session-progress-labels">
         {STEP_LABELS.map((label, i) => (
-          <span key={label} className={i === stepIndex ? "session-progress-label-active" : ""}>
+          <span
+            key={label}
+            data-seg={i}
+            className={i === stepIndex ? "session-progress-label-active" : ""}
+          >
             {label}
           </span>
         ))}
