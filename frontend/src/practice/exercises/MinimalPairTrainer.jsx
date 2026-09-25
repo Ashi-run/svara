@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
+import Illustration from "../../components/Illustration";
+import AsrStatus from "../../components/AsrStatus";
 import { useRecorder } from "../../hooks/useRecorder";
 import { api } from "../../lib/api";
 import { closerMatch } from "../../lib/textDistance";
@@ -9,6 +11,17 @@ import { markPracticeToday } from "../../lib/streaks";
 import minimalPairs from "../../data/minimalPairs.json";
 
 const ROUND_LENGTH = 6;
+
+// This screen had no illustration of any kind before - just a plain
+// "Contrast: p / b (voicing)" caption. Each of the three contrast
+// *families* in minimalPairs.json (voicing / place / nasal-oral) gets its
+// own distinct icon (see components/Illustration.jsx) rather than every
+// pair looking identical.
+function contrastIllustration(contrast) {
+  if (/nasal/i.test(contrast)) return "nasaloral";
+  if (/place/i.test(contrast)) return "place";
+  return "voicing";
+}
 
 function pickRound() {
   const shuffled = [...minimalPairs].sort(() => Math.random() - 0.5);
@@ -32,6 +45,11 @@ export default function MinimalPairTrainer({ onBack }) {
   const [patientId, setPatientId] = useState(null);
   const [result, setResult] = useState(null); // { correct, detected } | null
   const [analyzing, setAnalyzing] = useState(false);
+  // Distinct from "ASR couldn't confidently tell" (result.correct === null,
+  // a real content-level outcome) - this is a genuine network/backend
+  // failure, which needs its own message + retry rather than being folded
+  // into "couldn't tell that time."
+  const [netError, setNetError] = useState(null);
   const [scores, setScores] = useState([]); // booleans, one per completed trial
   const recorder = useRecorder();
 
@@ -46,6 +64,7 @@ export default function MinimalPairTrainer({ onBack }) {
     if (recorder.status !== "recorded" || !recorder.blobRef.current || done) return;
     let cancelled = false;
     setAnalyzing(true);
+    setNetError(null);
     api
       .analyzeRecording({ patientId, promptText: current.target, blob: recorder.blobRef.current })
       .then((res) => {
@@ -69,13 +88,18 @@ export default function MinimalPairTrainer({ onBack }) {
           audioBlob: recorder.blobRef.current,
         }).catch(() => {});
       })
-      .catch(() => !cancelled && setResult({ correct: null, detected: null, recognizedText: null }))
+      .catch((err) => !cancelled && setNetError(err.message || "Couldn't reach the backend."))
       .finally(() => !cancelled && setAnalyzing(false));
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recorder.status]);
+
+  const retryAfterNetError = () => {
+    setNetError(null);
+    recorder.reset();
+  };
 
   const next = () => {
     if (result) setScores((s) => [...s, result.correct === true]);
@@ -124,6 +148,18 @@ export default function MinimalPairTrainer({ onBack }) {
         {index + 1} of {round.length} · Contrast: {current.contrast}
       </p>
 
+      <div className="step-instruction-card">
+        <span className="step-instruction-icon">
+          <Illustration name={contrastIllustration(current.contrast)} zone="sounds" size={36} />
+        </span>
+        <div>
+          <p className="step-instruction-title">{current.contrast}</p>
+          <p className="step-instruction-body">
+            Listen for the difference, then say the highlighted word clearly.
+          </p>
+        </div>
+      </div>
+
       <div className="minimal-pair-row">
         <div className={`minimal-pair-word${current.target === current.a ? " minimal-pair-word-target" : ""}`}>
           {current.a}
@@ -138,21 +174,17 @@ export default function MinimalPairTrainer({ onBack }) {
 
       <ProfessionalRecorder recorder={recorder} showSpectrogram={false} />
 
-      {analyzing && (
-        <p className="exercise-sub" style={{ textAlign: "center" }}>
-          Listening…
-        </p>
-      )}
+      <AsrStatus analyzing={analyzing} label="Listening…" />
+      {netError && !analyzing && <AsrStatus error={netError} onRetry={retryAfterNetError} />}
       {result && !analyzing && (
         <div className={`session-feedback${result.correct === false ? " session-feedback-retry" : ""}`}>
           {result.correct === true && `Nice - that was clearly "${current.target}."`}
           {result.correct === false &&
             `That sounded more like "${result.detected}." Try again, focusing on the ${current.contrast} sound.`}
-          {result.correct === null && "Couldn't quite tell that time - want to try again?"}
         </div>
       )}
 
-      {recorder.status === "recorded" && !analyzing && (
+      {recorder.status === "recorded" && !analyzing && !netError && (
         <button className="recorder-btn recorder-btn-primary" style={{ marginTop: 8 }} onClick={next}>
           {index + 1 < round.length ? "Next" : "Finish round"}
         </button>

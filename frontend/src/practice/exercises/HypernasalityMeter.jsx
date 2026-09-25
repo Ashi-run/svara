@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createNasalityAnalyser } from "../../lib/nasalanceProxy";
+import Illustration from "../../components/Illustration";
 
 export default function HypernasalityMeter({ onBack }) {
   const [level, setLevel] = useState(0);
@@ -71,7 +72,10 @@ export default function HypernasalityMeter({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Nasal Resonance Indicator</h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 2 }}>
+        <Illustration name="hypernasal" zone={null} accentColor="var(--svara-sky)" accentSoft="var(--svara-sky-soft)" size={36} />
+        <h2 style={{ margin: 0 }}>Nasal Resonance Indicator</h2>
+      </div>
 
       <div className="disclaimer-box">
         <strong>Not intended for diagnosis.</strong> A single phone microphone can't reliably

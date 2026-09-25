@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getDeck, addWord, removeWord } from "../../lib/customDeck";
 import { useRecorder } from "../../hooks/useRecorder";
 import WordPracticeCore from "../session/WordPracticeCore";
+import Illustration from "../../components/Illustration";
 import { markPracticeToday } from "../../lib/streaks";
 import practiceDecks from "../../data/practiceDecks.json";
 
@@ -115,7 +116,10 @@ export default function DeckBuilder({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Custom Practice Deck</h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 2 }}>
+        <Illustration name="builder" zone={null} accentColor="var(--svara-lavender)" accentSoft="var(--svara-lavender-soft)" size={36} />
+        <h2 style={{ margin: 0 }}>Custom Practice Deck</h2>
+      </div>
       <p className="exercise-sub">
         Add everyday words, family names, or school vocabulary this patient struggles with —
         type your own, or browse the curated word bank below.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { generateWeeklyReport } from "../../lib/pdfReport";
+import Illustration from "../../components/Illustration";
 
 export default function ReportExport({ onBack }) {
   const [patientName, setPatientName] = useState("");
@@ -25,8 +26,11 @@ export default function ReportExport({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>SLP Progress Report</h2>
-      <p className="exercise-sub">
+      <div style={{ display: "flex", justifyContent: "center", margin: "4px 0 8px" }}>
+        <Illustration name="report" zone={null} accentColor="#4e9678" accentSoft="var(--svara-mint-soft)" size={72} />
+      </div>
+      <h2 style={{ textAlign: "center" }}>SLP Progress Report</h2>
+      <p className="exercise-sub" style={{ textAlign: "center" }}>
         Export a weekly summary PDF to share with your Speech-Language Pathologist.
       </p>
 

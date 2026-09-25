@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { markPracticeToday } from "../../lib/streaks";
+import Illustration from "../../components/Illustration";
 
 // Typical MPT reference ranges (seconds) — approximate, for context only.
 // Real clinical norms vary by age/sex; this is illustrative, not diagnostic.
@@ -73,7 +74,10 @@ export default function MPTTimer({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Sustained Vowel Timer</h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 2 }}>
+        <Illustration name="breathing" zone="warmup" size={36} />
+        <h2 style={{ margin: 0 }}>Sustained Vowel Timer</h2>
+      </div>
       <p className="exercise-sub">
         Take a deep breath, then hold "Ahhh" for as long as you comfortably can. This measures
         breath support and velopharyngeal closure.

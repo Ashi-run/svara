@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, PlayCircle, Info } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { createVolumeAnalyser } from "../../lib/volumeMeter";
 import Illustration from "../../components/Illustration";
 import ConfettiBurst from "../../components/ConfettiBurst";
 
 const POP_THRESHOLD = 0.9;
 const TARGET_SIZE = 0.75;
-const SUCCESS_ADVANCE_MS = 1500;
+// "Hold the success state visible for 5-6 seconds before auto-continuing,
+// confetti included" - was 1500ms, which barely gave a celebratory feel
+// before yanking the patient into the next step.
+const SUCCESS_ADVANCE_MS = 5500;
 const POP_RETRY_MS = 1400;
 const MAX_POP_RETRIES = 1;
 
@@ -57,7 +60,11 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
         outcomeFiredRef.current = true;
         stop();
         setPhase("success");
-        return next;
+        // Snap exactly to the target line rather than whatever this
+        // frame's overshoot happened to be ("the balloon should stop
+        // exactly at the target line") - `next` can be a hair past
+        // TARGET_SIZE depending on the frame it crossed the threshold on.
+        return TARGET_SIZE;
       }
       return next;
     });
@@ -124,7 +131,7 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
       {success && <ConfettiBurst count={16} />}
       <div className="target-line" style={{ bottom: `${20 + TARGET_SIZE * 90}px` }} />
       <div
-        className="balloon"
+        className={`balloon${success ? " balloon-success-bounce" : ""}`}
         style={{
           width: radius * 2,
           height: radius * 2 * 1.15,
@@ -148,45 +155,27 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   if (embedded) {
     return (
       <div data-zone="warmup">
-        <div className="zone-card" style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-          <div className="icon-circle icon-circle-lg" style={{ background: "white" }}>
-            <Illustration name="breathing" zone="warmup" size={40} />
-          </div>
+        <div className="step-instruction-card">
+          <span className="step-instruction-icon">
+            <Illustration name="breathing" zone="warmup" size={36} />
+          </span>
           <div>
-            <h2 className="display-heading" style={{ margin: 0, fontSize: 17 }}>Deep Breathing</h2>
-            <p className="exercise-sub" style={{ margin: "2px 0 0" }}>
-              Say "Ahhh" with steady volume to inflate the balloon.
+            <p className="step-instruction-title">Deep Breathing</p>
+            <p className="step-instruction-body">
+              Say "Ahhh" with a steady, even breath to inflate the balloon up to the line.
             </p>
           </div>
         </div>
 
-        {micError && <p className="mic-error">{micError}</p>}
-
-        <div className="illustration-frame" data-zone="warmup" style={{ width: "100%", height: 220, marginBottom: 14 }}>
+        <div className="step-stage-card">
+          {micError && <p className="mic-error">{micError}</p>}
           {stage}
         </div>
 
         {phase === "idle" && (
-          <div style={{ textAlign: "center" }}>
-            <button
-              onClick={start}
-              aria-label="Start breathing exercise"
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: "50%",
-                background: "var(--zone-warmup)",
-                border: "3px solid #1c1b18",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-              }}
-            >
-              <PlayCircle className="w-7 h-7" style={{ color: "#1c1b18" }} />
-            </button>
-            <p className="eyebrow-label" style={{ marginTop: 8 }}>Tap to start</p>
-          </div>
+          <button className="recorder-btn recorder-btn-primary" onClick={start}>
+            Tap to start
+          </button>
         )}
         {running && (
           <p className="auto-record-hint">Keep going — it stops itself when you reach the line.</p>
@@ -196,18 +185,6 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
             {success ? "Moving to the next step…" : willRetryPop ? "Starting again…" : "Moving to the next step…"}
           </p>
         )}
-
-        <div className="pro-tip-card" style={{ marginTop: 16 }}>
-          <div className="icon-circle" style={{ background: "var(--svara-yellow-soft)", flexShrink: 0 }}>
-            <Info className="w-4 h-4" style={{ color: "#a9800f" }} />
-          </div>
-          <div>
-            <p className="eyebrow-label" style={{ marginBottom: 2 }}>Practice tip</p>
-            <p style={{ margin: 0, fontSize: 13, color: "#57544b" }}>
-              Try sitting upright — it lets your diaphragm expand fully for a steadier breath.
-            </p>
-          </div>
-        </div>
       </div>
     );
   }

@@ -6,6 +6,8 @@ import { markPracticeToday } from "../../lib/streaks";
 import { getOrCreatePatientId } from "../../lib/patientId";
 import { addSessionResult } from "../../lib/db";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
+import Illustration from "../../components/Illustration";
+import AsrStatus from "../../components/AsrStatus";
 import sentences from "../../mock/sentences.json";
 
 export default function PhonemeReview({ onBack }) {
@@ -70,7 +72,10 @@ export default function PhonemeReview({ onBack }) {
       <button className="back-btn" onClick={onBack}>
         ← Back to Practice
       </button>
-      <h2>Phoneme Error Breakdown</h2>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 2 }}>
+        <Illustration name="detective" zone={null} accentColor="var(--svara-lavender)" accentSoft="var(--svara-lavender-soft)" size={36} />
+        <h2 style={{ margin: 0 }}>Phoneme Error Breakdown</h2>
+      </div>
       <p className="exercise-sub">Say the sentence, then see which sounds need work.</p>
 
       <div className="sentence-card">
@@ -78,15 +83,16 @@ export default function PhonemeReview({ onBack }) {
         <p className="sentence-text">{target}</p>
       </div>
 
-      {analyzeError && <p className="mic-error">{analyzeError}</p>}
+      {analyzeError && <AsrStatus error={analyzeError} onRetry={runAnalysis} />}
 
       {!analysis && recorder.status !== "recorded" && (
         <ProfessionalRecorder recorder={recorder} mediaStreamRef={mediaStreamRef} />
       )}
-      {recorder.status === "recorded" && !analysis && (
-        <button onClick={runAnalysis} disabled={analyzing}>
-          {analyzing ? "Analyzing…" : "Analyze recording"}
-        </button>
+      {recorder.status === "recorded" && !analysis && !analyzeError && (
+        <>
+          <AsrStatus analyzing={analyzing} label="Analyzing your recording…" />
+          {!analyzing && <button onClick={runAnalysis}>Analyze recording</button>}
+        </>
       )}
 
       {analysis && (
