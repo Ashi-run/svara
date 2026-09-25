@@ -1,7 +1,7 @@
-import { Lightbulb } from "lucide-react";
 import { charLevelDiff } from "../lib/charDiff";
 import { getArticulationTip } from "../lib/articulationTips";
 import { getEncouragement } from "../lib/sessionFeedback";
+import Illustration from "./Illustration";
 
 /**
  * Redesign "Word Practice" step spec:
@@ -44,7 +44,14 @@ export default function WordFeedbackCard({ target, analysis }) {
       )}
       {tip && (
         <p className="feedback-tip">
-          <Lightbulb className="w-4 h-4" style={{ flexShrink: 0, marginTop: 1 }} />
+          <Illustration
+            name="mouth-guide"
+            zone={null}
+            accentColor="var(--svara-coral)"
+            accentSoft="var(--svara-coral-soft)"
+            size={28}
+            className="feedback-tip-icon"
+          />
           {tip}
         </p>
       )}
