@@ -14,9 +14,9 @@ import DataCollection from "./pages/DataCollection";
 import ProgressDashboard from "./pages/ProgressDashboard";
 import WordDetailPage from "./pages/WordDetailPage";
 import ClinicianView from "./pages/ClinicianView";
+import Help from "./pages/Help";
 import PracticeHub from "./practice/PracticeHub";
 import DailySessionRunner from "./practice/DailySessionRunner";
-import Help from "./pages/Help";
 import VoiceReconstruction from "./practice/exercises/VoiceReconstruction";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { useViewMode } from "./hooks/useViewMode";
@@ -83,34 +83,28 @@ export default function App() {
   }
 
   // 4. Main app, router-driven
-  // Redesign: Practice tab now lands directly on the tools hub
-  // ("/practice"); the 5-step guided session lives at "/practice/session"
-  // and is reached via the "Today's session" link inside the hub - the
-  // mirror image of the old "More tools" link that used to sit inside the
-  // session runner. Any other "/practice/:id" still resolves an
-  // individual exercise from the hub. "/practice/more" is kept as a
-  // working alias (same hub) for any old links/bookmarks.
+  // "/practice/more" is the demoted flat tool grid (old PracticeHub default);
+  // any other "/practice/:id" still resolves an individual exercise from it.
   const practiceExerciseId =
-    path.startsWith("/practice/") && path !== "/practice/more" && path !== "/practice/session"
-      ? path.slice("/practice/".length)
-      : null;
+    path.startsWith("/practice/") && path !== "/practice/more" ? path.slice("/practice/".length) : null;
 
   const renderPage = () => {
-    if (path === "/practice/session") {
+    if (path === "/practice") {
       return (
         <DailySessionRunner
-          onGoToMoreTools={() => navigate("/practice")}
+          onGoToMoreTools={() => navigate("/practice/more")}
           onGoHome={() => navigate("/home")}
           onGoToProgress={() => navigate("/progress")}
+          onGoToSpeechMirror={() => navigate("/practice/speech-mirror")}
         />
       );
     }
-    if (path === "/practice" || path === "/practice/more" || path.startsWith("/practice/")) {
+    if (path === "/practice/more" || path.startsWith("/practice/")) {
       return (
         <PracticeHub
           activeExercise={practiceExerciseId}
-          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice")}
-          onOpenTodaySession={() => navigate("/practice/session")}
+          onExerciseChange={(id) => navigate(id ? `/practice/${id}` : "/practice/more")}
+          navigate={navigate}
         />
       );
     }
@@ -126,9 +120,7 @@ export default function App() {
           <Home navigate={navigate} />
         );
       case "/reconstruct":
-        return <VoiceReconstruction onBack={() => navigate("/home")} />;
-      case "/help":
-        return <Help />;
+        return <VoiceReconstruction onBack={() => navigate("/home")} navigate={navigate} />;
       case "/progress":
         return <ProgressDashboard navigate={navigate} />;
       case "/profile":
@@ -145,6 +137,8 @@ export default function App() {
         return <DataCollection />;
       case "/clinician":
         return <ClinicianView navigate={navigate} />;
+      case "/help":
+        return <Help navigate={navigate} />;
       default:
         return <Home navigate={navigate} />;
     }
