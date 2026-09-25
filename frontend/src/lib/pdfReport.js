@@ -2,6 +2,15 @@ import jsPDF from "jspdf";
 import { getStreakState } from "./streaks";
 import { getAllRatings } from "./selfEval";
 
+// The mood/fatigue bottom sheet (components/MoodCheckSheet.jsx) can save a
+// real 1-5 rating or the string "skipped" (patient dismissed it without
+// answering) - this renders each honestly rather than printing "skipped/5".
+function formatRating(value) {
+  if (typeof value === "number") return `${value}/5`;
+  if (value === "skipped") return "Skipped";
+  return "—";
+}
+
 /* ============================================================================
    pdfReport.js
    ----------------------------------------------------------------------------
@@ -79,8 +88,8 @@ export function generateWeeklyReport({ patientName = "Patient" } = {}) {
 
   ratings.forEach((r) => {
     doc.text(r.date, margin, y);
-    doc.text(r.pre ? `${r.pre}/5` : "—", margin + 140, y);
-    doc.text(r.post ? `${r.post}/5` : "—", margin + 220, y);
+    doc.text(formatRating(r.pre), margin + 140, y);
+    doc.text(formatRating(r.post), margin + 220, y);
     y += 16;
   });
 

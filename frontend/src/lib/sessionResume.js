@@ -18,8 +18,14 @@ export async function getResumeState() {
   return raw;
 }
 
-export async function saveResumeState(stepIndex) {
-  await setSetting(KEY, { date: todayKey(), stepIndex });
+export async function saveResumeState(stepIndex, startedAt) {
+  // Preserve the original startedAt across steps (only set once, on step 0)
+  // so the Celebration screen can show a real, measured session duration
+  // instead of a static estimate - never overwritten by later steps.
+  const existing = await getSetting(KEY, null);
+  const preservedStart =
+    startedAt ?? (existing && existing.date === todayKey() ? existing.startedAt : Date.now());
+  await setSetting(KEY, { date: todayKey(), stepIndex, startedAt: preservedStart });
 }
 
 export async function clearResumeState() {

@@ -8,7 +8,9 @@
 
 const KEY = "svara.streak";
 const BADGE_MILESTONES = [3, 7, 14, 30];
-export { BADGE_MILESTONES };
+// Exported so screens (e.g. Home's "upcoming milestone" card) can compute
+// the next target without duplicating this list.
+export const STREAK_MILESTONES = BADGE_MILESTONES;
 
 function todayStr() {
   return new Date().toISOString().slice(0, 10);
@@ -73,13 +75,4 @@ export function markPracticeToday() {
   const next = { currentStreak, longestStreak, lastDate: today, badges };
   writeState(next);
   return { ...next, newBadge };
-}
-
-// Real (not fabricated) "days to next milestone" - used by the Home
-// screen's milestone card. Returns null once every milestone is passed,
-// rather than inventing a new one.
-export function getNextMilestone(currentStreak) {
-  const next = BADGE_MILESTONES.find((m) => m > currentStreak);
-  if (next === undefined) return null;
-  return { target: next, daysLeft: next - currentStreak };
 }

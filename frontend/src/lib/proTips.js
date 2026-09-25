@@ -1,13 +1,17 @@
-// Generic, non-personalized practice tips - app copy, not simulated user
-// data. Shared so Home and the Practice Library show the same rotation
-// instead of two independently-maintained lists.
+// General, non-diagnostic SLP cueing tips - rotates by day of year so the
+// card isn't static, without inventing anything about the specific patient.
+// Shared by Home ("Pro Tip") and Progress ("Your Therapy Assistant") so
+// both screens draw from one list instead of two copies drifting apart.
 export const PRO_TIPS = [
-  "Sit upright and keep your shoulders relaxed during breathing exercises - it opens up your airway for better sound production.",
-  "Practice in a quiet room when you can - it's easier to hear exactly which sounds need more work.",
-  "A few short sessions across the day can be easier to sustain than one long one - consistency matters more than length.",
-  "Say each word a little slower than feels natural at first - accuracy before speed.",
+  "Sit upright and relax your shoulders before a breathing exercise - it opens the airway for better sound production.",
+  "Slow down before a tricky word. A relaxed, unhurried mouth finds the right shape more easily than a rushed one.",
+  "Small daily reps beat one long session - a few focused minutes each day builds the muscle memory faster.",
+  "Watch your mouth in a mirror while practicing a new sound - visual feedback speeds up learning the placement.",
+  "Take a breath between sentences. Pacing airflow makes every sound after it clearer.",
+  "Consistent small efforts add up - a few honest minutes daily beats one long session on the weekend.",
 ];
 
-export function getTipOfTheDay() {
-  return PRO_TIPS[new Date().getDate() % PRO_TIPS.length];
+export function getTipForToday() {
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  return PRO_TIPS[dayOfYear % PRO_TIPS.length];
 }
