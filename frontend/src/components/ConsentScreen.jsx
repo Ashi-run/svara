@@ -1,12 +1,10 @@
-import { ShieldCheck } from "lucide-react";
+import Illustration from "./Illustration";
 
 export default function ConsentScreen({ onAccept }) {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#F7F5F1] dark:bg-[#1C1B18] text-[#262624] dark:text-[#EDEAE2] px-5">
       <div className="w-full max-w-[420px] flex flex-col items-center text-center gap-5">
-        <div className="w-16 h-16 rounded-full bg-[#3E6B64]/10 flex items-center justify-center">
-          <ShieldCheck className="w-8 h-8 text-[#3E6B64]" />
-        </div>
+        <Illustration name="privacy" zone={null} accentColor="var(--svara-emerald)" accentSoft="var(--svara-mint-soft)" size={72} />
         <h1
           className="text-2xl"
           style={{ fontFamily: "'Fraunces', serif", fontWeight: 500 }}
