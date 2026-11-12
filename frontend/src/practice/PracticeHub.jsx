@@ -15,6 +15,7 @@ import {
   PlayCircle,
   Gem,
   Volume2,
+  Mic,
 } from "lucide-react";
 import PhonemeReview from "./exercises/PhonemeReview";
 import MPTTimer from "./exercises/MPTTimer";
@@ -31,6 +32,7 @@ import RocketLaunch from "./exercises/RocketLaunch";
 import AnimalVoices from "./exercises/AnimalVoices";
 import TreasureHunt from "./exercises/TreasureHunt";
 import VoiceReconstruction from "./exercises/VoiceReconstruction";
+import VoiceEnrollment from "./exercises/VoiceEnrollment";
 import StreakWidget from "../components/StreakWidget";
 
 // Per the product redesign pass: technical/diagnostic tools (Phoneme Error
@@ -73,6 +75,13 @@ const GROUPS = [
         description: "Hear a corrected sentence spoken in your saved voice.",
         icon: Volume2,
         accent: "qa-coral",
+      },
+      {
+        id: "voice-enrollment",
+        title: "Enroll My Voice",
+        description: "Read four sentences to create your private voice reference.",
+        icon: Mic,
+        accent: "qa-amber",
       },
       {
         id: "speech-mirror",
@@ -178,6 +187,7 @@ const EXERCISE_COMPONENTS = {
   hypernasality: HypernasalityMeter,
   "recording-analysis": VoiceReconstruction,
   "voice-reconstruction": VoiceReconstruction,
+  "voice-enrollment": VoiceEnrollment,
   "avatar-game": AvatarGame,
   "deck-builder": DeckBuilder,
   "practice-library": PracticeLibrary,
