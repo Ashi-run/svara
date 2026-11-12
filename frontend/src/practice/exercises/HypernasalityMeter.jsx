@@ -10,6 +10,7 @@ export default function HypernasalityMeter({ onBack }) {
   const analyserRef = useRef(null);
   const streamRef = useRef(null);
   const rafRef = useRef(null);
+  const autoStartAttemptedRef = useRef(false);
 
   const loop = () => {
     if (analyserRef.current) {
@@ -42,6 +43,14 @@ export default function HypernasalityMeter({ onBack }) {
   };
 
   useEffect(() => () => stop(), []);
+
+  useEffect(() => {
+    if (autoStartAttemptedRef.current || running) return undefined;
+    autoStartAttemptedRef.current = true;
+    const timer = setTimeout(() => start(), 250);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running]);
 
   // Deliberately NOT color-coded by level (no green/yellow/yellow/red) - the
   // redesign doc specifically warns that traffic-light colors on a
@@ -115,7 +124,7 @@ export default function HypernasalityMeter({ onBack }) {
       {micError && <p className="mic-error">{micError}</p>}
 
       {!running ? (
-        <button onClick={start}>Start live signal</button>
+        <p className="auto-record-hint">Microphone starts automatically…</p>
       ) : (
         <button className="stop-btn" onClick={stop}>
           Stop

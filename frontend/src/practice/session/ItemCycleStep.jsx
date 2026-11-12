@@ -93,7 +93,7 @@ export default function ItemCycleStep({ items, exerciseLabel, title, zone, onCom
       bare
       autoStart
       autoStop
-      autoStopSilenceMs={2000}
+      autoStopSilenceMs={5000}
       autoAdvanceMs={2200}
       zone={zone}
       patientId={patientId}

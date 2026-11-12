@@ -188,7 +188,7 @@ export default function BubblePop({ onBack }) {
         ) : analyzing ? (
           <AsrStatus analyzing label="Checking your sound…" />
         ) : (
-          <ProfessionalRecorder recorder={recorder} autoStop autoStopSilenceMs={1200} />
+          <ProfessionalRecorder recorder={recorder} autoStop autoStopSilenceMs={5000} />
         )}
       </div>
     </div>

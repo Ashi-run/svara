@@ -53,7 +53,7 @@ export default function WordPracticeCore({
   bare = false,
   autoStart = true,
   autoStop = true,
-  autoStopSilenceMs = 3000,
+  autoStopSilenceMs = 5000,
   autoAdvanceMs = null,
   zone = null,
   fastModel = false,

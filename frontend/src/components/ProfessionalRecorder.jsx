@@ -27,8 +27,8 @@ export default function ProfessionalRecorder({
   // Recording screens start listening automatically and stop after silence;
   // callers can opt back into manual control with autoStart/autoStop.
   autoStop = true,
-  autoStopSilenceMs = 3000,
-  autoStopNoSpeechMs = 3000,
+  autoStopSilenceMs = 5000,
+  autoStopNoSpeechMs = 5000,
   autoStopMinSpeechMs = 250,
   autoStopMaxMs = 8000,
   autoStart = true,

@@ -178,7 +178,7 @@ export default function TreasureHunt({ onBack }) {
         ) : analyzing ? (
           <AsrStatus analyzing label="Checking your word…" />
         ) : (
-          <ProfessionalRecorder recorder={recorder} autoStop autoStopSilenceMs={1200} />
+          <ProfessionalRecorder recorder={recorder} autoStop autoStopSilenceMs={5000} />
         )}
       </div>
     </div>

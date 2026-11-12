@@ -41,6 +41,7 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   const rafRef = useRef(null);
   const outcomeFiredRef = useRef(false); // guards against double-firing within one rAF tick
   const popRetriesRef = useRef(0);
+  const autoStartAttemptedRef = useRef(false);
 
   const loop = () => {
     if (!analyserRef.current) return;
@@ -94,6 +95,15 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   };
 
   useEffect(() => () => stop(), []);
+
+  useEffect(() => {
+    if (phase !== "idle") return undefined;
+    if (autoStartAttemptedRef.current) return undefined;
+    autoStartAttemptedRef.current = true;
+    const timer = setTimeout(() => start(), 250);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   // Auto-advance on success; auto-retry once on pop, then move on anyway -
   // this is what actually fixes the "stuck on Step 1" bug: something
@@ -172,11 +182,7 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
           {stage}
         </div>
 
-        {phase === "idle" && (
-          <button className="recorder-btn recorder-btn-primary" onClick={start}>
-            Tap to start
-          </button>
-        )}
+        {phase === "idle" && <p className="auto-record-hint">Microphone starts automatically…</p>}
         {running && (
           <p className="auto-record-hint">Keep going — it stops itself when you reach the line.</p>
         )}
@@ -204,7 +210,7 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
 
       {stage}
 
-      {phase === "idle" && <button onClick={start}>Start</button>}
+      {phase === "idle" && <p className="auto-record-hint">Microphone starts automatically…</p>}
       {running && (
         <button
           className="stop-btn"

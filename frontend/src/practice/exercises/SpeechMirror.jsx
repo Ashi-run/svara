@@ -294,8 +294,8 @@ export default function SpeechMirror({ onBack, navigate }) {
         showSpectrogram={false}
         mediaKind="video"
         autoStop
-        autoStopSilenceMs={3000}
-        autoStopNoSpeechMs={3000}
+        autoStopSilenceMs={5000}
+        autoStopNoSpeechMs={5000}
       />
 
       {recorder.status === "recorded" && (

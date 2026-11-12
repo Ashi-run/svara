@@ -15,6 +15,7 @@ export default function MPTTimer({ onBack }) {
   const streamRef = useRef(null);
   const startTimeRef = useRef(null);
   const rafRef = useRef(null);
+  const autoStartAttemptedRef = useRef(false);
 
   const tick = () => {
     setElapsedMs(Date.now() - startTimeRef.current);
@@ -66,6 +67,14 @@ export default function MPTTimer({ onBack }) {
     []
   );
 
+  useEffect(() => {
+    if (autoStartAttemptedRef.current || status !== "idle") return undefined;
+    autoStartAttemptedRef.current = true;
+    const timer = setTimeout(() => start(), 250);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
   const seconds = (elapsedMs / 1000).toFixed(1);
   const bestSeconds = bestMs !== null ? (bestMs / 1000).toFixed(1) : null;
 
@@ -99,7 +108,7 @@ export default function MPTTimer({ onBack }) {
         illustrative only, not a clinical norm).
       </p>
 
-      {status === "idle" && <button onClick={start}>Start holding "Ahhh"</button>}
+      {status === "idle" && <p className="auto-record-hint">Microphone starts automatically…</p>}
       {status === "recording" && (
         <button className="stop-btn" onClick={stop}>
           Stop

@@ -28,6 +28,7 @@ export default function RocketLaunch({ onBack }) {
   const streamRef = useRef(null);
   const rafRef = useRef(null);
   const firedRef = useRef(false);
+  const autoStartRoundRef = useRef(0);
 
   const loop = () => {
     if (!analyserRef.current) return;
@@ -72,6 +73,14 @@ export default function RocketLaunch({ onBack }) {
   };
 
   useEffect(() => () => stop(), []);
+
+  useEffect(() => {
+    if (phase !== "idle" || autoStartRoundRef.current === round) return undefined;
+    autoStartRoundRef.current = round;
+    const timer = setTimeout(() => start(), 250);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, round]);
 
   useEffect(() => {
     if (phase !== "launched") return;
@@ -123,11 +132,7 @@ export default function RocketLaunch({ onBack }) {
         </div>
       </div>
 
-      {phase === "idle" && (
-        <button className="recorder-btn recorder-btn-primary" onClick={start}>
-          Tap to start
-        </button>
-      )}
+      {phase === "idle" && <p className="auto-record-hint">Microphone starts automatically…</p>}
       {running && <p className="auto-record-hint">Keep your voice steady and loud…</p>}
       {launched && <p className="auto-record-hint">Liftoff! 🎉</p>}
     </div>
