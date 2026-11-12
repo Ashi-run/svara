@@ -99,8 +99,10 @@ export default function AvatarGame({ onBack, embedded = false, onContinue }) {
   useEffect(() => {
     if (phase !== "idle") return undefined;
     if (autoStartAttemptedRef.current) return undefined;
-    autoStartAttemptedRef.current = true;
-    const timer = setTimeout(() => start(), 250);
+    const timer = setTimeout(() => {
+      autoStartAttemptedRef.current = true;
+      void start();
+    }, 250);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);

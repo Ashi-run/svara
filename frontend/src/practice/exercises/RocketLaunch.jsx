@@ -76,8 +76,10 @@ export default function RocketLaunch({ onBack }) {
 
   useEffect(() => {
     if (phase !== "idle" || autoStartRoundRef.current === round) return undefined;
-    autoStartRoundRef.current = round;
-    const timer = setTimeout(() => start(), 250);
+    const timer = setTimeout(() => {
+      autoStartRoundRef.current = round;
+      void start();
+    }, 250);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, round]);

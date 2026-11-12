@@ -69,8 +69,10 @@ export default function MPTTimer({ onBack }) {
 
   useEffect(() => {
     if (autoStartAttemptedRef.current || status !== "idle") return undefined;
-    autoStartAttemptedRef.current = true;
-    const timer = setTimeout(() => start(), 250);
+    const timer = setTimeout(() => {
+      autoStartAttemptedRef.current = true;
+      void start();
+    }, 250);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);

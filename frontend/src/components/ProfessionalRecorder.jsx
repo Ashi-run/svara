@@ -55,7 +55,7 @@ export default function ProfessionalRecorder({
   const recordingStartedAtRef = useRef(null);
   const autoStopMaxMsRef = useRef(autoStopMaxMs);
   const autoStopNoSpeechMsRef = useRef(autoStopNoSpeechMs);
-  const autoStartAttemptedRef = useRef(false);
+  const autoStartAttemptsRef = useRef(0);
   useEffect(() => {
     autoStopMaxMsRef.current = autoStopMaxMs;
   }, [autoStopMaxMs]);
@@ -84,13 +84,13 @@ export default function ProfessionalRecorder({
   }, [autoStop, autoStopSilenceMs, autoStopMinSpeechMs]);
 
   useEffect(() => {
-    if (status === "recorded") autoStartAttemptedRef.current = false;
+    if (status === "recorded") autoStartAttemptsRef.current = 0;
   }, [status]);
 
   useEffect(() => {
     const streamReady = recorder.streamReady === undefined || recorder.streamReady;
-    if (!autoStart || status !== "idle" || !streamReady || autoStartAttemptedRef.current) return undefined;
-    autoStartAttemptedRef.current = true;
+    if (!autoStart || status !== "idle" || !streamReady || autoStartAttemptsRef.current >= 2) return undefined;
+    autoStartAttemptsRef.current += 1;
     const timer = setTimeout(() => start(), 250);
     return () => clearTimeout(timer);
   }, [autoStart, recorder.streamReady, start, status]);
