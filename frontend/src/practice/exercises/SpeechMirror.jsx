@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, ArrowRight } from "lucide-react";
+import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
 import { useAVRecorder } from "../../hooks/useAVRecorder";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import { addSessionResult, getAllSessionHistory } from "../../lib/db";
@@ -17,55 +18,140 @@ const OVERLAY_MODES = [
   { id: "smile", label: "Smile Guide" },
 ];
 
-/**
- * Static alignment guides the patient lines their own face up to - NOT
- * real-time face tracking. Building actual face-landmark detection (e.g. a
- * MediaPipe FaceMesh model, locating real lip/jaw points frame-by-frame)
- * is a much larger feature that needs an on-device ML model this project
- * doesn't currently ship or have a way to validate in this environment -
- * shipping a fake "tracking" overlay that doesn't really track anything
- * would be exactly the kind of dishonest UI this whole redesign is trying
- * to remove. A fixed guide the patient positions themselves against is a
- * real, common, honest technique in mirror-practice therapy tools.
- */
-function MirrorOverlay({ mode }) {
+const FACE_LANDMARK_MODEL =
+  "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const LIPS = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61];
+const JAW = [234, 93, 132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 288, 361, 323, 454];
+const SMILE = [61, 185, 40, 0, 267, 409, 291];
+
+function DynamicMirrorOverlay({ mode, videoRef }) {
+  const canvasRef = useRef(null);
+  const modeRef = useRef(mode);
+  const [status, setStatus] = useState("loading");
+
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let animationFrame;
+    let landmarker;
+
+    const draw = (landmarks) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      if (!landmarks || modeRef.current === "off") return;
+
+      const point = (index) => {
+        const p = landmarks[index];
+        return p ? [(1 - p.x) * rect.width, p.y * rect.height] : null;
+      };
+      const points = modeRef.current === "jaw" ? JAW : modeRef.current === "smile" ? SMILE : LIPS;
+      const path = points.map(point).filter(Boolean);
+      if (path.length < 2) return;
+
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(path[0][0], path[0][1]);
+      path.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (modeRef.current === "lips") {
+        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        ctx.fill();
+      }
+      if (modeRef.current === "jaw") {
+        const chin = point(152);
+        const upperLip = point(13);
+        if (chin && upperLip) {
+          ctx.strokeStyle = "rgba(255,255,255,0.75)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(upperLip[0], upperLip[1]);
+          ctx.lineTo(chin[0], chin[1]);
+          ctx.stroke();
+        }
+      }
+    };
+
+    const track = async () => {
+      const video = videoRef.current;
+      if (!video || cancelled) return;
+      if (video.readyState >= 2 && landmarker) {
+        try {
+          const result = landmarker.detectForVideo(video, performance.now());
+          draw(result.faceLandmarks?.[0]);
+          if (result.faceLandmarks?.length) setStatus("tracking");
+        } catch (error) {
+          console.error("Face landmark frame failed", error);
+          setStatus("unavailable");
+          return;
+        }
+      }
+      animationFrame = requestAnimationFrame(track);
+    };
+
+    const start = async () => {
+      try {
+        const vision = await FilesetResolver.forVisionTasks(
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm"
+        );
+        landmarker = await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: FACE_LANDMARK_MODEL, delegate: "GPU" },
+          runningMode: "VIDEO",
+          numFaces: 1,
+        });
+        if (!cancelled) {
+          setStatus("searching");
+          track();
+        }
+      } catch (error) {
+        console.error("Face landmark tracking unavailable", error);
+        if (!cancelled) setStatus("unavailable");
+      }
+    };
+
+    start();
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(animationFrame);
+      landmarker?.close();
+    };
+  }, [videoRef]);
+
   if (mode === "off") return null;
   return (
-    <svg className="mirror-overlay-svg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      {mode === "lips" && (
-        <>
-          <ellipse cx="150" cy="190" rx="46" ry="26" fill="none" stroke="white" strokeWidth="2.5" strokeDasharray="6 5" opacity="0.85" />
-          <path d="M 108 190 Q 150 178 192 190" fill="none" stroke="white" strokeWidth="2" opacity="0.6" />
-          <line x1="150" y1="164" x2="150" y2="216" stroke="white" strokeWidth="1.5" strokeDasharray="2 4" opacity="0.5" />
-        </>
+    <>
+      <canvas ref={canvasRef} className="mirror-overlay-canvas" aria-hidden="true" />
+      {status === "unavailable" && (
+        <span className="mirror-tracking-status">Face tracking unavailable</span>
       )}
-      {mode === "jaw" && (
-        <>
-          <line x1="112" y1="168" x2="188" y2="168" stroke="white" strokeWidth="2" strokeDasharray="6 5" opacity="0.55" />
-          <line x1="150" y1="168" x2="150" y2="228" stroke="white" strokeWidth="2.5" opacity="0.85" markerEnd="url(#mirrorArrow)" />
-          <path d="M 118 226 Q 150 244 182 226" fill="none" stroke="white" strokeWidth="2.5" opacity="0.85" />
-          <defs>
-            <marker id="mirrorArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="white" opacity="0.85" />
-            </marker>
-          </defs>
-        </>
+      {status === "searching" && (
+        <span className="mirror-tracking-status">Position your face in the camera</span>
       )}
-      {mode === "smile" && (
-        <>
-          <path d="M 100 196 Q 150 168 200 196" fill="none" stroke="white" strokeWidth="2.5" opacity="0.85" />
-          <circle cx="100" cy="196" r="4" fill="white" opacity="0.85" />
-          <circle cx="200" cy="196" r="4" fill="white" opacity="0.85" />
-        </>
-      )}
-    </svg>
+    </>
   );
 }
 
 /**
- * Speech Mirror. Recording pipeline is unchanged from the previous batch
- * (see notes below) - this pass adds real alignment-guide overlays (lip
- * outline / jaw opening / smile guide - see MirrorOverlay above) and a
+ * Speech Mirror records the camera and microphone together. The overlay uses
+ * on-device MediaPipe face landmarks, so the lip, jaw, and smile outlines
+ * follow the patient's movement and update as the mouth changes.
+ *
+ * The screen also includes
  * link into the existing Day-1-vs-Latest comparison screen
  * (WordDetailPage, via RecordingComparison's same grouping) once this
  * target has more than one saved attempt - reusing that real
@@ -108,7 +194,7 @@ export default function SpeechMirror({ onBack, navigate }) {
     if (videoPreviewRef.current && recorder.streamRef.current) {
       videoPreviewRef.current.srcObject = recorder.streamRef.current;
     }
-  }, [recorder.streamReady, recorder.status]);
+  }, [recorder.streamReady, recorder.status, recorder.streamRef]);
 
   const checkPastAttempts = async (targetText) => {
     try {
@@ -171,7 +257,7 @@ export default function SpeechMirror({ onBack, navigate }) {
           recorder.streamReady ? (
             <>
               <video ref={videoPreviewRef} autoPlay playsInline muted className="mirror-video" />
-              <MirrorOverlay mode={overlayMode} />
+              <DynamicMirrorOverlay mode={overlayMode} videoRef={videoPreviewRef} />
               {recorder.status === "recording" && (
                 <span className="mirror-live-badge">
                   <span className="mirror-live-dot" /> Live

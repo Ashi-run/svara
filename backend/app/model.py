@@ -8,10 +8,9 @@ the full cost of downloading/loading the model AND a cold-start inference
 cost once, before anyone is waiting on it, and includes a real warmup
 inference so even the user's first real request is fast.
 
-IMPORTANT - if ADAPTER_DIR only contains tokenizer/config/README files (no
-adapter_model.safetensors), the app will still start, but /health will
-report adapter: false and reconstruction endpoints will return a clear 503
-rather than crash-looping the whole server.
+ADAPTER_DIR is mandatory and must contain adapter_model.safetensors. The
+server fails during startup if it is missing or
+invalid; it never falls back to an older run.
 """
 
 from __future__ import annotations
@@ -19,6 +18,7 @@ from __future__ import annotations
 import math
 import os
 import time
+import hashlib
 
 import numpy as np
 import torch
@@ -45,20 +45,6 @@ _REPO_ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 #   export CT2_MODEL_DIR=/path/to/your/merged-ct2-int8-checkpoint
 #   export CT2_COMPUTE_TYPE=int8   # int8 / int8_float16 / float16 / float32
 #
-# If CT2_MODEL_DIR isn't set, a few real candidate locations under this
-# project's own results/ folder are checked automatically (same pattern as
-# _autodetect_adapter_dir below) - so once you drop your exported checkpoint
-# folder into results/, this picks it up with zero config. Name your folder
-# one of these, or just set CT2_MODEL_DIR to whatever you actually called it.
-CT2_AUTODETECT_CANDIDATES = [
-    "ct2",
-    "ct2_int8",
-    "whisper_ct2_int8",
-    os.path.join("adapters", "ct2"),
-    os.path.join("adapters", "merged_ct2_int8"),
-    os.path.join("personal", "ct2"),
-]
-#
 # Why faster-whisper instead of raw ctranslate2: the raw ctranslate2 API
 # only runs the seq2seq model - you'd have to hand-implement Whisper's mel
 # feature extraction, sliding-window chunking, and token decoding yourself.
@@ -70,21 +56,8 @@ CT2_AUTODETECT_CANDIDATES = [
 # wrapper, this loader will fail clearly at startup (see load_model_bundle)
 # rather than silently misbehaving - swap in ctranslate2's raw API at the
 # marked spot below if that's your case.
-def _autodetect_ct2_dir() -> str:
-    """Mirrors _autodetect_adapter_dir()'s approach below: checks real
-    candidate paths under results/ for an actual model.bin, rather than
-    guessing one fixed path. Returns "" (not found) if none match - callers
-    treat that exactly like CT2_MODEL_DIR being unset."""
-    for name in CT2_AUTODETECT_CANDIDATES:
-        candidate = os.path.join(_REPO_ROOT, "results", name)
-        if os.path.isdir(candidate) and os.path.exists(os.path.join(candidate, "model.bin")):
-            return candidate
-    return ""
-
-
-CT2_MODEL_DIR = os.environ.get("CT2_MODEL_DIR", "").strip() or _autodetect_ct2_dir()
+CT2_MODEL_DIR = os.environ.get("CT2_MODEL_DIR", "").strip()
 CT2_COMPUTE_TYPE = os.environ.get("CT2_COMPUTE_TYPE", "int8")
-CT2_BEAM_SIZE = int(os.environ.get("CT2_BEAM_SIZE", "5"))  # matches num_beams=5 below, for comparable output
 
 
 def _ct2_available() -> bool:
@@ -114,10 +87,10 @@ class CT2ModelBundle:
     def transcribe(self, audio_array: np.ndarray, max_new_tokens: int = None) -> tuple[str, float | None]:
         segments, _info = self.model.transcribe(
             audio_array,
-            language="en",
-            task="transcribe",
-            beam_size=CT2_BEAM_SIZE,
-            repetition_penalty=1.3,  # same anti-hallucination setting as the PyTorch path, for comparable behavior
+            language=LANGUAGE,
+            task=TASK,
+            beam_size=NUM_BEAMS,
+            repetition_penalty=REPETITION_PENALTY,
             max_new_tokens=max_new_tokens or MAX_NEW_TOKENS,
         )
         texts = []
@@ -148,41 +121,30 @@ class CT2ModelBundle:
         return self.transcribe(audio_array, max_new_tokens=max_new_tokens)
 
 
+def _adapter_weights_path(path: str) -> str:
+    return os.path.join(path, "adapter_model.safetensors")
+
+
 def _has_adapter_weights(path: str) -> bool:
-    return os.path.isdir(path) and (
-        os.path.exists(os.path.join(path, "adapter_model.safetensors"))
-        or os.path.exists(os.path.join(path, "adapter_model.bin"))
-    )
+    return os.path.isfile(_adapter_weights_path(path))
 
 
-def _autodetect_adapter_dir() -> str:
-    """Scans a few real, known candidate locations from this project's own
-    structure (Kaggle LoRA/DoRA output, the personal-project adapter) for
-    one that actually contains weight files - not just a guess at one fixed
-    path. Returns the first real match, or the original default guess
-    (unchanged behavior) if nothing is found, so /health can still report
-    exactly what's missing."""
-    candidates = [
-        os.path.join(_REPO_ROOT, "results", "Lora", "whisper_cleft_kaggle", "lora_run", "final_adapter"),
-        os.path.join(_REPO_ROOT, "results", "Dora", "whisper_cleft_kaggle", "dora_run", "final_adapter"),
-        # Local UltraSuite LoRA run - matches the adapter this report's
-        # results (70.85% WER) actually came from, when trained/saved
-        # locally rather than pulled back from Kaggle.
-        os.path.join(_REPO_ROOT, "results", "adapters", "ultrasuite_lora"),
-        os.path.join(_REPO_ROOT, "results", "adapters", "personal_lora_v3"),
-        os.path.join(_REPO_ROOT, "results", "personal", "personal_dora_adapter"),
-    ]
-    for c in candidates:
-        if _has_adapter_weights(c):
-            return c
-    return candidates[0]  # unchanged fallback - /health will report adapter: false
+def _sha256_file(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-# Point this at whichever adapter you want the app to serve - LoRA or DoRA.
-# Override with: export ADAPTER_DIR=/path/to/final_adapter
-ADAPTER_DIR = os.environ.get("ADAPTER_DIR") or _autodetect_adapter_dir()
-
-MAX_NEW_TOKENS = int(os.environ.get("MAX_NEW_TOKENS", "200"))
+# Point this at the exact adapter you want the app to serve - LoRA or DoRA.
+# There is intentionally no fallback to an older run.
+ADAPTER_DIR = os.environ.get("ADAPTER_DIR", "").strip()
+LANGUAGE = os.environ.get("LANGUAGE", "en").strip()
+TASK = os.environ.get("TASK", "transcribe").strip()
+NUM_BEAMS = int(os.environ.get("NUM_BEAMS", "5"))
+MAX_NEW_TOKENS = int(os.environ.get("MAX_NEW_TOKENS", "48"))
+REPETITION_PENALTY = float(os.environ.get("REPETITION_PENALTY", "1.1"))
 
 # "Model routing... Guided Session: Normal Whisper (fast). Recording
 # Analysis / Speech Mirror: Whisper + LoRA adapter." Doing this for real
@@ -191,15 +153,8 @@ MAX_NEW_TOKENS = int(os.environ.get("MAX_NEW_TOKENS", "200"))
 # already merge_and_unload()'d model back to "no adapter" without reloading
 # it. That's a genuine extra memory cost (roughly double the model's RAM/
 # VRAM footprint), which is exactly the kind of tradeoff that shouldn't be
-# silently imposed on every existing deployment. So this is opt-in, off by
-# default - existing behavior (one adapter-merged model, used for
-# everything) is completely unchanged unless this is explicitly set.
-#   export ENABLE_MODEL_ROUTING=1
-# Untested against a real GPU/model in this environment (no model weights
-# or CUDA available here) - the single-bundle path this defaults to is the
-# one that's been running in production; treat the routing path as new and
-# verify it on real hardware before relying on it.
-ENABLE_MODEL_ROUTING = os.environ.get("ENABLE_MODEL_ROUTING", "").lower() in ("1", "true", "yes")
+# Model routing is intentionally disabled; every request uses the adapter bundle.
+ENABLE_MODEL_ROUTING = False
 
 
 class ModelBundle:
@@ -216,11 +171,11 @@ class ModelBundle:
             output = self.model.generate(
                 inputs,
                 max_new_tokens=max_new_tokens or MAX_NEW_TOKENS,
-                num_beams=5,  # beam search instead of greedy (num_beams=1) - the old default
+                num_beams=NUM_BEAMS,
                 do_sample=False,  # deterministic decoding, explicit rather than relying on num_beams>1's implicit default
-                repetition_penalty=1.3,  # discourages the repetition-loop hallucination pattern
-                language="en",
-                task="transcribe",
+                repetition_penalty=REPETITION_PENALTY,
+                language=LANGUAGE,
+                task=TASK,
                 output_scores=True,
                 return_dict_in_generate=True,
             )
@@ -295,6 +250,16 @@ class ModelBundle:
         return full_text, avg_confidence
 
 
+def _configure_english_transcription(model, processor) -> None:
+    model.generation_config.language = LANGUAGE
+    model.generation_config.task = TASK
+    model.generation_config.forced_decoder_ids = processor.get_decoder_prompt_ids(
+        language=LANGUAGE,
+        task=TASK,
+    )
+    model.generation_config.suppress_tokens = []
+
+
 # --- Module-level state, populated once by load_model_bundle() at startup ---
 _bundle: ModelBundle | None = None  # adapter-merged - used for everything by default
 _fast_bundle: ModelBundle | None = None  # plain Whisper, no adapter - only loaded if ENABLE_MODEL_ROUTING
@@ -311,6 +276,7 @@ _status = {
     # this so you can confirm from the phone/panel which engine actually
     # served a given demo run, rather than assuming.
     "engine": "transformers+peft",
+    "adapter_sha256": None,
 }
 
 
@@ -373,11 +339,22 @@ def _load_with_local_files_only_fallback(loader_fn, *args, **kwargs):
 
 def load_model_bundle() -> None:
     """Called exactly once, from FastAPI's startup event. Populates the
-    module-level _bundle and _status. Never raises - failures are recorded
-    in _status so /health can report them, rather than crashing the whole
-    server (a missing adapter shouldn't take down the app)."""
+    module-level _bundle and _status. Configuration errors are raised
+    immediately so the server cannot start against an unintended adapter."""
     global _bundle, _fast_bundle, _status
     start = time.time()
+
+    if not ADAPTER_DIR:
+        raise RuntimeError(
+            "ADAPTER_DIR is required. Set it to the exact adapter directory "
+            "containing adapter_config.json and adapter_model.safetensors."
+        )
+    if not _has_adapter_weights(ADAPTER_DIR):
+        raise RuntimeError(
+            f"ADAPTER_DIR ({ADAPTER_DIR}) is missing or has no "
+            "adapter_model.safetensors."
+        )
+    _status["adapter_sha256"] = _sha256_file(_adapter_weights_path(ADAPTER_DIR))
 
     # --- CT2 path: takes priority over the transformers+peft path below if
     # CT2_MODEL_DIR is set and looks like a real export. Falls through to
@@ -425,37 +402,23 @@ def load_model_bundle() -> None:
         print(f"[startup] WARNING: CT2_MODEL_DIR={CT2_MODEL_DIR} is set but has no model.bin - "
               "ignoring it and loading the transformers+peft path instead.")
 
-    _status["adapter_present"] = _has_adapter_weights(ADAPTER_DIR)
-    _status["adapter_type"] = _detect_adapter_type(ADAPTER_DIR) if _status["adapter_present"] else None
-    if not _status["adapter_present"]:
-        _status["error"] = (
-            f"ADAPTER_DIR ({ADAPTER_DIR}) missing or has no adapter_model.safetensors/.bin. "
-            "Server will run, but /api/reconstruct and /api/transcribe will 503 until this is fixed."
-        )
-        print("[startup] WARNING:", _status["error"])
-        return
+    _status["adapter_present"] = True
+    _status["adapter_type"] = _detect_adapter_type(ADAPTER_DIR)
 
     try:
         device = "cuda" if torch.cuda.is_available() else "cpu"
         print(f"[startup] Loading {MODEL_NAME} on {device}...")
 
         processor = _load_with_local_files_only_fallback(
-            WhisperProcessor.from_pretrained, MODEL_NAME, language="en", task="transcribe"
+            WhisperProcessor.from_pretrained, MODEL_NAME, language=LANGUAGE, task=TASK
         )
         base = _load_with_local_files_only_fallback(
             WhisperForConditionalGeneration.from_pretrained, MODEL_NAME
         )
-        # Explicitly force English-transcribe mode on the generation config
-        # itself (the modern, correct mechanism) - forced_decoder_ids=None
-        # is correct ALONGSIDE this, not instead of it. Without setting
-        # language/task here, nothing actually constrains decoding mode at
-        # generation time regardless of what the processor was built with.
-        base.generation_config.language = "en"
-        base.generation_config.task = "transcribe"
-        base.generation_config.forced_decoder_ids = None
-        base.generation_config.suppress_tokens = []
+        # Explicitly force English-transcribe mode on the generation config.
+        _configure_english_transcription(base, processor)
 
-        # Model routing (opt-in - see ENABLE_MODEL_ROUTING above): load a
+        # If routing is enabled in a future change, load a
         # SECOND, completely independent copy of the base model before
         # merging the adapter into the first one, so there's a genuine
         # un-adapted "Normal Whisper" available for the Guided Session.
@@ -467,10 +430,7 @@ def load_model_bundle() -> None:
                 fast_base = _load_with_local_files_only_fallback(
                     WhisperForConditionalGeneration.from_pretrained, MODEL_NAME
                 )
-                fast_base.generation_config.language = "en"
-                fast_base.generation_config.task = "transcribe"
-                fast_base.generation_config.forced_decoder_ids = None
-                fast_base.generation_config.suppress_tokens = []
+                _configure_english_transcription(fast_base, processor)
                 fast_base.to(device)
                 fast_base.eval()
                 fast_bundle = ModelBundle(model=fast_base, processor=processor, device=device)

@@ -1,0 +1,6 @@
+# Use a SEPARATE venv on Python 3.10-3.12 (coqui-tts does not support 3.13).
+coqui-tts[codec]>=0.24
+soundfile
+numpy
+python-multipart
+six

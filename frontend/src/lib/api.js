@@ -88,14 +88,13 @@ export const api = {
     return await res.json();
   },
 
-  // POSTs to /api/tts. NOTE: the backend endpoint is currently a stub that
-  // echoes the original audio back - real voice-preserved synthesis
-  // (Chatterbox) is a separate stage that hasn't been built yet. No mock
-  // fallback - throws a real error if the backend is unreachable, rather
-  // than silently returning the original audio as if synthesis succeeded.
-  async synthesizeCorrectedAudio({ originalBlob }) {
+  // The XTTS endpoint now accepts text + speaker_id. VoiceCloneReplay uses
+  // the full enrollment/reconstruction flow; this legacy method remains
+  // only for callers that provide those fields.
+  async synthesizeCorrectedAudio({ text, speakerId }) {
     const form = new FormData();
-    form.append("audio", originalBlob, "recording.webm");
+    form.append("text", text);
+    form.append("speaker_id", speakerId);
 
     const res = await fetchWithTimeout(`${API_URL}/api/tts`, { method: "POST", body: form });
     if (!res.ok) throw new Error(`Backend returned ${res.status}`);

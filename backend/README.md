@@ -1,29 +1,32 @@
 # Svara backend
 
-FastAPI server implementing the two endpoints `frontend/src/lib/api.js` already
-expects to call once mocking is switched off.
+FastAPI server for Whisper transcription, prompt-aware correction, and XTTS
+voice-preserving reconstruction. The XTTS `echo` backend is an explicitly
+labelled demo passthrough; it is not voice cloning.
 
 ## Endpoints
 
 - `POST /api/transcribe` - multipart form (`patientId`, `promptText`, `audio` file)
-  -> runs your fine-tuned Whisper (LoRA or DoRA) and returns
-  `{ targetText, recognizedText, chars, accuracyPct, erroredSounds }`,
-  matching the exact shape `mockRecognize()` returns today.
-- `POST /api/reconstruct` - multipart form (`audio` file only) -> the Voice
-  Reconstruction feature. Runs the same real ASR model to transcribe the
-  recording (`X-Recognized-Text` header, real), then returns audio. **The
-  audio itself is currently a STUB** (`X-Reconstruction-Status: stub`
-  header) - it's your original recording echoed back, NOT synthesized
-  speech, because voice conversion/cloning (Chatterbox) hasn't been built
-  yet. Swap the body of `reconstruct()` in `app/main.py` for a real
-  Chatterbox call when that's ready.
-- `POST /api/tts` - multipart form (`audio` file) -> **stub**, echoes the
-  audio back unchanged. Used by the existing Patient App playback screen -
-  kept separate from `/api/reconstruct` so the two features can evolve
-  independently.
+  -> runs the configured fine-tuned Whisper adapter and returns
+  `{ targetText, recognizedText, chars, accuracyPct, erroredSounds }`.
+- `POST /api/voice/enroll` - multipart form (`speaker_id`, `audio`) -> saves
+  a normalized 3-30 second speaker reference clip.
+- `GET/DELETE /api/voice/{speaker_id}` - inspect or remove a voice profile.
+- `POST /api/tts` - multipart form (`text`, `speaker_id`) -> XTTS audio in
+  the enrolled speaker's voice. Set `TTS_BACKEND=echo` for an explicitly
+  labelled demo passthrough.
+- `POST /api/reconstruct` - multipart form (`audio`, `speaker_id`,
+  optional `target_text`, `autocorrect`) -> Whisper transcript followed by
+  prompt matching or conservative word-level correction and XTTS synthesis.
+  `X-Voice-Backend`, `X-Transcript`, `X-Corrected-Text`, `X-Match-Score`,
+  and `X-Word-Edits` identify the backend and text used.
+- `POST /api/match` - multipart form (`text`, optional `target_text`) ->
+  closed-set practice-prompt match and similarity score.
+- `POST /api/correct` - multipart form (`text`) -> offline word-level
+  correction and individual edits.
 - `GET /health` - reports `{ server, model, adapter, ready, adapter_dir, load_seconds, error }`.
   `ready` is `true` only once both the model and adapter are loaded. `/api/transcribe`
-  and `/api/reconstruct` return a `503` with a clear message if called before `ready`.
+  and `/api/transcribe` return a `503` with a clear message if called before `ready`.
 
 ## Model loading - startup, not lazy
 
@@ -39,29 +42,77 @@ Only after that line does `/health` report `ready: true`.
 
 ## Before running this
 
-1. **Get a real adapter with weights onto this machine.** The zip you sent
-   only had adapter *config* files, not the actual trained weights
-   (`adapter_model.safetensors`). Copy your full `final_adapter` folder down
-   from Kaggle output or Drive - it must include that weight file.
-2. Point the backend at it:
+1. **Get a real adapter with weights onto this machine.** The adapter
+   directory must include `adapter_config.json` and
+   `adapter_model.safetensors`.
+2. Pin the backend to it:
    ```bash
    export ADAPTER_DIR=/absolute/path/to/your/final_adapter
    ```
-   If you skip this, it defaults to looking under
-   `results/Lora/whisper_cleft_kaggle/lora_run/final_adapter` relative to this
-   repo - which, from what you uploaded, does NOT currently have weights in it.
-   A missing adapter no longer crashes the server - it starts fine, but
-   `/health` reports `adapter: false` and the two ASR endpoints 503 with a
-   clear message until you fix `ADAPTER_DIR` and restart.
+   There is no fallback to older runs. If `ADAPTER_DIR` is missing, invalid,
+   or lacks adapter weights, startup fails loudly.
+3. Verify the pinned adapter before starting:
+   ```bash
+   python scripts/check_adapter.py D:/path/to/the/pinned/adapter
+   ```
+   The command requires the expected UltraSuite LoRA configuration:
+   `r=32`, `lora_alpha=64`, `lora_dropout=0.05`,
+   `target_modules=[q_proj,k_proj,v_proj,out_proj,fc1,fc2]`, and
+   `use_dora=false`. It prints the adapter metadata, SHA-256 hash, and file
+   size, and exits non-zero when any requirement fails.
+
+The checked-in adapters are older r=8/q-v runs and do not pass that paper
+configuration check. They can be used for a temporary demo, but must not be
+described as the evaluated r=32 adapter.
 
 ## Run
 
+### Windows PowerShell
+
+Run these commands from `D:\Capstone\svara\backend`. Calling `uvicorn`
+directly can select a global Python installation instead of this project's
+environment and produce `ModuleNotFoundError: No module named 'av'`.
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip install -r requirements-xtts.txt
+.\venv\Scripts\python.exe -m pip install -r requirements-correct.txt
+# Temporary local demo using the available r=8 LoRA adapter:
+$env:ADAPTER_DIR = (Resolve-Path ..\results\adapters\ultrasuite_lora).Path
+# Replace the path above with the downloaded r=32 adapter for the paper build.
+$env:COQUI_TOS_AGREED = "1"
+$env:XTTS_PRELOAD = "1"
+$env:XTTS_DEVICE = "cpu"   # use cuda when a compatible GPU is available
+$env:TTS_BACKEND = "xtts"
+# Set to 0 to disable free-speech word correction.
+# $env:TEXT_CORRECT = "0"
+# Optional if FFmpeg was installed in a custom location:
+# $env:FFMPEG_BIN = "C:\path\to\ffmpeg\bin"
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+### macOS/Linux
+
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate   # or your usual env setup
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
+pip install -r requirements-xtts.txt
+pip install -r requirements-correct.txt
+export ADAPTER_DIR="$PWD/ADAPTER_DIR"
+export COQUI_TOS_AGREED=1
+export XTTS_PRELOAD=1
+export XTTS_DEVICE=cpu
+export TTS_BACKEND=xtts
+python -m uvicorn app.main:app --reload --port 8000
+cd D:\Capstone\svara\frontend
+npm run dev```
+
+Decoding defaults are configurable through `LANGUAGE`, `TASK`, `NUM_BEAMS`,
+`REPETITION_PENALTY`, and `MAX_NEW_TOKENS`; the defaults are English
+transcription, `num_beams=5`, `repetition_penalty=1.1`, and
+`max_new_tokens=48`. Model routing is disabled by default.
 
 Then `GET http://localhost:8000/health` should eventually return
 `{"server": true, "model": true, "adapter": true, "ready": true, ...}`.

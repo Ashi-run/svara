@@ -11,3 +11,4 @@ build/
 # Ignore specific adapter output directories
 backend/ADAPTER_DIR/*.safetensors
 results/adapters/
+backend/storage/voices/

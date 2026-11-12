@@ -1,0 +1,12 @@
+{
+  "appId": "com.svara.speech",
+  "appName": "SVARA",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "cleartext": false
+  }
+}

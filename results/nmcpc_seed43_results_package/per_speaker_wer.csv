@@ -1,0 +1,10 @@
+raw_speaker_id,utterances,bucket,Base Whisper-Small,Base Whisper-Small + prompt match,LoRA (r=32),LoRA (r=32) + prompt match,DoRA (r=32),DoRA (r=32) + prompt match
+AC,22,control,77.14,58.57,12.86,11.43,11.43,11.43
+AH,96,control,32.7,18.65,8.11,12.16,12.7,12.97
+CB,33,control,100.88,72.81,14.04,12.28,7.89,7.89
+CL,33,mild,66.93,12.6,3.15,2.36,7.87,7.87
+EC,44,control,91.76,57.06,30.0,30.0,34.12,34.12
+GC,36,severe,127.94,57.35,5.15,5.88,5.88,5.88
+IL,73,control,80.43,55.07,18.48,12.32,11.23,11.23
+MO,23,moderate,68.75,26.04,7.29,4.17,9.38,9.38
+SH,25,control,21.88,6.25,0.0,0.0,2.08,2.08

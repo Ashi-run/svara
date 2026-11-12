@@ -1,0 +1,4 @@
+Model,Tuned threshold (on VAL),VAL WER raw (%),VAL WER + prompt match (%)
+Base Whisper-Small,15,57.85,33.72
+LoRA (r=32),70,14.05,13.76
+DoRA (r=32),70,13.28,12.5

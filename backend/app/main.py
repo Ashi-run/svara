@@ -5,10 +5,8 @@ Implements the two endpoints the frontend already expects (see
 frontend/src/lib/api.js and frontend/src/lib/speechMock.js):
 
   POST /api/transcribe   - real replacement for mockRecognize()
-  POST /api/tts          - stub replacement for synthesizeCorrectedAudio()
-                            (echoes the original audio back - voice cloning /
-                            Chatterbox is a separate, not-yet-built stage 5,
-                            this is intentionally NOT a real synthesis call)
+  POST /api/tts          - voice-preserving XTTS synthesis
+  POST /api/reconstruct  - Whisper transcription followed by XTTS synthesis
 
 The model loads ONCE at server startup (see the startup event below), not
 lazily on the first request - this is what fixes "reconstruction is
@@ -28,19 +26,20 @@ import time
 import av
 import librosa
 import os
-from urllib.parse import quote
 
 import numpy as np
 import soundfile as sf
-import torch
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
 
 from . import model as model_module
 from .model import get_model_bundle, get_status, load_model_bundle
+from .routes_voice import router as voice_router, set_prompts, set_transcriber
+from .sentences_data import SENTENCES
+from .tts_xtts import backend_name, get_engine
 
 app = FastAPI(title="Svara backend")
+app.include_router(voice_router)
 
 
 @app.on_event("startup")
@@ -49,6 +48,10 @@ def _on_startup():
     # until the model is either ready or has failed with a clear reason -
     # both are better than a request racing an in-progress lazy load.
     load_model_bundle()
+    if os.environ.get("XTTS_PRELOAD", "").strip() == "1" and backend_name() == "xtts":
+        print("[startup] Preloading XTTS voice-preservation model...")
+        get_engine().load()
+        print("[startup] XTTS voice-preservation model ready.")
 
 
 # Frontend runs on Vite's default dev port; VITE_API_URL in frontend/.env.local
@@ -103,14 +106,18 @@ def health():
         "adapter_type": status["adapter_type"],
         "ready": model_loaded and adapter_present,
         "adapter_dir": model_module.ADAPTER_DIR,
+        "adapter_sha256": status["adapter_sha256"],
         "model_name": model_module.MODEL_NAME,
         "load_seconds": status["load_seconds"],
         "error": status["error"],
         # Static, verified server config (see model.py's WhisperProcessor
         # setup) - not a per-request measurement, just what's actually
         # configured, for the Voice Reconstruction model card.
-        "language": "en",
-        "task": "transcribe",
+        "language": model_module.LANGUAGE,
+        "task": model_module.TASK,
+        "num_beams": model_module.NUM_BEAMS,
+        "repetition_penalty": model_module.REPETITION_PENALTY,
+        "max_new_tokens": model_module.MAX_NEW_TOKENS,
         # Model routing ("Guided Session: Normal Whisper (fast) / Recording
         # Analysis & Speech Mirror: Whisper + LoRA") - see model.py's
         # ENABLE_MODEL_ROUTING. model_routing_enabled is false unless
@@ -173,6 +180,18 @@ def _load_audio_from_upload(raw_bytes: bytes) -> np.ndarray:
         return _decode_with_soundfile(raw_bytes)
     except Exception:
         return _decode_with_pyav(raw_bytes)
+
+
+def _transcribe_voice_upload(raw_bytes: bytes, filename: str | None = None) -> str:
+    """Transcribe audio for the voice routes using the already-loaded Whisper bundle."""
+    _require_ready()
+    audio_array = _load_audio_from_upload(raw_bytes)
+    recognized_text, _confidence_pct = get_model_bundle().transcribe_long(audio_array)
+    return recognized_text
+
+
+set_transcriber(_transcribe_voice_upload)
+set_prompts(dict.fromkeys(sentence["intended_text"] for sentence in SENTENCES))
 
 
 def _estimate_max_new_tokens(prompt_text: str | None) -> int | None:
@@ -279,70 +298,3 @@ async def transcribe(
         # claims "fast" if it silently fell back to the adapter bundle.
         "modelUsed": "fast" if (mode == "fast" and model_module.get_status()["fast_model_loaded"]) else "adapter",
     }
-
-
-@app.post("/api/tts")
-async def synthesize_corrected_audio(audio: UploadFile = File(...)):
-    """
-    STUB - stage 5 (voice-preserved synthesis / Chatterbox) is not built yet.
-    Matches the frontend's current placeholder behavior exactly: echoes the
-    original recording back so the Playback screen has real audio to A/B
-    against. Replace this body once the Chatterbox prototype exists - the
-    request/response shape here (audio in, audio out) is designed to not
-    need to change on the frontend when that happens.
-    """
-    raw_bytes = await audio.read()
-    return Response(content=raw_bytes, media_type=audio.content_type or "audio/wav")
-
-
-@app.post("/api/reconstruct")
-async def reconstruct(audio: UploadFile = File(...), promptText: str = Form(None)):
-    """
-    Voice Reconstruction feature: cleft speech in -> (real) transcription via
-    the fine-tuned LoRA/DoRA model -> (PLACEHOLDER) clean, non-nasal speech
-    back in the speaker's own voice timbre.
-
-    WHAT'S REAL RIGHT NOW: the transcription, and - if the caller supplies
-    `promptText` (optional, since Reconstruct is otherwise freeform) - a real
-    accuracy score via the same `_char_level_diff` used by /api/transcribe,
-    so there's one canonical scoring method, not two that could disagree.
-
-    WHAT'S A PLACEHOLDER: the "reconstructed" audio. Voice conversion / TTS
-    (Chatterbox, per the project plan) has not been built yet, so this
-    returns the ORIGINAL recording, unchanged, as the audio payload -
-    NOT synthesized speech. `X-Reconstruction-Status: stub` is set
-    explicitly so this is never mistaken for real synthesis output while
-    testing. Swap the body below for a real Chatterbox call once that
-    prototype exists; the request/response shape (audio in, audio + headers
-    out) is designed to not need to change on the frontend when you do.
-
-    NOTE: the frontend's Voice Reconstruction screen calls /api/transcribe
-    directly instead of this endpoint, specifically so it never implies
-    real reconstruction exists yet. This endpoint is kept, correctly
-    implemented, for when Chatterbox is actually wired up.
-    """
-    _require_ready()
-    raw_bytes = await audio.read()
-    audio_array = _load_audio_from_upload(raw_bytes)
-
-    bundle = get_model_bundle()
-    recognized_text, _confidence_pct = bundle.transcribe(audio_array, max_new_tokens=_estimate_max_new_tokens(promptText))
-
-    # PLACEHOLDER: real voice conversion/synthesis goes here. For now,
-    # the original recording is returned unchanged as the "reconstructed"
-    # audio - see docstring above.
-    reconstructed_audio_bytes = raw_bytes
-
-    headers = {
-        "X-Recognized-Text": quote(recognized_text),
-        "X-Reconstruction-Status": "stub",
-    }
-    if promptText:
-        _, accuracy_pct, _ = _char_level_diff(promptText, recognized_text)
-        headers["X-Accuracy-Pct"] = str(accuracy_pct)
-
-    return Response(
-        content=reconstructed_audio_bytes,
-        media_type=audio.content_type or "audio/wav",
-        headers=headers,
-    )

@@ -25,3 +25,7 @@ dist-ssr
 
 # Local environment overrides — never commit real API URLs/secrets
 .env.local
+
+# Android signing material
+*.jks
+*.keystore

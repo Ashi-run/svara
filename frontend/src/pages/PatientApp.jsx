@@ -15,6 +15,7 @@ import ProfessionalRecorder from "../components/ProfessionalRecorder";
 import BarTrendChart from "../components/BarTrendChart";
 import { api } from "../lib/api";
 import { addSessionResult, getSessionHistory } from "../lib/db";
+import VoiceCloneReplay from "../practice/VoiceCloneReplay";
 
 const SAMPLE_PROMPTS = ["Sun", "Sammy sees seven silver spoons", "Ken kicks the can", "Green grapes"];
 
@@ -66,22 +67,8 @@ export default function PatientApp() {
     }
   };
 
-  const goToPlayback = async () => {
+  const goToPlayback = () => {
     setStep("playback");
-    setSynthesizing(true);
-    setSynthesizeError(null);
-    try {
-      const blob = await api.synthesizeCorrectedAudio({
-        patientId,
-        correctedText: analysis?.targetText,
-        originalBlob: blobRef.current,
-      });
-      setCorrectedURL(URL.createObjectURL(blob));
-    } catch (err) {
-      setSynthesizeError("Couldn't reach the backend for playback synthesis.");
-    } finally {
-      setSynthesizing(false);
-    }
   };
 
   useEffect(() => {
@@ -142,6 +129,8 @@ export default function PatientApp() {
           synthesizing={synthesizing}
           synthesizeError={synthesizeError}
           accuracyPct={analysis?.accuracyPct}
+          recording={blobRef.current}
+          targetText={analysis?.targetText || promptText}
           onRecordAnother={resetAll}
           onViewProgress={() => setStep("progress")}
         />
@@ -394,6 +383,8 @@ function PlaybackScreen({
   synthesizing,
   synthesizeError,
   accuracyPct,
+  recording,
+  targetText,
   onRecordAnother,
   onViewProgress,
 }) {
@@ -412,20 +403,10 @@ function PlaybackScreen({
             <Volume2 className="w-3.5 h-3.5" />
             Corrected — in your cloned voice
           </span>
-          {synthesizing ? (
-            <div className="flex items-center gap-2 mt-3 text-sm text-[#6B6862] dark:text-[#A7A399]">
-              <div className="w-4 h-4 rounded-full border-2 border-[#3E6B64] border-t-transparent animate-spin" />
-              Synthesizing…
-            </div>
-          ) : synthesizeError ? (
-            <p className="text-sm text-[#8A3E2A] mt-3">{synthesizeError}</p>
-          ) : (
-            <audio src={correctedURL} controls className="w-full h-11 rounded-full mt-3" />
-          )}
+          <VoiceCloneReplay recording={recording} targetText={targetText} />
           <p className="text-xs text-[#9A968D] flex items-start gap-1.5 mt-3">
             <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-            Voice cloning isn't connected yet — this plays your original recording as a
-            placeholder until the TTS backend is wired up.
+            Save a clear 3–30 second reference clip before requesting reconstruction.
           </p>
         </div>
 

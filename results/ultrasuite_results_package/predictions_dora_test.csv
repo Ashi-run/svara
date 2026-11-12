@@ -1,0 +1,218 @@
+wav_path,transcript,speaker_id,raw_speaker_id,cleft_type,group,dataset_source,split,ref_norm,predicted_text
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/001C.wav,Cheeky Charlie's watching a football match,05M,05M,UCLP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/002C.wav,Jolly John's got a magic badge,05M,05M,UCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/003C.wav,Happy Karen is making a cake,05M,05M,UCLP,CLP,ultrasuite_cleft,test,happy karen is making a cake,Happy Karen is making a cake
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/004C.wav,Baby Gary's got a bag of Lego,05M,05M,UCLP,CLP,ultrasuite_cleft,test,baby gary has got a bag of lego,Baby Gary's got a bag of Lego
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/005C.wav,The puppy is playing with a rope,05M,05M,UCLP,CLP,ultrasuite_cleft,test,the puppy is playing with a rope,The puppy is playing with a rope
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/006C.wav,Bouncy Bob is a baby boy,05M,05M,UCLP,CLP,ultrasuite_cleft,test,bouncy bob is a baby boy,Bouncy Bob is a baby boy
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/007C.wav,The phone fell off the shelf,05M,05M,UCLP,CLP,ultrasuite_cleft,test,the phone fell off the shelf,The phone fell off the shelf
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/008C.wav,The hamster scrambled up Stewart's sleeve,05M,05M,UCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/009C.wav,The nasty boy tossed the basket into the box,05M,05M,UCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/010E.wav,swallow cor beg,05M,05M,UCLP,CLP,ultrasuite_cleft,test,swallow cor beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/011B.wav,asa,05M,05M,UCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/012B.wav,asha,05M,05M,UCLP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/013B.wav,acha,05M,05M,UCLP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/014C.wav,I saw Sam sitting on a bus,05M,05M,UCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/015C.wav,I saw Sam sitting on a bus,05M,05M,UCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/016C.wav,Funny Shaun is washing a dirty dish,05M,05M,UCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/05M/Assessment/017C.wav,The nasty boy tossed the basket into the box,05M,05M,UCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/001C.wav,Funny Shaun is washing a dirty dish,09M,09M,UCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/002C.wav,Cheeky Charlie's watching a football match,09M,09M,UCLP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/003C.wav,Jolly John's got a magic badge,09M,09M,UCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/004C.wav,Happy Karen is making a cake,09M,09M,UCLP,CLP,ultrasuite_cleft,test,happy karen is making a cake,Happy Karen is making a cake
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/005C.wav,Baby Gary's got a bag of Lego,09M,09M,UCLP,CLP,ultrasuite_cleft,test,baby gary has got a bag of lego,Baby Gary's got a bag of Lego
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/006C.wav,The puppy is playing with a rope,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the puppy is playing with a rope,The puppy is playing with a rope
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/007C.wav,Bouncy Bob is a baby boy,09M,09M,UCLP,CLP,ultrasuite_cleft,test,bouncy bob is a baby boy,Bouncy Bob is a baby boy
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/008C.wav,The phone fell off the shelf,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the phone fell off the shelf,The phone fell off the shelf
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/009C.wav,The hamster scrambled up Stewart's sleeve,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/010C.wav,The nasty boy tossed the basket into the box,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/011E.wav,swallow cor beg,09M,09M,UCLP,CLP,ultrasuite_cleft,test,swallow cor beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/012E.wav,swallow cor beg,09M,09M,UCLP,CLP,ultrasuite_cleft,test,swallow cor beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/013B.wav,asa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/014B.wav,apa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,apa,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/015B.wav,ama,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ama,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/016B.wav,afa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,afa,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/017C.wav,I saw Sam sitting on a bus,09M,09M,UCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/018C.wav,Funny Shaun is washing a dirty dish,09M,09M,UCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/019C.wav,Cheeky Charlie's watching a football match,09M,09M,UCLP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/020C.wav,Jolly John's got a magic badge,09M,09M,UCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/021C.wav,The hamster scrambled up Stewart's sleeve,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/022C.wav,The nasty boy tossed the basket into the box,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/023E.wav,swallow cor end,09M,09M,UCLP,CLP,ultrasuite_cleft,test,swallow cor end,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/024E.wav,swallow sag beg,09M,09M,UCLP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/025A.wav,"a keep, a shoot, a chap, a suit",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a keep a shoot a chap a suit,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/026B.wav,ata,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ata,ata
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/027B.wav,ana,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ana,ana
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/028B.wav,ara,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ara,ara
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/029B.wav,atha,09M,09M,UCLP,CLP,ultrasuite_cleft,test,atha,atha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/030B.wav,asa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/031B.wav,asha,09M,09M,UCLP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/032B.wav,ala,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ala,ala
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/033B.wav,aya,09M,09M,UCLP,CLP,ultrasuite_cleft,test,aya,aya
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/034B.wav,aka,09M,09M,UCLP,CLP,ultrasuite_cleft,test,aka,aka
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/035B.wav,acha,09M,09M,UCLP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/036A.wav,bang,09M,09M,UCLP,CLP,ultrasuite_cleft,test,bang,bang
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/037B.wav,apa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,apa,apa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/038B.wav,ama,09M,09M,UCLP,CLP,ultrasuite_cleft,test,ama,ama
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/039B.wav,afa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,afa,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/040B.wav,awa,09M,09M,UCLP,CLP,ultrasuite_cleft,test,awa,awa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/041B.wav,iki,09M,09M,UCLP,CLP,ultrasuite_cleft,test,iki,iki
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/042B.wav,oko,09M,09M,UCLP,CLP,ultrasuite_cleft,test,oko,oko
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/043B.wav,iti,09M,09M,UCLP,CLP,ultrasuite_cleft,test,iti,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/044B.wav,oto,09M,09M,UCLP,CLP,ultrasuite_cleft,test,oto,oto
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/045B.wav,oto,09M,09M,UCLP,CLP,ultrasuite_cleft,test,oto,oto
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/046A.wav,swallow cor beg,09M,09M,UCLP,CLP,ultrasuite_cleft,test,swallow cor beg,"a sock, a tore, a chore, a chip"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/047A.wav,"a she, a kip, a sore, a chop",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a she a kip a sore a chop,"a she, a kip, a sore, a chop"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/048A.wav,"a chew, a shack, a ship, a cool",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a chew a shack a ship a cool,"a chew, a shack, a ship, a cool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/049A.wav,"a keep, a shoot, a chap, a suit",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a keep a shoot a chap a suit,"a keep, a shoot, a chap, a suit"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/050A.wav,"a core, a sip, a cop, a tool",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a core a sip a cop a tool,"a core, a sip, a cop, a tool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/051A.wav,"a tip, a top, a sea, a tan",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a tip a top a sea a tan,"a tip, a top, a sea, a tan"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/052A.wav,"a can, a cheer, a shock, a sack",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a can a cheer a shock a sack,"a can, a cheer, a shock, a sack"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/053A.wav,"a shore, a team",09M,09M,UCLP,CLP,ultrasuite_cleft,test,a shore a team,"a shore, a team"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/054C.wav,Jolly John's got a magic badge,09M,09M,UCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Naughty Neil saw a robin in a nest
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/055C.wav,The hamster scrambled up Stewart's sleeve,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,Tiny Tim is putting a hat on
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/056C.wav,The nasty boy tossed the basket into the box,09M,09M,UCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,My daddy mended a door
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/057C.wav,I saw Sam sitting on a bus,09M,09M,UCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/09M/Assessment/058C.wav,Funny Shaun is washing a dirty dish,09M,09M,UCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/001E.wav,swallow sag beg,25M,25M,CP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/002A.wav,1 2 3 4 5 6 7 8 9 10,25M,25M,CP,CLP,ultrasuite_cleft,test,one 2 3 4 5 6 7 8 9 10,1 2 3 4 5 6 7 8 9 10
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/003B.wav,ata,25M,25M,CP,CLP,ultrasuite_cleft,test,ata,ata
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/004B.wav,ana,25M,25M,CP,CLP,ultrasuite_cleft,test,ana,ana
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/005B.wav,ara,25M,25M,CP,CLP,ultrasuite_cleft,test,ara,ara
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/006B.wav,atha,25M,25M,CP,CLP,ultrasuite_cleft,test,atha,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/007B.wav,asa,25M,25M,CP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/008B.wav,asha,25M,25M,CP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/009B.wav,ala,25M,25M,CP,CLP,ultrasuite_cleft,test,ala,ala
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/010B.wav,aya,25M,25M,CP,CLP,ultrasuite_cleft,test,aya,aya
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/011B.wav,aka,25M,25M,CP,CLP,ultrasuite_cleft,test,aka,aka
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/012B.wav,acha,25M,25M,CP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/013A.wav,bang,25M,25M,CP,CLP,ultrasuite_cleft,test,bang,bang
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/014B.wav,apa,25M,25M,CP,CLP,ultrasuite_cleft,test,apa,apa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/015B.wav,ama,25M,25M,CP,CLP,ultrasuite_cleft,test,ama,ama
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/016B.wav,afa,25M,25M,CP,CLP,ultrasuite_cleft,test,afa,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/017B.wav,awa,25M,25M,CP,CLP,ultrasuite_cleft,test,awa,awa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/018B.wav,iki,25M,25M,CP,CLP,ultrasuite_cleft,test,iki,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/019B.wav,oko,25M,25M,CP,CLP,ultrasuite_cleft,test,oko,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/020B.wav,iti,25M,25M,CP,CLP,ultrasuite_cleft,test,iti,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/021B.wav,oto,25M,25M,CP,CLP,ultrasuite_cleft,test,oto,oto
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/022A.wav,"a sock, a tore, a chore, a chip",25M,25M,CP,CLP,ultrasuite_cleft,test,a sock a tore a chore a chip,"a sock, a tore, a chore, a chip"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/023A.wav,"a she, a kip, a sore, a chop",25M,25M,CP,CLP,ultrasuite_cleft,test,a she a kip a sore a chop,"a she, a kip, a sore, a chop"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/024A.wav,"a chew, a shack, a ship, a cool",25M,25M,CP,CLP,ultrasuite_cleft,test,a chew a shack a ship a cool,"a chew, a shack, a ship, a cool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/025A.wav,"a keep, a shoot, a chap, a suit",25M,25M,CP,CLP,ultrasuite_cleft,test,a keep a shoot a chap a suit,"a keep, a shoot, a chap, a suit"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/026A.wav,"a core, a sip, a cop, a tool",25M,25M,CP,CLP,ultrasuite_cleft,test,a core a sip a cop a tool,"a core, a sip, a cop, a tool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/027A.wav,"a tip, a top, a sea, a tan",25M,25M,CP,CLP,ultrasuite_cleft,test,a tip a top a sea a tan,"a tip, a top, a sea, a tan"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/028A.wav,"a can, a cheer, a shock, a sack",25M,25M,CP,CLP,ultrasuite_cleft,test,a can a cheer a shock a sack,"a can, a cheer, a shock, a sack"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/029A.wav,"a shore, a team",25M,25M,CP,CLP,ultrasuite_cleft,test,a shore a team,"a shore, a team"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/030A.wav,"a shore, a team",25M,25M,CP,CLP,ultrasuite_cleft,test,a shore a team,"a shore, a team"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/031C.wav,Naughty Neil saw a robin in a nest,25M,25M,CP,CLP,ultrasuite_cleft,test,naughty neil saw a robin in a nest,Naughty Neil saw a robin in a nest
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/032C.wav,Naughty Neil saw a robin in a nest,25M,25M,CP,CLP,ultrasuite_cleft,test,naughty neil saw a robin in a nest,Naughty Neil saw a robin in a nest
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/033C.wav,Tiny Tim is putting a hat on,25M,25M,CP,CLP,ultrasuite_cleft,test,tiny tim is putting a hat on,Tiny Tim is putting a hat on
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/034C.wav,My daddy mended a door,25M,25M,CP,CLP,ultrasuite_cleft,test,my daddy mended a door,My daddy mended a door
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/035C.wav,I saw Sam sitting on a bus,25M,25M,CP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/036C.wav,Funny Shaun is washing a dirty dish,25M,25M,CP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/037C.wav,Cheeky Charlie's watching a football match,25M,25M,CP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/038C.wav,Jolly John's got a magic badge,25M,25M,CP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/039C.wav,Happy Karen is making a cake,25M,25M,CP,CLP,ultrasuite_cleft,test,happy karen is making a cake,Happy Karen is making a cake
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/040C.wav,Baby Gary's got a bag of Lego,25M,25M,CP,CLP,ultrasuite_cleft,test,baby gary has got a bag of lego,Baby Gary's got a bag of Lego
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/041C.wav,The puppy is playing with a rope,25M,25M,CP,CLP,ultrasuite_cleft,test,the puppy is playing with a rope,Puppies playing with a rope
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/042C.wav,Bouncy Bob is a baby boy,25M,25M,CP,CLP,ultrasuite_cleft,test,bouncy bob is a baby boy,Bouncy Bob is a baby boy
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/043C.wav,The phone fell off the shelf,25M,25M,CP,CLP,ultrasuite_cleft,test,the phone fell off the shelf,The phone fell off the shelf
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/25M/Assessment/044C.wav,The hamster scrambled up Stewart's sleeve,25M,25M,CP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/001E.wav,swallow sag beg,26M,26M,BCLP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/002E.wav,swallow sag beg,26M,26M,BCLP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/003A.wav,1 2 3 4 5 6 7 8 9 10,26M,26M,BCLP,CLP,ultrasuite_cleft,test,one 2 3 4 5 6 7 8 9 10,1 2 3 4 5 6 7 8 9 10
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/004B.wav,ata,26M,26M,BCLP,CLP,ultrasuite_cleft,test,ata,ata
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/005B.wav,ana,26M,26M,BCLP,CLP,ultrasuite_cleft,test,ana,ana
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/006B.wav,ara,26M,26M,BCLP,CLP,ultrasuite_cleft,test,ara,ara
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/007B.wav,atha,26M,26M,BCLP,CLP,ultrasuite_cleft,test,atha,atha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/008B.wav,asa,26M,26M,BCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/009B.wav,asha,26M,26M,BCLP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/010B.wav,ala,26M,26M,BCLP,CLP,ultrasuite_cleft,test,ala,ala
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/011B.wav,aya,26M,26M,BCLP,CLP,ultrasuite_cleft,test,aya,aya
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/012B.wav,aka,26M,26M,BCLP,CLP,ultrasuite_cleft,test,aka,aka
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/013B.wav,acha,26M,26M,BCLP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/014A.wav,bang,26M,26M,BCLP,CLP,ultrasuite_cleft,test,bang,bang
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/015B.wav,apa,26M,26M,BCLP,CLP,ultrasuite_cleft,test,apa,apa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/016B.wav,ama,26M,26M,BCLP,CLP,ultrasuite_cleft,test,ama,ama
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/017B.wav,afa,26M,26M,BCLP,CLP,ultrasuite_cleft,test,afa,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/26M/Assessment/018B.wav,awa,26M,26M,BCLP,CLP,ultrasuite_cleft,test,awa,awa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/001E.wav,swallow sag beg,28F,28F,BCLP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/002A.wav,1 2 3 4 5 6 7 8 9 10,28F,28F,BCLP,CLP,ultrasuite_cleft,test,one 2 3 4 5 6 7 8 9 10,1 2 3 4 5 6 7 8 9 10
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/003B.wav,ata,28F,28F,BCLP,CLP,ultrasuite_cleft,test,ata,ata
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/004B.wav,ana,28F,28F,BCLP,CLP,ultrasuite_cleft,test,ana,ana
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/005B.wav,ara,28F,28F,BCLP,CLP,ultrasuite_cleft,test,ara,ara
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/006B.wav,atha,28F,28F,BCLP,CLP,ultrasuite_cleft,test,atha,atha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/007B.wav,asa,28F,28F,BCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/008B.wav,asha,28F,28F,BCLP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/009B.wav,ala,28F,28F,BCLP,CLP,ultrasuite_cleft,test,ala,ala
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/010B.wav,aya,28F,28F,BCLP,CLP,ultrasuite_cleft,test,aya,aya
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/011B.wav,aka,28F,28F,BCLP,CLP,ultrasuite_cleft,test,aka,aka
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/012B.wav,acha,28F,28F,BCLP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/013A.wav,bang,28F,28F,BCLP,CLP,ultrasuite_cleft,test,bang,bang
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/014B.wav,apa,28F,28F,BCLP,CLP,ultrasuite_cleft,test,apa,apa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/015B.wav,ama,28F,28F,BCLP,CLP,ultrasuite_cleft,test,ama,ama
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/016B.wav,afa,28F,28F,BCLP,CLP,ultrasuite_cleft,test,afa,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/017B.wav,awa,28F,28F,BCLP,CLP,ultrasuite_cleft,test,awa,awa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/018B.wav,iki,28F,28F,BCLP,CLP,ultrasuite_cleft,test,iki,iki
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/019B.wav,oko,28F,28F,BCLP,CLP,ultrasuite_cleft,test,oko,oko
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/020B.wav,iti,28F,28F,BCLP,CLP,ultrasuite_cleft,test,iti,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/021B.wav,oto,28F,28F,BCLP,CLP,ultrasuite_cleft,test,oto,oto
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/022A.wav,"a sock, a tore, a chore, a chip",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a sock a tore a chore a chip,"a sock, a tore, a chore, a chip"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/023A.wav,"a she, a kip, a sore, a chop",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a she a kip a sore a chop,"a she, a kip, a sore, a chop"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/024A.wav,"a chew, a shack, a ship, a cool",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a chew a shack a ship a cool,"a chew, a shack, a ship, a cool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/025A.wav,"a keep, a shoot, a chap, a suit",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a keep a shoot a chap a suit,"a keep, a shoot, a chap, a suit"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/026A.wav,"a core, a sip, a cop, a tool",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a core a sip a cop a tool,"a core, a sip, a cop, a tool"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/027A.wav,"a tip, a top, a sea, a tan",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a tip a top a sea a tan,"a tip, a top, a sea, a tan"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/028A.wav,"a can, a cheer, a shock, a sack",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a can a cheer a shock a sack,"a can, a cheer, a shock, a sack"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/029A.wav,"a shore, a team",28F,28F,BCLP,CLP,ultrasuite_cleft,test,a shore a team,"a shore, a team"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/030C.wav,Naughty Neil saw a robin in a nest,28F,28F,BCLP,CLP,ultrasuite_cleft,test,naughty neil saw a robin in a nest,Naughty Neil saw a robin in a nest
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/031C.wav,Tiny Tim is putting a hat on,28F,28F,BCLP,CLP,ultrasuite_cleft,test,tiny tim is putting a hat on,Tiny Tim is putting a hat on
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/032C.wav,My daddy mended a door,28F,28F,BCLP,CLP,ultrasuite_cleft,test,my daddy mended a door,My daddy mended a door
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/033C.wav,I saw Sam sitting on a bus,28F,28F,BCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/034C.wav,Funny Shaun is washing a dirty dish,28F,28F,BCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/035C.wav,Cheeky Charlie's watching a football match,28F,28F,BCLP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/036C.wav,Jolly John's got a magic badge,28F,28F,BCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/037C.wav,Happy Karen is making a cake,28F,28F,BCLP,CLP,ultrasuite_cleft,test,happy karen is making a cake,Happy Karen is making a cake
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/038C.wav,Baby Gary's got a bag of Lego,28F,28F,BCLP,CLP,ultrasuite_cleft,test,baby gary has got a bag of lego,Baby Gary's got a bag of Lego
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/039C.wav,The puppy is playing with a rope,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the puppy is playing with a rope,The puppy is playing with a rope
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/040C.wav,Bouncy Bob is a baby boy,28F,28F,BCLP,CLP,ultrasuite_cleft,test,bouncy bob is a baby boy,Bouncy Bob is a baby boy
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/041C.wav,The phone fell off the shelf,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the phone fell off the shelf,The phone fell off the shelf
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/042C.wav,The hamster scrambled up Stewart's sleeve,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/043C.wav,The nasty boy tossed the basket into the box,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/044E.wav,swallow sag end,28F,28F,BCLP,CLP,ultrasuite_cleft,test,swallow sag end,swallow cor end
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/045E.wav,swallow cor beg,28F,28F,BCLP,CLP,ultrasuite_cleft,test,swallow cor beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/046B.wav,asa,28F,28F,BCLP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/047B.wav,asha,28F,28F,BCLP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/048B.wav,acha,28F,28F,BCLP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/049C.wav,I saw Sam sitting on a bus,28F,28F,BCLP,CLP,ultrasuite_cleft,test,i saw sam sitting on a bus,I saw Sam sitting on a bus
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/050C.wav,Funny Shaun is washing a dirty dish,28F,28F,BCLP,CLP,ultrasuite_cleft,test,funny shaun is washing a dirty dish,Funny Shaun is washing a dirty dish
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/051C.wav,Cheeky Charlie's watching a football match,28F,28F,BCLP,CLP,ultrasuite_cleft,test,cheeky charlie is watching a football match,Cheeky Charlie's watching a football match
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/052C.wav,Jolly John's got a magic badge,28F,28F,BCLP,CLP,ultrasuite_cleft,test,jolly john has got a magic badge,Jolly John's got a magic badge
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/053C.wav,The hamster scrambled up Stewart's sleeve,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the hamster scrambled up stewart is sleeve,The hamster scrambled up Stewart's sleeve
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/054C.wav,The nasty boy tossed the basket into the box,28F,28F,BCLP,CLP,ultrasuite_cleft,test,the nasty boy tossed the basket into the box,The nasty boy tossed the basket into the box
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/28F/Assessment/055E.wav,swallow cor end,28F,28F,BCLP,CLP,ultrasuite_cleft,test,swallow cor end,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/001E.wav,swallow sag beg,34M,34M,CP,CLP,ultrasuite_cleft,test,swallow sag beg,swallow sag beg
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/002A.wav,1 2 3 4 5 6 7 8 9 10,34M,34M,CP,CLP,ultrasuite_cleft,test,one 2 3 4 5 6 7 8 9 10,1 2 3 4 5 6 7 8 9 10
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/003A.wav,1 2 3 4 5 6 7 8 9 10,34M,34M,CP,CLP,ultrasuite_cleft,test,one 2 3 4 5 6 7 8 9 10,1 2 3 4 5 6 7 8 9 10
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/004B.wav,ata,34M,34M,CP,CLP,ultrasuite_cleft,test,ata,ata
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/005B.wav,ana,34M,34M,CP,CLP,ultrasuite_cleft,test,ana,ana
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/006B.wav,ara,34M,34M,CP,CLP,ultrasuite_cleft,test,ara,ara
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/007B.wav,atha,34M,34M,CP,CLP,ultrasuite_cleft,test,atha,atha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/008B.wav,asa,34M,34M,CP,CLP,ultrasuite_cleft,test,asa,asa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/009B.wav,asha,34M,34M,CP,CLP,ultrasuite_cleft,test,asha,asha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/010B.wav,ala,34M,34M,CP,CLP,ultrasuite_cleft,test,ala,ala
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/011B.wav,aya,34M,34M,CP,CLP,ultrasuite_cleft,test,aya,aya
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/012B.wav,aka,34M,34M,CP,CLP,ultrasuite_cleft,test,aka,aka
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/013B.wav,acha,34M,34M,CP,CLP,ultrasuite_cleft,test,acha,acha
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/014A.wav,bang,34M,34M,CP,CLP,ultrasuite_cleft,test,bang,bang
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/015B.wav,apa,34M,34M,CP,CLP,ultrasuite_cleft,test,apa,apa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/016B.wav,ama,34M,34M,CP,CLP,ultrasuite_cleft,test,ama,ama
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/017B.wav,afa,34M,34M,CP,CLP,ultrasuite_cleft,test,afa,afa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/018B.wav,awa,34M,34M,CP,CLP,ultrasuite_cleft,test,awa,awa
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/019B.wav,iki,34M,34M,CP,CLP,ultrasuite_cleft,test,iki,iki
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/020B.wav,iki,34M,34M,CP,CLP,ultrasuite_cleft,test,iki,iki
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/021B.wav,oko,34M,34M,CP,CLP,ultrasuite_cleft,test,oko,oko
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/022B.wav,iti,34M,34M,CP,CLP,ultrasuite_cleft,test,iti,iti
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/023B.wav,oto,34M,34M,CP,CLP,ultrasuite_cleft,test,oto,oto
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/024A.wav,"a sock, a tore, a chore, a chip",34M,34M,CP,CLP,ultrasuite_cleft,test,a sock a tore a chore a chip,"a sock, a tore, a chore, a chip"
+/kaggle/working/raw_ultrasuite_cleft/core-cleft/core/34M/Assessment/025A.wav,"a she, a kip, a sore, a chop",34M,34M,CP,CLP,ultrasuite_cleft,test,a she a kip a sore a chop,I saw Sam sitting on a bus

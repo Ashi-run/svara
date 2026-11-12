@@ -9,6 +9,7 @@ import { getOrCreatePatientId } from "../../lib/patientId";
 import { getScoreStatus } from "../../lib/scoreLanguage";
 import ProfessionalRecorder from "../../components/ProfessionalRecorder";
 import TranscriptViewer from "../../components/TranscriptViewer";
+import VoiceCloneReplay from "../VoiceCloneReplay";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -174,9 +175,8 @@ export default function VoiceReconstruction({ onBack, navigate }) {
         cleft-adapted speech model.
       </p>
       <div className="stub-banner">
-        This screen shows real speech recognition only — it does not generate or fake
-        corrected audio. Voice reconstruction (hearing a clearer version in your own voice)
-        isn't built yet, so it isn't shown here as if it were.
+        Transcription and voice reconstruction are processed by the backend. Voice replay
+        requires a saved reference recording of at least 3 seconds.
       </div>
 
       {phase === "idle" && (
@@ -309,9 +309,20 @@ export default function VoiceReconstruction({ onBack, navigate }) {
           <div className="analysis-card">
             <span className="sentence-label">Your recording</span>
             <p className="exercise-sub" style={{ margin: "4px 0 8px" }}>
-              This is your unmodified recording, not corrected audio.
+              This is your unmodified recording.
             </p>
             <audio src={recorder.audioURL} controls style={{ width: "100%" }} />
+          </div>
+
+          <div className="analysis-card">
+            <span className="sentence-label">Voice reconstruction</span>
+            <p className="exercise-sub" style={{ margin: "4px 0 8px" }}>
+              Save a clear reference clip, then hear the corrected sentence in your voice.
+            </p>
+            <VoiceCloneReplay
+              recording={recorder.blobRef.current}
+              targetText={targetText.trim() || recognizedText}
+            />
           </div>
 
           {/* Collapsed by default - patients shouldn't need to see model

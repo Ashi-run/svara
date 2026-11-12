@@ -1,0 +1,7 @@
+Model,Overall WER (%),95% CI (speaker bootstrap),CP,UCLP,BCLP
+Base Whisper-Small,285.22,"[221.0, 414.7]",312.97,329.92,249.51
+Base Whisper-Small + prompt match,106.57,"[90.8, 141.1]",110.24,115.35,100.28
+LoRA (r=32),21.06,"[4.7, 32.8]",2.05,8.7,35.56
+LoRA (r=32) + prompt match,18.99,"[3.6, 30.5]",2.05,5.88,33.05
+DoRA (r=32),30.19,"[7.3, 50.8]",4.44,11.51,50.91
+DoRA (r=32) + prompt match,28.48,"[6.1, 49.5]",4.44,8.7,49.09

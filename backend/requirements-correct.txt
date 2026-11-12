@@ -1,0 +1,2 @@
+symspellpy>=6.7
+cmudict>=1.0

@@ -1,0 +1,7 @@
+raw_speaker_id,utterances,bucket,Base Whisper-Small,Base Whisper-Small + prompt match,LoRA (r=32),LoRA (r=32) + prompt match,DoRA (r=32),DoRA (r=32) + prompt match
+09M,58,UCLP,296.8,88.4,22.4,22.4,21.6,21.6
+14F,71,BCLP,329.93,113.49,28.62,27.96,30.92,30.26
+15F,57,UCLP,377.02,95.16,2.42,2.42,2.82,2.82
+20F,49,CP,224.55,81.36,1.36,1.36,1.36,1.36
+26M,18,BCLP,1087.1,445.16,6.45,6.45,3.23,3.23
+31F,57,CP,289.37,83.86,1.18,1.18,1.18,1.18

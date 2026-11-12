@@ -1,0 +1,377 @@
+wav_path,raw_speaker_id,cleft_type,group,transcript,ref_norm,hyp_norm,S,D,I,N
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_001.wav,ES1,control,control,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_002.wav,ES1,control,control,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_003.wav,ES1,control,control,bob is a baby boy,bob is a baby boy,the zebra lives at the zoo,5,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_004.wav,ES1,control,control,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_005.wav,ES1,control,control,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_010.wav,ES1,control,control,take teddy to town,take teddy to town,take teddy to town,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_011.wav,ES1,control,control,do it for daddy,do it for daddy,do it for daddy,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_013.wav,ES1,control,control,give kate a cookie,give kate a cookie,give kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_018.wav,ES1,control,control,go get in a wagon,go get in a wagon,go get in a wagon,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_019.wav,ES1,control,control,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_020.wav,ES1,control,control,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_021.wav,ES1,control,control,i like ice cream,i like ice cream,i like ice cream,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_023-2.wav,ES1,control,control,i have five fingers,i have 5 fingers,the feather fell off the leaf,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_023.wav,ES1,control,control,i have five fingers,i have 5 fingers,i have 5 fingers,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_024.wav,ES1,control,control,feed the fish,feed the fish,she goes to the show,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_027.wav,ES1,control,control,viki drives a van,viki drives a van,viki drives a van,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_028.wav,ES1,control,control,something smells funny,something smells funny,something smells funny,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_039.wav,ES1,control,control,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_051.wav,ES1,control,control,i see sun,i see sun,i see the sky,1,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_053.wav,ES1,control,control,sissy sees the stars,sissy sees the stars,i see the stars,2,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_054.wav,ES1,control,control,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_056.wav,ES1,control,control,see the busy bees,see the busy bees,see the busy bees,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_058.wav,ES1,control,control,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_059.wav,ES1,control,control,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_060.wav,ES1,control,control,sixty six sixty six sixty six,666666,66,1,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_062.wav,ES1,control,control,jimme and charlie chew gum,jimme and charlie chew gum,jim and charlie chew gum,1,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_064.wav,ES1,control,control,chase the chickens,chase the chickens,chase the chickens,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_065.wav,ES1,control,control,choo choo train,choo choo train,choo choo,0,1,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_073.wav,ES1,control,control,jhonny told a joke,jhonny told a joke,jhonny told a joke,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_080.wav,ES1,control,control,hanna hurt her  hand,hanna hurt her hand,hanna hurt her hand,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_081.wav,ES1,control,control,where is the way home,where is the way home,where is the way home,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_082.wav,ES1,control,control,mama makes muffins,mama makes muffins,mama makes muffins,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_083.wav,ES1,control,control,no one is comming,no one is comming,no one is comming,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_084.wav,ES1,control,control,mary knew no one,mary knew no one,mary knew no one,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_088.wav,ES1,control,control,roll the carpet,roll the carpet,roll the carpet,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_091.wav,ES1,control,control,theach me to sing,theach me to sing,theach me to sing,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_092.wav,ES1,control,control,i do we do you do,i do we do you do,i do we do you do,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/ES1_c/ES1_NH_094.wav,ES1,control,control,i stay on a train,i stay on a train,i stay on a train,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_001.wav,GR,control,control,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_003.wav,GR,control,control,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_004.wav,GR,control,control,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_005.wav,GR,control,control,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_018.wav,GR,control,control,go get in a wagon,go get in a wagon,go get in a wagon,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_019.wav,GR,control,control,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_020.wav,GR,control,control,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_021.wav,GR,control,control,i like ice cream,i like ice cream,i like ice cream,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_023.wav,GR,control,control,i have five fingers,i have 5 fingers,i have 5 fingers,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_024.wav,GR,control,control,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_025.wav,GR,control,control,very funny,very funny,very funny,0,0,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_026.wav,GR,control,control,i can laugh,i can laugh,jack told a joke,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_027.wav,GR,control,control,viki drives a van,viki drives a van,viki drives a bus,1,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_028.wav,GR,control,control,something smells funny,something smells funny,something smells funny,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_033.wav,GR,control,control,fifty fifty,5050,5050,0,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_039.wav,GR,control,control,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_051.wav,GR,control,control,i see sun,i see sun,i see the sky,1,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_052.wav,GR,control,control,i see the sky,i see the sky,i see the sky,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_053.wav,GR,control,control,sissy sees the stars,sissy sees the stars,sissy sees the stars,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_054.wav,GR,control,control,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_055.wav,GR,control,control,shine the shoes,shine the shoes,shine the shoes,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_056.wav,GR,control,control,see the busy bees,see the busy bees,see the busy bees,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_057.wav,GR,control,control,this is tuesday,this is tuesday,this is tuesday,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_058.wav,GR,control,control,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_059.wav,GR,control,control,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_064.wav,GR,control,control,chase the chickens,chase the chickens,chase the chickens,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/GR_c/GR_NH_065.wav,GR,control,control,choo choo train,choo choo train,choo choo train,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_001.wav,JL,control,control,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_002.wav,JL,control,control,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_005.wav,JL,control,control,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_010.wav,JL,control,control,take teddy to town,take teddy to town,take teddy to town,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_011.wav,JL,control,control,do it for daddy,do it for daddy,do it for daddy,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_018.wav,JL,control,control,go get in a wagon,go get in a wagon,go get in a wagon,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_019.wav,JL,control,control,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_024.wav,JL,control,control,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_027.wav,JL,control,control,viki drives a van,viki drives a van,viki drives a van,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_053.wav,JL,control,control,sissy sees the stars,sissy sees the stars,i see the stars,2,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_054.wav,JL,control,control,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_060.wav,JL,control,control,sixty six sixty six sixty six,666666,66,1,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/JL_c/JL_NH_082.wav,JL,control,control,mama makes muffins,mama makes muffins,mama makes muffins,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_001.wav,SH,control,control,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_002.wav,SH,control,control,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_003.wav,SH,control,control,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_004.wav,SH,control,control,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_005.wav,SH,control,control,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_010.wav,SH,control,control,take teddy to town,take teddy to town,take teddy to town,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_011.wav,SH,control,control,do it for daddy,do it for daddy,do it for daddy,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_012.wav,SH,control,control,today is a good day,today is a good day,today is a good day,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_013.wav,SH,control,control,give kate a cookie,give kate a cookie,give kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_018.wav,SH,control,control,go get in a wagon,go get in a wagon,go get in a wagon,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_019.wav,SH,control,control,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_020.wav,SH,control,control,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_021.wav,SH,control,control,i like ice cream,i like ice cream,i like ice cream,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_023.wav,SH,control,control,i have five fingers,i have 5 fingers,i have 5 fingers,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_024.wav,SH,control,control,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_025.wav,SH,control,control,very funny,very funny,very funny,0,0,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_026.wav,SH,control,control,i can laugh,i can laugh,i can laugh,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_027.wav,SH,control,control,viki drives a van,viki drives a van,viki drives a van,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_028.wav,SH,control,control,something smells funny,something smells funny,something smells funny,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_033.wav,SH,control,control,fifty fifty,5050,5050,0,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_039.wav,SH,control,control,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_051.wav,SH,control,control,i see sun,i see sun,i see the sky,1,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_052.wav,SH,control,control,i see the sky,i see the sky,talk to teddy,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_053.wav,SH,control,control,sissy sees the stars,sissy sees the stars,sissy sees the stars,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/control_8k_norm/SH_c/SH_NH_054.wav,SH,control,control,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_004.wav,CN,mild,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_006.wav,CN,mild,hyper,baby bottle baby bottle,baby bottle baby bottle,baby bottle baby bottle,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_007.wav,CN,mild,hyper,papa will play ball,papa will play ball,papa will play ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_008.wav,CN,mild,hyper,pop the big bubble,pop the big bubble,pop the big bubble,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_009.wav,CN,mild,hyper,the puppy will pull a rope,the puppy will pull a rope,the puppy will pull a rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_012.wav,CN,mild,hyper,today is a good day,today is a good day,today will be a good day,1,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_014.wav,CN,mild,hyper,talk to teddy,talk to teddy,talk to teddy,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_015.wav,CN,mild,hyper,dig to daddy,dig to daddy,dig to daddy,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_019.wav,CN,mild,hyper,big red truck,big red truck,very fresh fruit,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_020.wav,CN,mild,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_022.wav,CN,mild,hyper,i like gold,i like gold,i like cake,1,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_024.wav,CN,mild,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_030.wav,CN,mild,hyper,very fresh fruit,very fresh fruit,baby bottle baby bottle,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_031.wav,CN,mild,hyper,i like to laugh,i like to laugh,i like to laugh,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_032.wav,CN,mild,hyper,the feather fell off the leaf,the feather fell off the leaf,the feather fell off the leaf,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_033.wav,CN,mild,hyper,fifty fifty,5050,5050,0,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_034.wav,CN,mild,hyper,billy bob will play ball,billy bob will play ball,bobby and bill play ball,3,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_035.wav,CN,mild,hyper,get kate a cookie,get kate a cookie,get kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_036.wav,CN,mild,hyper,go get in a car,go get in a car,she went shopping,3,2,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_037.wav,CN,mild,hyper,i have a fire fly,i have a fire fly,i have a fire fly,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_038.wav,CN,mild,hyper,viki drives a bus,viki drives a bus,viki drives a bus,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_052.wav,CN,mild,hyper,i see the sky,i see the sky,i see the sky,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_053.wav,CN,mild,hyper,sissy sees the stars,sissy sees the stars,i see the sky,3,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_056.wav,CN,mild,hyper,see the busy bees,see the busy bees,you ran a long mile,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_057.wav,CN,mild,hyper,this is tuesday,this is tuesday,this is tuesday,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_058.wav,CN,mild,hyper,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_059.wav,CN,mild,hyper,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_060.wav,CN,mild,hyper,sixty six sixty six sixty six,666666,she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says she says,1,0,47,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_061.wav,CN,mild,hyper,jack told a joke,jack told a joke,she goes to the show,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_066.wav,CN,mild,hyper,will jeff chew,will jeff chew,where is the way home,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_067.wav,CN,mild,hyper,chocolate chip cookie,chocolate chip cookie,shine the shoes,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_068.wav,CN,mild,hyper,check the child,check the child,wash the shoes,2,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_069.wav,CN,mild,hyper,choo choo,choo choo,i love caramel,2,0,1,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_070.wav,CN,mild,hyper,she goes to the show,she goes to the show,she goes to the show,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_071.wav,CN,mild,hyper,i see the stars,i see the stars,i see the stars,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/CN_h/CN_HN_072.wav,CN,mild,hyper,wash the shoes,wash the shoes,wash the shoes,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_001.wav,ES1,mild,hyper,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_002.wav,ES1,mild,hyper,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_003.wav,ES1,mild,hyper,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_004.wav,ES1,mild,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_005.wav,ES1,mild,hyper,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_010.wav,ES1,mild,hyper,take teddy to town,take teddy to town,billy bob will play ball,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_011.wav,ES1,mild,hyper,do it for daddy,do it for daddy,do it for daddy,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_013.wav,ES1,mild,hyper,give kate a cookie,give kate a cookie,the puppy plays with the rope,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_018.wav,ES1,mild,hyper,go get in a wagon,go get in a wagon,hanna hurt her hand,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_019.wav,ES1,mild,hyper,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_020.wav,ES1,mild,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_021.wav,ES1,mild,hyper,i like ice cream,i like ice cream,she went shopping,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_023.wav,ES1,mild,hyper,i have five fingers,i have 5 fingers,i have 5 fingers,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_024.wav,ES1,mild,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_027.wav,ES1,mild,hyper,viki drives a van,viki drives a van,the zebra lives at zoo,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_028.wav,ES1,mild,hyper,something smells funny,something smells funny,something smells funny,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_033.wav,ES1,mild,hyper,fifty fifty,5050,5050,0,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_039.wav,ES1,mild,hyper,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_051.wav,ES1,mild,hyper,i see sun,i see sun,chase the chickens,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_053.wav,ES1,mild,hyper,sissy sees the stars,sissy sees the stars,she goes to the show,3,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_054.wav,ES1,mild,hyper,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_056.wav,ES1,mild,hyper,see the busy bees,see the busy bees,see the busy bees,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_058.wav,ES1,mild,hyper,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_059.wav,ES1,mild,hyper,i like cheese pizza,i like cheese pizza,i like to laugh,2,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_060.wav,ES1,mild,hyper,sixty six sixty six sixty six,666666,i see the sky,1,0,3,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_062.wav,ES1,mild,hyper,jimme and charlie chew gum,jimme and charlie chew gum,jim and charlie chew gum,1,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_064.wav,ES1,mild,hyper,chase the chickens,chase the chickens,where is the way home,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_065.wav,ES1,mild,hyper,choo choo train,choo choo train,i can laugh,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_073.wav,ES1,mild,hyper,jhonny told a joke,jhonny told a joke,the puppy plays with the rope,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_080.wav,ES1,mild,hyper,hanna hurt her  hand,hanna hurt her hand,hanna hurt her hand,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_081.wav,ES1,mild,hyper,where is the way home,where is the way home,where is the way home,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_082.wav,ES1,mild,hyper,mama makes muffins,mama makes muffins,mama makes muffins,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_083.wav,ES1,mild,hyper,no one is comming,no one is comming,no one is comming,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_084.wav,ES1,mild,hyper,mary knew no one,mary knew no one,mary knew no one,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_088.wav,ES1,mild,hyper,roll the carpet,roll the carpet,i love caramel,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_091.wav,ES1,mild,hyper,theach me to sing,theach me to sing,i stay on a train,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_092.wav,ES1,mild,hyper,i do we do you do,i do we do you do,i do we do you do,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ES1_h/ES1_HN_094.wav,ES1,mild,hyper,i stay on a train,i stay on a train,i see the sky,3,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_001.wav,GC,severe,hyper,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_002.wav,GC,severe,hyper,bobby and bill play ball,bobby and bill play ball,jimme and charlie chew gum,4,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_003.wav,GC,severe,hyper,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_004.wav,GC,severe,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_005.wav,GC,severe,hyper,papa(popye) plays base ball,papa plays base ball,choo choo,2,2,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_010.wav,GC,severe,hyper,take teddy to town,take teddy to town,the feather fell off the leaf,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_011.wav,GC,severe,hyper,do it for daddy,do it for daddy,take teddy to town,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_012.wav,GC,severe,hyper,today is a good day,today is a good day,dig to daddy,3,2,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_013.wav,GC,severe,hyper,give kate a cookie,give kate a cookie,give kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_018.wav,GC,severe,hyper,go get in a wagon,go get in a wagon,go get in a wagon,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_019.wav,GC,severe,hyper,big red truck,big red truck,where is the way home,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_020.wav,GC,severe,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_021.wav,GC,severe,hyper,i like ice cream,i like ice cream,i like ice cream,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_023.wav,GC,severe,hyper,i have five fingers,i have 5 fingers,i have 5 fingers,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_024.wav,GC,severe,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_025.wav,GC,severe,hyper,very funny,very funny,very funny,0,0,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_026.wav,GC,severe,hyper,i can laugh,i can laugh,i stay on a train,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_027.wav,GC,severe,hyper,viki drives a van,viki drives a van,the zebra lives at zoo,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_028.wav,GC,severe,hyper,something smells funny,something smells funny,i have 5 fingers,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_033.wav,GC,severe,hyper,fifty fifty,5050,66,1,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_039.wav,GC,severe,hyper,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_051.wav,GC,severe,hyper,i see sun,i see sun,i see the sky,1,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_052.wav,GC,severe,hyper,i see the sky,i see the sky,bob is a baby boy,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_053.wav,GC,severe,hyper,sissy sees the stars,sissy sees the stars,see the busy bees,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_054.wav,GC,severe,hyper,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_055.wav,GC,severe,hyper,shine the shoes,shine the shoes,wash the shoes,1,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_056.wav,GC,severe,hyper,see the busy bees,see the busy bees,hanna hurt her hand,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_057.wav,GC,severe,hyper,this is tuesday,this is tuesday,this is tuesday,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_058.wav,GC,severe,hyper,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_059.wav,GC,severe,hyper,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_060.wav,GC,severe,hyper,sixty six sixty six sixty six,666666,,0,1,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_062.wav,GC,severe,hyper,jimme and charlie chew gum,jimme and charlie chew gum,you ran a long mile,5,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_063.wav,GC,severe,hyper,the children watch soccer match,the children watch soccer match,the children watch soccer match,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_064.wav,GC,severe,hyper,chase the chickens,chase the chickens,she goes to the show,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_065.wav,GC,severe,hyper,choo choo train,choo choo train,she goes to the show,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GC_h/GC_HN_073.wav,GC,severe,hyper,jhonny told a joke,jhonny told a joke,i see the sky,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_001.wav,GR,moderate,hyper,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_002.wav,GR,moderate,hyper,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_003.wav,GR,moderate,hyper,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_004.wav,GR,moderate,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_005.wav,GR,moderate,hyper,papa(popye) plays base ball,papa plays base ball,papa plays base ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_018.wav,GR,moderate,hyper,go get in a wagon,go get in a wagon,today will be a good day,4,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_019.wav,GR,moderate,hyper,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_020.wav,GR,moderate,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_021.wav,GR,moderate,hyper,i like ice cream,i like ice cream,i like ice cream,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_023.wav,GR,moderate,hyper,i have five fingers,i have 5 fingers,feed the fish,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_024.wav,GR,moderate,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_025.wav,GR,moderate,hyper,very funny,very funny,very funny,0,0,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_026.wav,GR,moderate,hyper,i can laugh,i can laugh,mary knew no one,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_027.wav,GR,moderate,hyper,viki drives a van,viki drives a van,viki drives a van,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_028.wav,GR,moderate,hyper,something smells funny,something smells funny,something smells funny,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_033.wav,GR,moderate,hyper,fifty fifty,5050,wash the shoes,1,0,2,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_039.wav,GR,moderate,hyper,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_051.wav,GR,moderate,hyper,i see sun,i see sun,i see the sky,1,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_052.wav,GR,moderate,hyper,i see the sky,i see the sky,talk to teddy,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_053.wav,GR,moderate,hyper,sissy sees the stars,sissy sees the stars,sissy sees the stars,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_054.wav,GR,moderate,hyper,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_055.wav,GR,moderate,hyper,shine the shoes,shine the shoes,shine the shoes,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_056.wav,GR,moderate,hyper,see the busy bees,see the busy bees,go get in a car,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_057.wav,GR,moderate,hyper,this is tuesday,this is tuesday,this is tuesday,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_058.wav,GR,moderate,hyper,the zebra lives at zoo,the zebra lives at zoo,hanna hurt her hand,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_059.wav,GR,moderate,hyper,i like cheese pizza,i like cheese pizza,i like to laugh,2,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_064.wav,GR,moderate,hyper,chase the chickens,chase the chickens,chase the chickens,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/GR_h/GR_HN_065.wav,GR,moderate,hyper,choo choo train,choo choo train,trtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtrtr,1,2,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_004-2.wav,JD,severe,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_004.wav,JD,severe,hyper,buy baby a bib,buy baby a bib,very funny,2,2,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_006.wav,JD,severe,hyper,baby bottle baby bottle,baby bottle baby bottle,i do we do you do,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_007-2.wav,JD,severe,hyper,papa will play ball,papa will play ball,papa will play ball,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_007.wav,JD,severe,hyper,papa will play ball,papa will play ball,no one is comming,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_008-2.wav,JD,severe,hyper,pop the big bubble,pop the big bubble,pop the big bubble,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_008.wav,JD,severe,hyper,pop the big bubble,pop the big bubble,no one is comming,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_009-2.wav,JD,severe,hyper,the puppy will pull a rope,the puppy will pull a rope,the puppy plays with the rope,3,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_009.wav,JD,severe,hyper,the puppy will pull a rope,the puppy will pull a rope,jim and charlie chew gum,5,1,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_011.wav,JD,severe,hyper,do it for daddy,do it for daddy,today is a good day,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_012.wav,JD,severe,hyper,today is a good day,today is a good day,i do we do you do,5,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_014-2.wav,JD,severe,hyper,talk to teddy,talk to teddy,roll the carpet,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_014.wav,JD,severe,hyper,talk to teddy,talk to teddy,aron lives in an igloo,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_015-2.wav,JD,severe,hyper,dig to daddy,dig to daddy,get kate a cookie,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_015.wav,JD,severe,hyper,dig to daddy,dig to daddy,you ran a long mile,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_016.wav,JD,severe,hyper,today will be a good day,today will be a good day,today will be a good day,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_019-2.wav,JD,severe,hyper,big red truck,big red truck,get kate a cookie,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_019.wav,JD,severe,hyper,big red truck,big red truck,mama makes muffins,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_020-2.wav,JD,severe,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_020.wav,JD,severe,hyper,i like cake,i like cake,i do we do you do,2,0,3,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_022.wav,JD,severe,hyper,i like gold,i like gold,i like gold,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_024-2.wav,JD,severe,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_024.wav,JD,severe,hyper,feed the fish,feed the fish,aron lives in an igloo,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_027.wav,JD,severe,hyper,viki drives a van,viki drives a van,viki drives a bus,1,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_029.wav,JD,severe,hyper,i have a firefly,i have a firefly,i have a fire fly,1,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_030-2.wav,JD,severe,hyper,very fresh fruit,very fresh fruit,give kate a cookie,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_030.wav,JD,severe,hyper,very fresh fruit,very fresh fruit,mary knew no one,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_031-2.wav,JD,severe,hyper,i like to laugh,i like to laugh,i like to laugh,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_031.wav,JD,severe,hyper,i like to laugh,i like to laugh,i do we do you do,3,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_032-2.wav,JD,severe,hyper,the feather fell off the leaf,the feather fell off the leaf,i stay on a train,5,1,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_032.wav,JD,severe,hyper,the feather fell off the leaf,the feather fell off the leaf,wash the shoes,2,3,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_033-2.wav,JD,severe,hyper,fifty fifty,5050,i see the sky,1,0,3,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_033.wav,JD,severe,hyper,fifty fifty,5050,mary knew no one,1,0,3,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_035-2.wav,JD,severe,hyper,get kate a cookie,get kate a cookie,get kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_035.wav,JD,severe,hyper,get kate a cookie,get kate a cookie,i do we do you do,4,0,2,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_036-2.wav,JD,severe,hyper,go get in a car,go get in a car,go get in a car,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_036.wav,JD,severe,hyper,go get in a car,go get in a car,i stay on a train,4,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_037.wav,JD,severe,hyper,i have a fire fly,i have a fire fly,i have a fire fly,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_038.wav,JD,severe,hyper,viki drives a bus,viki drives a bus,viki drives a bus,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_052-2.wav,JD,severe,hyper,i see the sky,i see the sky,i like gold,2,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_052.wav,JD,severe,hyper,i see the sky,i see the sky,i see sun,1,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_053-2.wav,JD,severe,hyper,sissy sees the stars,sissy sees the stars,viki drives a bus,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_053.wav,JD,severe,hyper,sissy sees the stars,sissy sees the stars,mary knew no one,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_056-2.wav,JD,severe,hyper,see the busy bees,see the busy bees,i like cake,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_056.wav,JD,severe,hyper,see the busy bees,see the busy bees,today is a good day,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_057-2.wav,JD,severe,hyper,this is tuesday,this is tuesday,this is tuesday,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_057.wav,JD,severe,hyper,this is tuesday,this is tuesday,i do we do you do,3,0,3,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_058-2.wav,JD,severe,hyper,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at zoo,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_058.wav,JD,severe,hyper,the zebra lives at zoo,the zebra lives at zoo,mary knew no one,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_059-2.wav,JD,severe,hyper,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_059.wav,JD,severe,hyper,i like cheese pizza,i like cheese pizza,i have 5 fingers,3,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_060-2.wav,JD,severe,hyper,sixty six,66,today is a good day,1,0,4,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_060-3.wav,JD,severe,hyper,sixty six,66,i like ice cream,1,0,3,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_060.wav,JD,severe,hyper,sixty six,66,aron lives in an igloo,1,0,4,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_061-2.wav,JD,severe,hyper,jack told a joke,jack told a joke,chocolate chip cookie,3,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_061.wav,JD,severe,hyper,jack told a joke,jack told a joke,mary knew no one,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_066-2.wav,JD,severe,hyper,will jeff chew,will jeff chew,the zebra lives at the zoo,3,0,3,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_066.wav,JD,severe,hyper,will jeff chew,will jeff chew,you ran a long mile,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_067-2.wav,JD,severe,hyper,chocolate chip cookie,chocolate chip cookie,she goes to the show,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_067.wav,JD,severe,hyper,chocolate chip cookie,chocolate chip cookie,mary knew no one,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_068-2.wav,JD,severe,hyper,check the child,check the child,get kate a cookie,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_068.wav,JD,severe,hyper,check the child,check the child,wash the shoes,2,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_069-2.wav,JD,severe,hyper,choo choo,choo choo,i see the sky,2,0,2,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_069.wav,JD,severe,hyper,choo choo,choo choo,mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm,1,1,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_070-2.wav,JD,severe,hyper,she goes to the show,she goes to the show,she goes to the show,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_070.wav,JD,severe,hyper,she goes to the show,she goes to the show,mary knew no one,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_071.wav,JD,severe,hyper,i see the stars,i see the stars,i see sun,1,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_072-2.wav,JD,severe,hyper,wash the shoes,wash the shoes,wash the shoes,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JD_h/JD_HN_072.wav,JD,severe,hyper,wash the shoes,wash the shoes,theach me to sing,3,0,1,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_001.wav,JL,severe,hyper,put the baby in the buggy,put the baby in the buggy,i do we do you do,6,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_002.wav,JL,severe,hyper,bobby and bill play ball,bobby and bill play ball,she goes to the show,5,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_005.wav,JL,severe,hyper,papa(popye) plays base ball,papa plays base ball,i have 5 fingers,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_010.wav,JL,severe,hyper,take teddy to town,take teddy to town,i stay on a train,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_011.wav,JL,severe,hyper,do it for daddy,do it for daddy,you ran a long mile,4,0,1,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_018.wav,JL,severe,hyper,go get in a wagon,go get in a wagon,do it for daddy,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_019.wav,JL,severe,hyper,big red truck,big red truck,where is the way home,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_024.wav,JL,severe,hyper,feed the fish,feed the fish,she goes to the show,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_027.wav,JL,severe,hyper,viki drives a van,viki drives a van,no one is comming,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_053.wav,JL,severe,hyper,sissy sees the stars,sissy sees the stars,i see the sky,3,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_054.wav,JL,severe,hyper,she went shopping,she went shopping,i stay on a train,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_060.wav,JL,severe,hyper,sixty six sixty six sixty six,666666,feed the fish,1,0,2,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/JL_h/JL_HN_082.wav,JL,severe,hyper,mama makes muffins,mama makes muffins,mama makes muffins,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_001.wav,MO,moderate,hyper,put the baby in the buggy,put the baby in the buggy,put the baby in the buggy,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_002.wav,MO,moderate,hyper,bobby and bill play ball,bobby and bill play ball,bobby and bill play ball,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_003.wav,MO,moderate,hyper,bob is a baby boy,bob is a baby boy,bob is a baby boy,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_004.wav,MO,moderate,hyper,buy baby a bib,buy baby a bib,buy baby a bib,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_005.wav,MO,moderate,hyper,papa(popye) plays base ball,papa plays base ball,papa will play ball,2,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_0053.wav,MO,moderate,hyper,sissy sees the stars,sissy sees the stars,wash the shoes,2,1,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_010.wav,MO,moderate,hyper,take teddy to town,take teddy to town,take teddy to town,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_011.wav,MO,moderate,hyper,do it for daddy,do it for daddy,do it for daddy,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_013.wav,MO,moderate,hyper,give kate a cookie,give kate a cookie,get kate a cookie,1,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_018.wav,MO,moderate,hyper,go get in a wagon,go get in a wagon,i see the stars,4,1,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_039.wav,MO,moderate,hyper,the puppy plays with the rope,the puppy plays with the rope,the puppy plays with the rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_051.wav,MO,moderate,hyper,i see sun,i see sun,i have a fire fly,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_054.wav,MO,moderate,hyper,she went shopping,she went shopping,she went shopping,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_055.wav,MO,moderate,hyper,shine the shoes,shine the shoes,roll the carpet,2,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_056.wav,MO,moderate,hyper,see the busy bees,see the busy bees,see the busy bees,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_058.wav,MO,moderate,hyper,the zebra lives at zoo,the zebra lives at zoo,the zebra lives at the zoo,0,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_062.wav,MO,moderate,hyper,jimme and charlie chew gum,jimme and charlie chew gum,jim and charlie chew gum,1,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_063.wav,MO,moderate,hyper,the children watch soccer match,the children watch soccer match,the children watch soccer match,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_064.wav,MO,moderate,hyper,chase the chickens,chase the chickens,i can laugh,3,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_065.wav,MO,moderate,hyper,choo choo train,choo choo train,i stay on a train,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_082.wav,MO,moderate,hyper,mama makes muffins,mama makes muffins,mama makes muffins,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_083.wav,MO,moderate,hyper,no one is comming,no one is comming,no one is comming,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/MO_h/MO_HN_084.wav,MO,moderate,hyper,mary knew no one,mary knew no one,mary knew no one,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_008.wav,ZD,moderate,hyper,pop the big bubble,pop the big bubble,pop the big bubble,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_009.wav,ZD,moderate,hyper,the puppy will pull a rope,the puppy will pull a rope,the puppy will pull a rope,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_014.wav,ZD,moderate,hyper,talk to teddy,talk to teddy,talk to teddy,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_015.wav,ZD,moderate,hyper,dig to daddy,dig to daddy,talk to teddy,2,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_016.wav,ZD,moderate,hyper,today will be a good day,today will be a good day,the feather fell off the leaf,6,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_019.wav,ZD,moderate,hyper,big red truck,big red truck,big red truck,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_020.wav,ZD,moderate,hyper,i like cake,i like cake,i like cake,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_024.wav,ZD,moderate,hyper,feed the fish,feed the fish,feed the fish,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_031.wav,ZD,moderate,hyper,i like to laugh,i like to laugh,i like to laugh,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_032.wav,ZD,moderate,hyper,the feather fell off the leaf,the feather fell off the leaf,the feather fell off the leaf,0,0,0,6
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_033.wav,ZD,moderate,hyper,fifty fifty,5050,papa will play ball,1,0,3,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_034.wav,ZD,moderate,hyper,billy bob will play ball,billy bob will play ball,the feather fell off the leaf,5,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_035.wav,ZD,moderate,hyper,get kate a cookie,get kate a cookie,get kate a cookie,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_036.wav,ZD,moderate,hyper,go get in a car,go get in a car,go get in a car,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_037.wav,ZD,moderate,hyper,i have a fire fly,i have a fire fly,i have a fire fly,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_038.wav,ZD,moderate,hyper,viki drives a bus,viki drives a bus,theach me to sing,4,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_052.wav,ZD,moderate,hyper,i see the sky,i see the sky,i see the stars,1,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_053.wav,ZD,moderate,hyper,sissy sees the stars,sissy sees the stars,sissy sees the stars,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_056.wav,ZD,moderate,hyper,see the busy bees,see the busy bees,see the busy bees,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_057.wav,ZD,moderate,hyper,this is tuesday,this is tuesday,today is a good day,2,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_058.wav,ZD,moderate,hyper,the zebra lives at zoo,the zebra lives at zoo,put the baby in the buggy,4,0,1,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_059.wav,ZD,moderate,hyper,i like cheese pizza,i like cheese pizza,i like cheese pizza,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_060.wav,ZD,moderate,hyper,sixty six sixty six sixty six,666666,666666,0,0,0,1
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_061.wav,ZD,moderate,hyper,jack told a joke,jack told a joke,jack told a joke,0,0,0,4
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_066.wav,ZD,moderate,hyper,will jeff chew,will jeff chew,she goes to the show,3,0,2,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_067.wav,ZD,moderate,hyper,chocolate chip cookie,chocolate chip cookie,chocolate chip cookie,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_068.wav,ZD,moderate,hyper,check the child,check the child,check the child,0,0,0,3
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_069.wav,ZD,moderate,hyper,choo choo,choo choo,choo choo,0,0,0,2
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_070.wav,ZD,moderate,hyper,she goes to the show,she goes to the show,she goes to the show,0,0,0,5
+/kaggle/input/datasets/aashiiiiiiiiiiiiii/nmcpc-cleft-data/HYP_data_all_4-10-19/hyper_8k_norm/ZD_h/ZD_HN_071.wav,ZD,moderate,hyper,i see the stars,i see the stars,i see the stars,0,0,0,4

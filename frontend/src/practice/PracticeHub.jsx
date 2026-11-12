@@ -14,6 +14,7 @@ import {
   PawPrint,
   PlayCircle,
   Gem,
+  Volume2,
 } from "lucide-react";
 import PhonemeReview from "./exercises/PhonemeReview";
 import MPTTimer from "./exercises/MPTTimer";
@@ -65,6 +66,13 @@ const GROUPS = [
         description: "See how the app understood your last recording.",
         icon: Sparkles,
         accent: "qa-teal",
+      },
+      {
+        id: "voice-reconstruction",
+        title: "Voice Reconstruction",
+        description: "Hear a corrected sentence spoken in your saved voice.",
+        icon: Volume2,
+        accent: "qa-coral",
       },
       {
         id: "speech-mirror",
@@ -169,6 +177,7 @@ const EXERCISE_COMPONENTS = {
   "mpt-timer": MPTTimer,
   hypernasality: HypernasalityMeter,
   "recording-analysis": VoiceReconstruction,
+  "voice-reconstruction": VoiceReconstruction,
   "avatar-game": AvatarGame,
   "deck-builder": DeckBuilder,
   "practice-library": PracticeLibrary,

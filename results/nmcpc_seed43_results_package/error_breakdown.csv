@@ -1,0 +1,7 @@
+Model,Ref words,Substitutions,Deletions,Insertions,Sub %,Del %,Ins %,Avg hyp words / ref words,Utterances with WER > 100%
+Base Whisper-Small,1455,590,47,377,40.55,3.23,25.91,1.23,68
+Base Whisper-Small + prompt match,1455,374,41,152,25.7,2.82,10.45,1.08,45
+LoRA (r=32),1455,121,23,31,8.32,1.58,2.13,1.01,9
+LoRA (r=32) + prompt match,1455,125,22,20,8.59,1.51,1.37,1.0,10
+DoRA (r=32),1455,122,25,35,8.38,1.72,2.41,1.01,8
+DoRA (r=32) + prompt match,1455,133,23,27,9.14,1.58,1.86,1.0,8
