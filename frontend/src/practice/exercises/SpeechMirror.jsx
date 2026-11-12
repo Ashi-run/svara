@@ -20,6 +20,7 @@ const OVERLAY_MODES = [
 
 const FACE_LANDMARK_MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const MEDIAPIPE_VERSION = "1.2.3";
 const LIPS = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61];
 const JAW = [234, 93, 132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 288, 361, 323, 454];
 const SMILE = [61, 185, 40, 0, 267, 409, 291];
@@ -27,6 +28,7 @@ const SMILE = [61, 185, 40, 0, 267, 409, 291];
 function DynamicMirrorOverlay({ mode, videoRef }) {
   const canvasRef = useRef(null);
   const modeRef = useRef(mode);
+  const landmarksRef = useRef([]);
   const [status, setStatus] = useState("loading");
 
   useEffect(() => {
@@ -50,11 +52,36 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
       const ctx = canvas.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, rect.width, rect.height);
-      if (!landmarks || modeRef.current === "off") return;
+      if (!landmarks || modeRef.current === "off") {
+        landmarksRef.current = [];
+        return;
+      }
+
+      const previous = landmarksRef.current;
+      landmarksRef.current = landmarks.map((landmark, index) => {
+        const old = previous[index];
+        if (!old) return landmark;
+        return {
+          x: old.x * 0.35 + landmark.x * 0.65,
+          y: old.y * 0.35 + landmark.y * 0.65,
+          z: old.z * 0.35 + landmark.z * 0.65,
+        };
+      });
+      const video = videoRef.current;
+      const videoWidth = video?.videoWidth || rect.width;
+      const videoHeight = video?.videoHeight || rect.height;
+      const videoAspect = videoWidth / videoHeight;
+      const frameAspect = rect.width / rect.height;
+      const renderedWidth = videoAspect > frameAspect ? rect.height * videoAspect : rect.width;
+      const renderedHeight = videoAspect > frameAspect ? rect.height : rect.width / videoAspect;
+      const cropX = (renderedWidth - rect.width) / 2;
+      const cropY = (renderedHeight - rect.height) / 2;
 
       const point = (index) => {
-        const p = landmarks[index];
-        return p ? [(1 - p.x) * rect.width, p.y * rect.height] : null;
+        const p = landmarksRef.current[index];
+        return p
+          ? [(1 - p.x) * renderedWidth - cropX, p.y * renderedHeight - cropY]
+          : null;
       };
       const points = modeRef.current === "jaw" ? JAW : modeRef.current === "smile" ? SMILE : LIPS;
       const path = points.map(point).filter(Boolean);
@@ -87,14 +114,19 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
       }
     };
 
+    let lastTimestamp = 0;
     const track = async () => {
       const video = videoRef.current;
       if (!video || cancelled) return;
       if (video.readyState >= 2 && landmarker) {
         try {
-          const result = landmarker.detectForVideo(video, performance.now());
-          draw(result.faceLandmarks?.[0]);
-          if (result.faceLandmarks?.length) setStatus("tracking");
+          const timestamp = performance.now();
+          if (timestamp - lastTimestamp >= 33) {
+            lastTimestamp = timestamp;
+            const result = landmarker.detectForVideo(video, timestamp);
+            draw(result.faceLandmarks?.[0]);
+            if (result.faceLandmarks?.length) setStatus("tracking");
+          }
         } catch (error) {
           console.error("Face landmark frame failed", error);
           setStatus("unavailable");
@@ -107,7 +139,7 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
     const start = async () => {
       try {
         const vision = await FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm"
+          `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MEDIAPIPE_VERSION}/wasm`
         );
         landmarker = await FaceLandmarker.createFromOptions(vision, {
           baseOptions: { modelAssetPath: FACE_LANDMARK_MODEL, delegate: "GPU" },
