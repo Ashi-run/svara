@@ -12,7 +12,7 @@ export default function TopNav({ dark, onToggleDark, onProfileClick }) {
   return (
     <div className="app-bar">
       <div className="app-bar-inner">
-        <Logo size={32} />
+        <Logo size={44} />
         <div className="app-bar-actions">
           <BackendStatusDot />
           <button
