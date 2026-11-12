@@ -24,13 +24,14 @@ export default function ProfessionalRecorder({
   showSpectrogram = false,
   mediaKind = "audio",
   // Automatic recording mode (redesign: "Recording behavior" section).
-  // Every guided exercise uses this; Recording Analysis / Speech
-  // transcription keep the manual controlled mode (autoStop = false,
-  // the original toggle-to-stop behavior, unchanged).
-  autoStop = false,
-  autoStopSilenceMs = 1300,
+  // Recording screens start listening automatically and stop after silence;
+  // callers can opt back into manual control with autoStart/autoStop.
+  autoStop = true,
+  autoStopSilenceMs = 3000,
+  autoStopNoSpeechMs = 3000,
   autoStopMinSpeechMs = 250,
   autoStopMaxMs = 8000,
+  autoStart = true,
 }) {
   const { status, elapsed, audioURL, micError, start, stop } = recorder;
   const { volume, startAnalysis, stopAnalysis, analyserRef } = useRealtimeAudioAnalysis();
@@ -53,9 +54,14 @@ export default function ProfessionalRecorder({
   const autoStoppedRef = useRef(false);
   const recordingStartedAtRef = useRef(null);
   const autoStopMaxMsRef = useRef(autoStopMaxMs);
+  const autoStopNoSpeechMsRef = useRef(autoStopNoSpeechMs);
+  const autoStartAttemptedRef = useRef(false);
   useEffect(() => {
     autoStopMaxMsRef.current = autoStopMaxMs;
   }, [autoStopMaxMs]);
+  useEffect(() => {
+    autoStopNoSpeechMsRef.current = autoStopNoSpeechMs;
+  }, [autoStopNoSpeechMs]);
 
   // Mirror `status` into a ref so the stable draw loop can read the latest
   // value without needing `status` in its effect's dependency array.
@@ -76,6 +82,18 @@ export default function ProfessionalRecorder({
     autoStopSilenceMsRef.current = autoStopSilenceMs;
     autoStopMinSpeechMsRef.current = autoStopMinSpeechMs;
   }, [autoStop, autoStopSilenceMs, autoStopMinSpeechMs]);
+
+  useEffect(() => {
+    if (status === "recorded") autoStartAttemptedRef.current = false;
+  }, [status]);
+
+  useEffect(() => {
+    const streamReady = recorder.streamReady === undefined || recorder.streamReady;
+    if (!autoStart || status !== "idle" || !streamReady || autoStartAttemptedRef.current) return undefined;
+    autoStartAttemptedRef.current = true;
+    const timer = setTimeout(() => start(), 250);
+    return () => clearTimeout(timer);
+  }, [autoStart, recorder.streamReady, start, status]);
 
   // Once the recorder actually has a live stream (status flips to
   // "recording"), attach analysis to THAT SAME stream - no separate
@@ -125,7 +143,7 @@ export default function ProfessionalRecorder({
   }, []);
 
   const handleStop = () => {
-    stop();
+    stop({ releaseAudio: autoStopRef.current });
     stopAnalysis();
     if (mediaStreamRef?.current) {
       mediaStreamRef.current = null;
@@ -233,6 +251,13 @@ export default function ProfessionalRecorder({
                 autoStoppedRef.current = true;
                 handleStopRef.current();
               }
+            } else if (
+              recordingStartedAtRef.current !== null &&
+              now - recordingStartedAtRef.current > autoStopNoSpeechMsRef.current &&
+              !autoStoppedRef.current
+            ) {
+              autoStoppedRef.current = true;
+              handleStopRef.current();
             }
           }
         }
@@ -337,15 +362,15 @@ export default function ProfessionalRecorder({
       {autoStop && status === "recording" && (
         <p className="auto-record-hint">It'll stop automatically once you pause.</p>
       )}
-      {autoStop && status === "idle" && (
-        <p className="auto-record-hint">Tap once, then just speak — no need to press stop.</p>
+      {autoStart && status === "idle" && (
+        <p className="auto-record-hint">Microphone starts automatically when this screen opens.</p>
       )}
 
       <div className="recorder-controls">
         {(status === "idle" || status === "listening" || status === "recording") && (
           <div className="voice-bloom-wrap">
             <VoiceBloom volume={status === "recording" ? volume : 0} active={status === "recording"} />
-            <button
+            {!autoStart && <button
               className={`recorder-btn recorder-btn-glow-mic${
                 status !== "idle" ? " recorder-btn-glow-mic-active" : ""
               }${status === "recording" ? " recorder-btn-glow-mic-recording" : ""}`}
@@ -362,7 +387,7 @@ export default function ProfessionalRecorder({
               ) : (
                 <Mic className="w-5 h-5" />
               )}
-            </button>
+            </button>}
           </div>
         )}
         {status === "recorded" && audioURL && (

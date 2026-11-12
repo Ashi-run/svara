@@ -97,10 +97,13 @@ export function useAVRecorder() {
     timerRef.current = setInterval(() => setElapsed((e) => e + 1), 1000);
   }, []);
 
-  const stop = useCallback(() => {
+  const stop = useCallback(({ releaseAudio = false } = {}) => {
     clearInterval(timerRef.current);
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
       mediaRecorderRef.current.stop();
+    }
+    if (releaseAudio && streamRef.current) {
+      streamRef.current.getAudioTracks().forEach((track) => track.stop());
     }
   }, []);
 
@@ -110,7 +113,9 @@ export function useAVRecorder() {
     blobRef.current = null;
     setStatus("idle");
     setElapsed(0);
-  }, [videoURL]);
+    stopTracks();
+    openCamera();
+  }, [openCamera, stopTracks, videoURL]);
 
   return {
     status,

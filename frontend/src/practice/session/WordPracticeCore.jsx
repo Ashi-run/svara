@@ -51,9 +51,9 @@ export default function WordPracticeCore({
   analyze = false,
   patientId = null,
   bare = false,
-  autoStart = false,
-  autoStop = false,
-  autoStopSilenceMs = 1300,
+  autoStart = true,
+  autoStop = true,
+  autoStopSilenceMs = 3000,
   autoAdvanceMs = null,
   zone = null,
   fastModel = false,
@@ -63,7 +63,6 @@ export default function WordPracticeCore({
   const [analyzeError, setAnalyzeError] = useState(null);
   const [autoRetrying, setAutoRetrying] = useState(false);
   const advanceTimerRef = useRef(null);
-  const autoStartTimerRef = useRef(null);
   const retryTimerRef = useRef(null);
   const retryCountRef = useRef(0);
 
@@ -73,18 +72,6 @@ export default function WordPracticeCore({
     retryCountRef.current = 0;
     setAutoRetrying(false);
   }, [target.text]);
-
-  // Auto-start listening for this item without requiring a tap (Steps
-  // 2-4 spec: "auto-start listening"). A short delay lets the new
-  // item's text render first so it doesn't feel like the mic beat the UI.
-  useEffect(() => {
-    if (!autoStart) return;
-    if (autoRetrying) return; // the retry-on-error path drives its own restart timer
-    if (recorder.status !== "idle") return;
-    autoStartTimerRef.current = setTimeout(() => recorder.start(), 500);
-    return () => clearTimeout(autoStartTimerRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoStart, autoRetrying, target.text, recorder.status]);
 
   useEffect(() => {
     if (!analyze) return;
@@ -117,7 +104,6 @@ export default function WordPracticeCore({
           recorder.reset();
           retryTimerRef.current = setTimeout(() => {
             setAutoRetrying(false);
-            recorder.start();
           }, 500);
           return;
         }
@@ -138,7 +124,6 @@ export default function WordPracticeCore({
     setAnalyzeError(null);
     retryCountRef.current = 0;
     recorder.reset();
-    setTimeout(() => recorder.start(), 300);
   };
 
   useEffect(() => () => clearTimeout(retryTimerRef.current), []);
@@ -177,7 +162,12 @@ export default function WordPracticeCore({
           <p className="sentence-text">{target.text}</p>
         </div>
 
-        <ProfessionalRecorder recorder={recorder} autoStop={autoStop} autoStopSilenceMs={autoStopSilenceMs} />
+        <ProfessionalRecorder
+          recorder={recorder}
+          autoStart={autoStart}
+          autoStop={autoStop}
+          autoStopSilenceMs={autoStopSilenceMs}
+        />
 
         {analyze && autoRetrying && (
           <div className="asr-status-row">

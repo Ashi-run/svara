@@ -11,29 +11,19 @@ import { PATTERN_META } from "../../lib/practiceLibraryData";
 import { getTipForToday } from "../../lib/proTips";
 import sentences from "../../mock/sentences.json";
 
-const OVERLAY_MODES = [
-  { id: "off", label: "Off" },
-  { id: "lips", label: "Lip Outline" },
-  { id: "jaw", label: "Jaw Opening" },
-  { id: "smile", label: "Smile Guide" },
-];
-
 const FACE_LANDMARK_MODEL =
   "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 const MEDIAPIPE_VERSION = "1.2.3";
-const LIPS = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61];
+const OUTER_MOUTH = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95, 78, 61];
+const INNER_MOUTH = [78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308, 78];
+const UPPER_LIP = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291];
+const LOWER_LIP = [61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291];
 const JAW = [234, 93, 132, 58, 172, 136, 150, 149, 176, 148, 152, 377, 400, 378, 379, 365, 397, 288, 361, 323, 454];
-const SMILE = [61, 185, 40, 0, 267, 409, 291];
 
-function DynamicMirrorOverlay({ mode, videoRef }) {
+function DynamicMirrorOverlay({ videoRef }) {
   const canvasRef = useRef(null);
-  const modeRef = useRef(mode);
   const landmarksRef = useRef([]);
   const [status, setStatus] = useState("loading");
-
-  useEffect(() => {
-    modeRef.current = mode;
-  }, [mode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -52,7 +42,7 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
       const ctx = canvas.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, rect.width, rect.height);
-      if (!landmarks || modeRef.current === "off") {
+      if (!landmarks) {
         landmarksRef.current = [];
         return;
       }
@@ -83,35 +73,24 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
           ? [(1 - p.x) * renderedWidth - cropX, p.y * renderedHeight - cropY]
           : null;
       };
-      const points = modeRef.current === "jaw" ? JAW : modeRef.current === "smile" ? SMILE : LIPS;
-      const path = points.map(point).filter(Boolean);
-      if (path.length < 2) return;
+      const drawPath = (indices, color, width = 2.2, dashed = false) => {
+        const path = indices.map(point).filter(Boolean);
+        if (path.length < 2) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dashed ? [6, 4] : []);
+        ctx.beginPath();
+        ctx.moveTo(path[0][0], path[0][1]);
+        path.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
+        ctx.stroke();
+      };
 
-      ctx.strokeStyle = "rgba(255,255,255,0.9)";
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      ctx.moveTo(path[0][0], path[0][1]);
-      path.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
-      ctx.stroke();
+      drawPath(JAW, "rgba(255, 224, 142, 0.95)", 2.5, true);
+      drawPath(OUTER_MOUTH, "rgba(255, 255, 255, 0.95)", 2.5);
+      drawPath(INNER_MOUTH, "rgba(116, 224, 205, 0.95)", 2);
+      drawPath(UPPER_LIP, "rgba(255, 161, 185, 0.95)", 2);
+      drawPath(LOWER_LIP, "rgba(151, 190, 255, 0.95)", 2);
       ctx.setLineDash([]);
-
-      if (modeRef.current === "lips") {
-        ctx.fillStyle = "rgba(255,255,255,0.10)";
-        ctx.fill();
-      }
-      if (modeRef.current === "jaw") {
-        const chin = point(152);
-        const upperLip = point(13);
-        if (chin && upperLip) {
-          ctx.strokeStyle = "rgba(255,255,255,0.75)";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(upperLip[0], upperLip[1]);
-          ctx.lineTo(chin[0], chin[1]);
-          ctx.stroke();
-        }
-      }
     };
 
     let lastTimestamp = 0;
@@ -164,7 +143,6 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
     };
   }, [videoRef]);
 
-  if (mode === "off") return null;
   return (
     <>
       <canvas ref={canvasRef} className="mirror-overlay-canvas" aria-hidden="true" />
@@ -205,7 +183,6 @@ function DynamicMirrorOverlay({ mode, videoRef }) {
 export default function SpeechMirror({ onBack, navigate }) {
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState(false);
-  const [overlayMode, setOverlayMode] = useState("lips");
   const [pastAttempts, setPastAttempts] = useState(0);
   const videoPreviewRef = useRef(null);
   const recorder = useAVRecorder();
@@ -289,7 +266,7 @@ export default function SpeechMirror({ onBack, navigate }) {
           recorder.streamReady ? (
             <>
               <video ref={videoPreviewRef} autoPlay playsInline muted className="mirror-video" />
-              <DynamicMirrorOverlay mode={overlayMode} videoRef={videoPreviewRef} />
+              <DynamicMirrorOverlay videoRef={videoPreviewRef} />
               {recorder.status === "recording" && (
                 <span className="mirror-live-badge">
                   <span className="mirror-live-dot" /> Live
@@ -312,19 +289,14 @@ export default function SpeechMirror({ onBack, navigate }) {
         )}
       </div>
 
-      <div className="mirror-overlay-toggle">
-        {OVERLAY_MODES.map((m) => (
-          <button
-            key={m.id}
-            className={`mirror-overlay-btn${overlayMode === m.id ? " mirror-overlay-btn-active" : ""}`}
-            onClick={() => setOverlayMode(m.id)}
-          >
-            {m.label}
-          </button>
-        ))}
-      </div>
-
-      <ProfessionalRecorder recorder={recorder} showSpectrogram={false} mediaKind="video" />
+      <ProfessionalRecorder
+        recorder={recorder}
+        showSpectrogram={false}
+        mediaKind="video"
+        autoStop
+        autoStopSilenceMs={3000}
+        autoStopNoSpeechMs={3000}
+      />
 
       {recorder.status === "recorded" && (
         <p className="exercise-sub" style={{ textAlign: "center", marginTop: 4 }}>
